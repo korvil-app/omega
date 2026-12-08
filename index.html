@@ -1,0 +1,2278 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Página Inicial do Projeto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        color-scheme: light dark;
+        --bg: #eef1f5;
+        --bg-deep: #e2e8f0;
+        --panel: #ffffff;
+        --panel-2: #f6f8fb;
+        --panel-3: #e9eef5;
+        --ink: #0d141d;
+        --ink-2: #43536a;
+        --ink-3: #71809a;
+        --line: #d3dce8;
+        --cyan: #0e7d99;
+        --cyan-soft: rgba(14, 125, 153, .10);
+        --violet: #6d4fc4;
+        --violet-soft: rgba(109, 79, 196, .10);
+        --green: #0d8a5f;
+        --gold: #9a6a12;
+        --app-bg: #060b14;
+        --app-panel: #0a1220;
+        --app-ink: #e9f4fb;
+        --shadow: 0 10px 30px rgba(13, 30, 55, .10);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #04070c;
+          --bg-deep: #02040a;
+          --panel: #0a101b;
+          --panel-2: #0d1524;
+          --panel-3: #111c30;
+          --ink: #e8f1f9;
+          --ink-2: #a9bccd;
+          --ink-3: #6e8199;
+          --line: #1d2c44;
+          --cyan: #2fd3f2;
+          --cyan-soft: rgba(47, 211, 242, .10);
+          --violet: #b79cff;
+          --violet-soft: rgba(183, 156, 255, .12);
+          --green: #3ddc97;
+          --gold: #e8b84b;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(900px 480px at 85% -10%, var(--cyan-soft), transparent 60%),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ============ HOME VIEW ============ */
+      .home { max-width: 1180px; margin: 0 auto; padding: 28px 20px 40px; }
+      .home.hidden { display: none; }
+
+      .brand { text-align: center; padding: 10px 0 4px; }
+      .brand-medal {
+        width: 92px; height: 92px; margin: 0 auto 12px;
+        border-radius: 50%;
+        border: 2px solid var(--cyan);
+        background: var(--panel);
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 0 0 6px var(--cyan-soft), var(--shadow);
+      }
+      .brand-medal span {
+        font-weight: 800; font-size: 34px; color: var(--cyan); letter-spacing: .02em;
+      }
+      .brand h1 {
+        margin: 0; font-size: clamp(30px, 5.4vw, 52px); font-weight: 800;
+        letter-spacing: .14em; text-transform: uppercase; line-height: 1.05;
+      }
+      .brand .sub { margin: 8px 0 0; color: var(--ink-2); font-size: clamp(13px, 2vw, 16px); font-weight: 600; }
+      .internal-tag {
+        display: inline-block; margin-top: 14px; padding: 6px 14px;
+        border: 1px solid var(--gold); border-radius: 999px;
+        color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+        background: transparent;
+      }
+
+      .flow-wrap { margin-top: 30px; }
+      .flow {
+        display: flex; flex-direction: row; align-items: stretch; gap: 0;
+        width: 100%;
+      }
+      .arrow {
+        flex: 0 0 auto; align-self: center; padding: 0 6px;
+        color: var(--cyan); font-size: 20px; font-weight: 800; line-height: 1;
+      }
+
+      .node {
+        appearance: none; border: 1px solid var(--line); background: var(--panel);
+        border-radius: var(--radius); color: var(--ink); cursor: pointer;
+        font: inherit; text-align: center; padding: 16px 12px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+        box-shadow: var(--shadow); min-width: 0;
+        transition: border-color .18s ease, transform .18s ease;
+      }
+      .node:hover, .node:focus-visible { border-color: var(--cyan); outline: none; }
+      .node .n-icon {
+        width: 46px; height: 46px; border-radius: 50%;
+        border: 1.5px solid var(--cyan); color: var(--cyan);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 15px; background: var(--cyan-soft);
+      }
+      .node .n-name { font-weight: 800; font-size: clamp(14px, 2.2vw, 19px); letter-spacing: .06em; }
+      .node .n-role { color: var(--ink-2); font-size: clamp(10.5px, 1.5vw, 13px); font-weight: 600; line-height: 1.35; }
+      .node .n-open { color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+
+      .node-alfa { flex: 1 1 0; border-color: var(--cyan); }
+      .node-alfa .n-icon {
+        border-radius: 0; width: 52px; height: 52px;
+        clip-path: polygon(25% 2%, 75% 2%, 98% 50%, 75% 98%, 25% 98%, 2% 50%);
+        background: var(--cyan); color: #04222b; border: none; font-size: 17px;
+      }
+      @media (prefers-color-scheme: dark) { .node-alfa .n-icon { color: #03222b; } }
+      .node-alfa .n-name { color: var(--cyan); }
+
+      .sok {
+        flex: 2.6 1 0; min-width: 0;
+        border: 1px solid var(--line); border-radius: var(--radius);
+        background: var(--panel-2); box-shadow: var(--shadow);
+        padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      }
+      .sok-head { text-align: center; }
+      .sok-head button {
+        appearance: none; border: 1px solid transparent; background: none; cursor: pointer; font: inherit; color: var(--ink);
+        padding: 4px 10px; min-height: 36px; border-radius: 10px;
+      }
+      .sok-head button:hover { border-color: var(--cyan); }
+      .sok-head .s-name { font-weight: 800; font-size: clamp(15px, 2.4vw, 21px); letter-spacing: .08em; }
+      .sok-head .s-role { display: block; color: var(--ink-2); font-size: clamp(10.5px, 1.5vw, 13px); font-weight: 600; margin-top: 2px; }
+      .sok-head .s-open { display: block; color: var(--cyan); font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-top: 3px; }
+      .trinity-label {
+        text-align: center; color: var(--ink-3); font-size: 10.5px; font-weight: 800;
+        letter-spacing: .22em; text-transform: uppercase;
+      }
+      .trinity { display: flex; flex-direction: row; gap: 8px; }
+      .trinity .node { flex: 1 1 0; padding: 12px 6px; box-shadow: none; }
+      .trinity .node .n-icon { width: 38px; height: 38px; font-size: 12px; }
+      .trinity .node .n-name { font-size: clamp(12px, 1.9vw, 16px); }
+      .trinity .node .n-role { font-size: clamp(9.5px, 1.3vw, 12px); }
+      .node-kor { border-color: var(--cyan); }
+
+      .node-forja { flex: 1 1 0; }
+      .node-forja .n-icon { border-color: var(--violet); color: var(--violet); background: transparent; font-size: 19px; }
+      .node-forja .n-name { color: var(--violet); }
+      .node-forja .n-open { color: var(--violet); }
+
+      .flow-caption {
+        text-align: center; margin-top: 16px; color: var(--ink-2);
+        font-size: 13px; font-weight: 700; letter-spacing: .05em;
+      }
+      .flow-caption b { color: var(--cyan); }
+
+      /* Painel de navegação do Ômega: entra em qualquer parte sem sair daqui */
+      .info-panel {
+        margin-top: 22px; border: 1px solid var(--line); border-radius: var(--radius);
+        background: var(--panel); padding: 18px 20px; box-shadow: var(--shadow);
+      }
+      .info-panel h2 { margin: 0 0 6px; font-size: 17px; font-weight: 800; letter-spacing: .03em; }
+      .info-panel > p { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+      .info-panel .hint { color: var(--ink-3); font-size: 12.5px; margin-top: 12px; }
+      .hub-grid {
+        display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+      }
+      .hub-btn {
+        appearance: none; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+        border-radius: 12px; padding: 10px 14px; font: inherit; cursor: pointer; text-align: left;
+        display: flex; flex-direction: column; gap: 2px; min-height: 52px; flex: 1 1 150px;
+        transition: border-color .18s ease;
+      }
+      .hub-btn:hover, .hub-btn:focus-visible { border-color: var(--cyan); outline: none; }
+      .hub-btn .h-name { font-weight: 800; font-size: 14px; letter-spacing: .04em; }
+      .hub-btn .h-role { color: var(--ink-2); font-size: 12px; font-weight: 600; }
+      .hub-btn.violet .h-name { color: var(--violet); }
+      .hub-btn.violet:hover { border-color: var(--violet); }
+
+      /* ============ TELAS DAS PARTES (formato horizontal, 3 colunas) ============ */
+      .part-view { display: none; height: 100dvh; flex-direction: column; background: var(--panel-2); }
+      .part-view.active { display: flex; }
+
+      .kor-topbar {
+        flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+        padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--panel);
+      }
+      .back-btn {
+        appearance: none; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+        border-radius: 10px; padding: 7px 14px; font: inherit; font-weight: 700; font-size: 13.5px;
+        cursor: pointer; min-height: 38px; white-space: nowrap;
+      }
+      .back-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+      .kor-title { font-weight: 700; font-size: 14.5px; text-align: center; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .kor-top-right { display: flex; gap: 8px; flex: 0 0 auto; }
+      .kor-top-right .tag {
+        font-size: 12px; font-weight: 700; color: var(--ink-2); border: 1px solid var(--line);
+        border-radius: 8px; padding: 7px 10px; background: var(--panel-2); white-space: nowrap;
+        display: flex; align-items: center; min-height: 38px; text-decoration: none;
+      }
+      a.tag:hover { border-color: var(--cyan); color: var(--cyan); }
+
+      /* Faixa de navegação: pula de uma parte pra outra sem voltar ao início */
+      .nav-chips {
+        flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+        padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--panel);
+      }
+      .nav-chips .nc-label { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-right: 2px; }
+      .nav-chip {
+        appearance: none; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-2);
+        border-radius: 999px; padding: 6px 13px; font: inherit; font-size: 12.5px; font-weight: 700;
+        cursor: pointer; min-height: 34px; white-space: nowrap;
+      }
+      .nav-chip:hover { border-color: var(--cyan); color: var(--cyan); }
+      .nav-chip.active { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-soft); }
+      .nav-chip.violet.active { border-color: var(--violet); color: var(--violet); background: var(--violet-soft); }
+
+      .kor-scale-outer { flex: 1 1 auto; position: relative; overflow: hidden; min-height: 0; }
+      .kor-body { position: absolute; top: 0; left: 0; display: flex; flex-direction: row; transform-origin: 0 0; }
+
+      /* Coluna esquerda: menu de funções */
+      .kor-menu {
+        flex: 0 0 168px; min-width: 0; border-right: 1px solid var(--line);
+        background: var(--panel); padding: 12px 8px; overflow-y: auto;
+        display: flex; flex-direction: column; gap: 2px;
+      }
+      .kor-menu.wide { flex-basis: 208px; }
+      .kor-menu .m-brand { font-weight: 800; font-size: 13.5px; padding: 4px 8px 10px; letter-spacing: .02em; }
+      .kor-menu .m-sec {
+        font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+        color: var(--ink-3); padding: 10px 8px 4px;
+      }
+      .kor-menu .m-item {
+        appearance: none; border: none; background: none; font: inherit; text-align: left;
+        color: var(--ink-2); font-size: 13px; font-weight: 600; padding: 8px; border-radius: 9px;
+        cursor: pointer; min-height: 38px; display: flex; align-items: center; gap: 8px; width: 100%;
+      }
+      .kor-menu .m-item:hover { background: var(--panel-3); }
+      .kor-menu .m-item.active { background: var(--panel-3); color: var(--ink); }
+      .kor-menu .m-item.sub { padding-left: 22px; font-size: 12.5px; }
+      .kor-menu .m-item.sel { background: var(--cyan-soft); color: var(--ink); }
+      .kor-menu .m-user { margin-top: auto; padding: 10px 8px 2px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .m-ico { font-style: normal; }
+
+      /* Coluna do meio: produção / conversa */
+      .kor-chat {
+        flex: 1.15 1 0; min-width: 0; display: flex; flex-direction: column;
+        border-right: 1px solid var(--line); background: var(--panel);
+      }
+      .chat-scroll { flex: 1 1 auto; overflow-y: auto; padding: 14px 16px; }
+      .chat-head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-2); font-weight: 700; margin-bottom: 10px; }
+      .chat-head .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); flex: 0 0 auto; }
+      .msg { font-size: 13.5px; line-height: 1.6; color: var(--ink); margin: 0 0 12px; }
+      .msg.dim { color: var(--ink-2); }
+      .msg h3 { font-size: 14px; margin: 14px 0 6px; }
+      .msg ol { margin: 0 0 10px; padding-left: 20px; }
+      .msg li { margin-bottom: 7px; }
+      .msg .bubble-note {
+        display: inline-block; background: var(--panel-3); border-radius: 12px;
+        padding: 8px 12px; font-size: 12.5px; color: var(--ink-2);
+      }
+      .msg.user { text-align: right; }
+      .msg.user .bubble-note { background: var(--cyan-soft); color: var(--ink); border: 1px solid var(--cyan); }
+      .chat-input-row {
+        flex: 0 0 auto; border-top: 1px solid var(--line); padding: 10px 12px;
+        display: flex; gap: 8px; align-items: center; background: var(--panel);
+      }
+      .chat-input-row input {
+        flex: 1 1 auto; min-width: 0; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--panel-2); color: var(--ink); font: inherit; font-size: 13.5px; padding: 9px 12px;
+      }
+      .chat-input-row input:focus { outline: none; border-color: var(--cyan); }
+      .send-btn {
+        appearance: none; border: none; border-radius: 12px; background: var(--cyan); color: #03222b;
+        font: inherit; font-weight: 800; font-size: 13px; padding: 9px 14px; cursor: pointer; min-height: 40px; white-space: nowrap;
+      }
+
+      /* Coluna da direita: renderizado */
+      .kor-preview {
+        flex: 1.9 1 0; min-width: 0; display: flex; flex-direction: column; background: var(--panel-3);
+      }
+      .preview-bar {
+        flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+        border-bottom: 1px solid var(--line); background: var(--panel);
+      }
+      .preview-bar .pv-tab {
+        font-size: 12.5px; font-weight: 700; color: var(--ink); background: var(--panel-3);
+        border-radius: 8px; padding: 6px 12px; min-height: 34px; display: flex; align-items: center;
+      }
+      .preview-bar .pv-mode { font-size: 12.5px; font-weight: 600; color: var(--ink-3); padding: 6px 8px; }
+      .preview-stage { flex: 1 1 auto; overflow: auto; padding: 18px; display: flex; justify-content: center; align-items: flex-start; }
+
+      /* Coluna da ponta direita: configurações / detalhes */
+      .kor-settings {
+        flex: 0 0 218px; min-width: 0; border-left: 1px solid var(--line);
+        background: var(--panel); padding: 14px; overflow-y: auto;
+      }
+      .kor-settings h2 { font-size: 13.5px; margin: 0 0 12px; font-weight: 800; }
+      .set-card { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; margin-bottom: 12px; background: var(--panel-2); }
+      .set-card .s-name { font-weight: 800; font-size: 13px; }
+      .set-card .s-id { font-size: 11px; color: var(--ink-3); font-family: "IBM Plex Mono", monospace; margin: 2px 0 6px; }
+      .set-card p { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); }
+      .set-label { font-size: 12px; font-weight: 700; color: var(--ink-2); margin: 14px 0 7px; }
+      .set-card .s-placeholder { font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+      .kor-settings select, .kor-settings input[type="text"], .kor-settings textarea {
+        width: 100%; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2);
+        color: var(--ink); font: inherit; font-size: 13px; padding: 8px 10px; min-height: 38px;
+      }
+      .kor-settings textarea { min-height: 64px; resize: vertical; }
+      .toggle-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; font-weight: 600;
+      }
+      .toggle-row:last-child { border-bottom: none; }
+      .toggle-row .t-sub { display: block; font-size: 11px; color: var(--ink-3); font-weight: 500; margin-top: 2px; }
+      .switch {
+        appearance: none; border: none; cursor: pointer; flex: 0 0 auto;
+        width: 42px; height: 24px; min-height: 24px; border-radius: 999px; background: var(--panel-3);
+        position: relative; transition: background .18s ease; padding: 0;
+      }
+      .switch::after {
+        content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+        border-radius: 50%; background: var(--ink-3); transition: left .18s ease, background .18s ease;
+      }
+      .switch[aria-checked="true"] { background: var(--cyan); }
+      .switch[aria-checked="true"]::after { left: 21px; background: #fff; }
+
+      /* O app renderizado dentro do Preview do K-O.R (Korvil Auto WhatsApp) */
+      .app {
+        width: 100%; max-width: 430px; background: var(--app-bg); color: var(--app-ink);
+        border-radius: 14px; padding: 20px 18px 22px; box-shadow: 0 18px 44px rgba(0,0,0,.35);
+        border: 1px solid #12303e;
+      }
+      .app .a-badge {
+        text-align: center; font-size: 9.5px; letter-spacing: .12em; color: #57e6c9;
+        border: 1px solid #14532d; border-radius: 999px; padding: 4px 8px; margin: 0 auto 12px; max-width: 300px;
+      }
+      .app h2 { text-align: center; font-size: 19px; margin: 0 0 8px; line-height: 1.3; }
+      .app h2 em { font-style: normal; color: #2fd3f2; }
+      .app .a-sub { text-align: center; font-size: 11px; color: #9db4c6; line-height: 1.55; margin: 0 0 16px; }
+      .app label { display: block; font-size: 10px; letter-spacing: .1em; color: #9db4c6; margin-bottom: 6px; text-transform: uppercase; }
+      .app .a-input {
+        border: 1px solid #1e3a4a; background: #0a1626; border-radius: 9px;
+        padding: 10px 12px; font-size: 13px; color: #e9f4fb; margin-bottom: 10px;
+        font-family: "IBM Plex Mono", monospace;
+      }
+      .app .a-btn {
+        text-align: center; background: linear-gradient(90deg, #0d9488, #22c55e); color: #04150c;
+        font-weight: 800; font-size: 12.5px; border-radius: 9px; padding: 12px 10px; letter-spacing: .03em;
+      }
+      .app .a-list {
+        margin-top: 16px; border: 1px solid #14313f; border-radius: 10px; padding: 12px 14px;
+        font-size: 11px; line-height: 1.7; color: #b9cbdb;
+      }
+      .app .a-list b { color: #57e6c9; display: block; font-size: 10.5px; letter-spacing: .08em; margin-bottom: 4px; }
+      .app .a-foot { margin-top: 12px; text-align: center; font-size: 9.5px; color: #5f7a90; letter-spacing: .06em; }
+
+      /* ALFA: diagrama no meio */
+      .alfa-diagram { flex: 1 1 auto; overflow-y: auto; padding: 16px; }
+      .d-flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+      .d-node {
+        appearance: none; border: 1.5px solid var(--dc, var(--cyan)); background: var(--panel);
+        border-radius: 12px; color: var(--ink); font: inherit; cursor: pointer; text-align: left;
+        padding: 12px 14px; min-width: 128px; flex: 1 1 128px; min-height: 64px;
+        display: flex; flex-direction: column; gap: 3px;
+      }
+      .d-node .d-name { font-weight: 800; font-size: 14px; color: var(--dc, var(--cyan)); }
+      .d-node .d-role { font-size: 11.5px; color: var(--ink-2); font-weight: 600; line-height: 1.4; }
+      .d-node.sel { background: var(--cyan-soft); box-shadow: 0 0 0 2px var(--dc, var(--cyan)) inset; }
+      .d-arrow { align-self: center; color: var(--ink-3); font-weight: 800; }
+      .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+      .swatch {
+        appearance: none; width: 30px; height: 30px; min-height: 30px; border-radius: 50%;
+        border: 2px solid var(--line); background: var(--sc); cursor: pointer; padding: 0;
+      }
+      .swatch.sel { border-color: var(--ink); }
+      .attach-list { list-style: none; margin: 8px 0 0; padding: 0; }
+      .attach-list li {
+        font-size: 12px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 8px;
+        padding: 6px 9px; margin-bottom: 6px; background: var(--panel-2);
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .file-pick {
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        border: 1px dashed var(--cyan); color: var(--cyan); border-radius: 10px;
+        padding: 9px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 40px;
+        background: var(--cyan-soft); text-align: center;
+      }
+      .file-pick input { display: none; }
+
+      /* S.O.K.: lista de repositórios */
+      .repo-row {
+        appearance: none; width: 100%; text-align: left; border: 1px solid var(--line);
+        background: var(--panel-2); border-radius: 12px; padding: 11px 13px; margin-bottom: 9px;
+        font: inherit; color: var(--ink); cursor: pointer; display: block;
+      }
+      .repo-row:hover { border-color: var(--cyan); }
+      .repo-row.sel { border-color: var(--cyan); background: var(--cyan-soft); }
+      .repo-row .r-name { font-weight: 800; font-size: 13.5px; font-family: "IBM Plex Mono", monospace; }
+      .repo-row .r-desc { font-size: 12px; color: var(--ink-2); margin-top: 2px; line-height: 1.45; }
+      .file-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+      .file-chip {
+        font-size: 11px; font-family: "IBM Plex Mono", monospace; color: var(--ink-2);
+        border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; background: var(--panel);
+      }
+      .mini-page {
+        width: 100%; max-width: 430px; background: var(--panel); border: 1px solid var(--line);
+        border-radius: 14px; padding: 18px; box-shadow: var(--shadow);
+      }
+      .mini-page h3 { margin: 0 0 6px; font-size: 16px; }
+      .mini-page p { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+      .mini-page .file-chip { margin-right: 4px; }
+
+      /* K-A.I: trilho de modos de IA */
+      .rail { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 8px 6px; }
+      .rail-chip {
+        appearance: none; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-2);
+        border-radius: 999px; padding: 5px 11px; font: inherit; font-size: 12px; font-weight: 700;
+        cursor: pointer; min-height: 32px;
+      }
+      .rail-chip.active { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-soft); }
+      .idx-file {
+        display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 10px;
+        padding: 9px 11px; margin-bottom: 8px; background: var(--panel); font-size: 12.5px;
+      }
+      .idx-file .f-ico { color: var(--cyan); font-weight: 800; }
+      .idx-file .f-name { font-weight: 700; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+      .idx-file .f-desc { color: var(--ink-3); font-size: 11.5px; }
+
+      /* K-B.D: tabelas e SQL */
+      .tbl-card { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; margin-bottom: 10px; background: var(--panel-2); }
+      .tbl-card .t-name { font-weight: 800; font-size: 13.5px; font-family: "IBM Plex Mono", monospace; }
+      .tbl-card .t-desc { font-size: 12px; color: var(--ink-2); margin: 2px 0 7px; line-height: 1.45; }
+      .col-chip {
+        display: inline-block; font-size: 11px; font-family: "IBM Plex Mono", monospace;
+        color: var(--ink-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px;
+        margin: 0 4px 4px 0; background: var(--panel);
+      }
+      .col-chip b { color: var(--cyan); font-weight: 600; }
+      .sql-box {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; line-height: 1.65;
+        background: var(--app-bg); color: #b9e6f5; border-radius: 12px; padding: 13px 15px;
+        white-space: pre-wrap; word-break: break-word; margin: 0 0 12px;
+      }
+      .sql-box .k { color: #2fd3f2; }
+
+      /* FORJA: prévia da home do cliente */
+      .client-home {
+        width: 100%; max-width: 430px; background: var(--app-bg); color: var(--app-ink);
+        border-radius: 14px; padding: 20px 18px 22px; box-shadow: 0 18px 44px rgba(0,0,0,.35);
+        border: 1px solid #12303e;
+      }
+      .client-home h3 { text-align: center; margin: 0 0 4px; font-size: 19px; letter-spacing: .1em; }
+      .client-home .c-sub { text-align: center; font-size: 11px; color: #9db4c6; margin: 0 0 16px; }
+      .sector-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      .sector {
+        border: 1px solid #1e3a4a; background: #0a1626; border-radius: 10px; padding: 12px;
+        font-size: 12px; font-weight: 700; color: #e9f4fb; text-align: center; letter-spacing: .04em;
+      }
+      .sector small { display: block; font-weight: 500; color: #7e97ab; font-size: 10px; margin-top: 3px; letter-spacing: 0; }
+      .client-home .c-foot { margin-top: 14px; text-align: center; font-size: 9.5px; color: #5f7a90; letter-spacing: .06em; }
+
+      /* K-A.I evoluído: saudação, voz, transcrição ao vivo e desenho da criação */
+      .kai-hero { padding: 4px 0 2px; }
+      .kai-hero h2 { margin: 0 0 4px; font-size: clamp(20px, 3vw, 27px); font-weight: 800; letter-spacing: .01em; }
+      .kai-hero h2 em { font-style: normal; color: var(--cyan); }
+      .kai-hero p { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; line-height: 1.55; }
+      .suggest-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+      .suggest {
+        appearance: none; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+        border-radius: 999px; padding: 8px 13px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 36px;
+      }
+      .suggest:hover { border-color: var(--cyan); color: var(--cyan); }
+      .live-line {
+        display: none; border-top: 1px dashed var(--cyan); padding: 9px 14px 1px;
+        font-size: 12.5px; color: var(--cyan); font-weight: 600;
+      }
+      .live-line.on { display: block; }
+      .mic-btn {
+        appearance: none; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-2);
+        border-radius: 12px; width: 42px; min-height: 40px; cursor: pointer; flex: 0 0 auto;
+        display: flex; align-items: center; justify-content: center; padding: 0;
+      }
+      .mic-btn svg { width: 19px; height: 19px; fill: currentColor; }
+      .mic-btn.listening { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-soft); animation: micPulse 1.6s ease-in-out infinite; }
+      @keyframes micPulse { 0%, 100% { box-shadow: 0 0 0 0 var(--cyan-soft); } 50% { box-shadow: 0 0 0 6px var(--cyan-soft); } }
+      .voice-toggle {
+        appearance: none; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-2);
+        border-radius: 999px; padding: 5px 11px; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; min-height: 30px;
+        margin-left: auto; white-space: nowrap;
+      }
+      .voice-toggle.on { border-color: var(--cyan); color: var(--cyan); }
+      .sketch {
+        border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); padding: 11px 12px; margin-top: 14px;
+      }
+      .sketch .sk-title { font-weight: 800; font-size: 12.5px; margin-bottom: 8px; }
+      .sketch .sk-cols { display: flex; gap: 5px; }
+      .sketch .sk-col { height: 54px; border-radius: 7px; background: var(--panel-3); border: 1px dashed var(--line); }
+      .sketch .sk-col.c1 { flex: 0 0 26%; }
+      .sketch .sk-col.c2 { flex: 1 1 auto; border-color: var(--cyan); }
+      .sketch .sk-col.c3 { flex: 0 0 30%; }
+      .sketch .sk-cap { font-size: 11px; color: var(--ink-3); margin: 7px 0 0; line-height: 1.45; }
+
+      /* Criações: criador no começo, criação embaixo, função embaixo + salvar contexto */
+      .creation-card {
+        border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2);
+        padding: 12px 14px; margin-bottom: 10px;
+      }
+      .creation-card .cr-creator { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+      .creation-card .cr-creator b { color: var(--gold); }
+      .creation-card .cr-name { font-weight: 800; font-size: 15px; margin: 3px 0; }
+      .creation-card .cr-func { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; margin: 0 0 6px; }
+      .creation-card .cr-stage { font-size: 11px; color: var(--ink-3); font-weight: 700; }
+      .save-ctx-btn {
+        appearance: none; border: 1px solid var(--cyan); background: var(--cyan-soft); color: var(--cyan);
+        border-radius: 9px; padding: 7px 12px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; min-height: 34px; margin-top: 8px;
+      }
+      .save-all-btn {
+        appearance: none; border: none; background: var(--cyan); color: #03222b;
+        border-radius: 10px; padding: 9px 14px; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; min-height: 38px;
+      }
+      .creation-form { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+      .creation-form input {
+        flex: 1 1 130px; min-width: 0; border: 1px solid var(--line); border-radius: 10px;
+        background: var(--panel); color: var(--ink); font: inherit; font-size: 12.5px; padding: 8px 10px; min-height: 38px;
+      }
+      .creation-form input:focus { outline: none; border-color: var(--cyan); }
+      .home-creation { border-top: 1px solid var(--line); padding: 10px 2px; }
+      .home-creation:first-of-type { border-top: none; padding-top: 2px; }
+      .home-creation .hc-creator { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+      .home-creation .hc-name { font-weight: 800; font-size: 14px; margin: 2px 0; }
+      .home-creation .hc-func { color: var(--ink-2); font-size: 12.5px; line-height: 1.5; margin: 0; }
+
+      /* ALFA universal: looping automático, console de comandos, criação mágica, seletor, câmeras e CGM */
+      .loop-strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+      .loop-step {
+        appearance: none; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-2);
+        border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12px; font-weight: 800;
+        cursor: pointer; min-height: 32px; transition: border-color .3s ease, background .3s ease, color .3s ease, box-shadow .3s ease;
+      }
+      .loop-step.on { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-soft); box-shadow: 0 0 0 3px var(--cyan-soft); }
+      .loop-step.omega { border-color: var(--violet); }
+      .loop-step.omega.on { color: var(--violet); background: var(--violet-soft); box-shadow: 0 0 0 3px var(--violet-soft); }
+      .loop-arrow { color: var(--ink-3); font-weight: 800; font-size: 12px; }
+      .alfa-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); padding: 13px 14px; margin-top: 16px; }
+      .alfa-panel h3 { margin: 0 0 4px; font-size: 14px; font-weight: 800; }
+      .alfa-panel > p { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+      .console-log { display: flex; flex-direction: column; gap: 8px; max-height: 230px; overflow-y: auto; margin-bottom: 10px; }
+      .console-log .cmsg { font-size: 12.5px; line-height: 1.55; border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; background: var(--panel); margin: 0; }
+      .console-log .cmsg b { color: var(--cyan); }
+      .console-log .cmsg.user { text-align: right; background: var(--cyan-soft); }
+      .magic-badge {
+        display: none; align-items: center; gap: 6px; margin-bottom: 10px;
+        border: 1px solid var(--gold); color: var(--gold); border-radius: 999px;
+        padding: 5px 12px; font-size: 12px; font-weight: 800; letter-spacing: .04em;
+      }
+      .magic-badge.on { display: inline-flex; animation: badgeGlow 1.4s ease-in-out infinite; }
+      @keyframes badgeGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(232, 184, 75, .0); } 50% { box-shadow: 0 0 14px 2px rgba(232, 184, 75, .45); } }
+      #magicStar {
+        position: fixed; right: 20px; bottom: 92px; z-index: 80; width: 66px; height: 66px; min-height: 66px;
+        border-radius: 50%; border: 2px solid var(--gold); cursor: pointer; display: none;
+        align-items: center; justify-content: center; font-size: 30px; color: var(--gold);
+        background: radial-gradient(circle at 35% 30%, var(--panel) 0%, var(--panel-3) 70%);
+        box-shadow: 0 0 22px 4px rgba(232, 184, 75, .55), var(--shadow);
+        animation: starPulse 1.3s ease-in-out infinite;
+      }
+      #magicStar.on { display: flex; }
+      @keyframes starPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+      .magic-stage {
+        position: relative; height: 230px; border: 1.5px dashed var(--line); border-radius: 12px;
+        background: var(--panel); overflow: hidden; touch-action: none; cursor: crosshair;
+      }
+      .magic-stage svg.draw { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      .stage-el {
+        position: absolute; border: 2px solid var(--cyan); background: var(--cyan-soft);
+        display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
+        color: var(--ink); padding: 4px; text-align: center; overflow: hidden;
+      }
+      .stage-el.circle { border-radius: 50%; }
+      .stage-el.improved { box-shadow: 0 8px 22px rgba(13, 30, 55, .28); border-width: 3px; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+      .mini-btn {
+        appearance: none; border: 1px solid var(--cyan); background: var(--cyan-soft); color: var(--cyan);
+        border-radius: 9px; padding: 7px 12px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; min-height: 34px;
+      }
+      .mini-btn.ghost { border-color: var(--line); background: var(--panel); color: var(--ink-2); }
+      .mini-btn.gold { border-color: var(--gold); background: transparent; color: var(--gold); }
+      .cam-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+      .cam-tile { flex: 1 1 150px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #05080d; position: relative; min-height: 112px; }
+      .cam-tile video { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 112px; }
+      .cam-tile .cam-tag { position: absolute; left: 6px; top: 6px; background: rgba(0,0,0,.68); color: #fff; font-size: 10.5px; font-weight: 800; border-radius: 6px; padding: 3px 7px; z-index: 2; }
+      .cam-tile .cam-off { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #7e97ab; font-size: 11.5px; font-weight: 700; text-align: center; padding: 10px; }
+      .render-box { border: 1px solid var(--cyan); border-radius: 12px; background: var(--cyan-soft); padding: 11px 12px; margin-top: 16px; }
+      .render-box .rb-title { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
+      .render-box .rb-name { font-weight: 800; font-size: 14px; margin: 4px 0 2px; }
+      .render-box .rb-func { font-size: 12px; color: var(--ink-2); line-height: 1.5; margin: 0; }
+
+      /* ============ Compacto (celular): tudo continua horizontal ============ */
+      @media (max-width: 640px) {
+        .home { padding: 18px 10px 30px; }
+        .brand-medal { width: 64px; height: 64px; }
+        .brand-medal span { font-size: 24px; }
+        .arrow { padding: 0 2px; font-size: 14px; }
+        .node { padding: 10px 4px; border-radius: 12px; gap: 3px; }
+        .node .n-icon { width: 32px; height: 32px; font-size: 11px; }
+        .node-alfa .n-icon { width: 36px; height: 36px; font-size: 12px; }
+        .sok { padding: 8px 6px; gap: 6px; border-radius: 12px; }
+        .trinity { gap: 5px; }
+        .trinity .node { padding: 8px 2px; overflow: hidden; }
+        .trinity .node .n-role { font-size: 9px; letter-spacing: -.01em; }
+        .trinity .node .n-icon { width: 28px; height: 28px; font-size: 9.5px; }
+        .info-panel { padding: 14px; }
+        .hub-btn { flex-basis: 118px; }
+
+        .back-btn { padding: 6px 10px; font-size: 12.5px; }
+        .kor-title { font-size: 12.5px; }
+        .kor-top-right .tag { display: none; }
+        .kor-top-right .tag:first-child { display: flex; }
+        .nav-chips { padding: 7px 10px; }
+        .nav-chips .nc-label { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+        .mic-btn.listening { animation: none !important; }
+        #magicStar.on, .magic-badge.on { animation: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= HOME: página inicial do projeto (Index do Ômega) ================= -->
+    <main class="home" id="homeView">
+      <div class="brand">
+        <div class="brand-medal" aria-hidden="true"><span>K</span></div>
+        <h1>Korvil App</h1>
+        <p class="sub">App pronto pra clientes</p>
+        <span class="internal-tag">Daqui pra baixo: acesso só interno</span>
+      </div>
+
+      <section class="flow-wrap" aria-label="Diagrama da estrutura do projeto">
+        <div class="flow">
+
+          <button class="node node-alfa" type="button" data-open="alfa">
+            <span class="n-icon">A</span>
+            <span class="n-name">ALFA</span>
+            <span class="n-role">Primeiro e primário</span>
+            <span class="n-open">Abrir página →</span>
+          </button>
+
+          <span class="arrow" aria-hidden="true">→</span>
+
+          <div class="sok">
+            <div class="sok-head">
+              <button type="button" data-open="sok" aria-label="Abrir a página do S.O.K., Sistema Operacional">
+                <span class="s-name">S.O.K.</span>
+                <span class="s-role">Sistema Operacional</span>
+                <span class="s-open">Abrir página →</span>
+              </button>
+            </div>
+            <div class="trinity-label">Trindade</div>
+            <div class="trinity">
+              <button class="node" type="button" data-open="kai">
+                <span class="n-icon">K-A.I</span>
+                <span class="n-name">K-A.I</span>
+                <span class="n-role">Arquiteto<br />Todas as IA</span>
+                <span class="n-open">Abrir página →</span>
+              </button>
+              <button class="node" type="button" data-open="kbd">
+                <span class="n-icon">K-B.D</span>
+                <span class="n-name">K-B.D</span>
+                <span class="n-role">Engenheiro</span>
+                <span class="n-open">Abrir página →</span>
+              </button>
+              <button class="node node-kor" type="button" data-open="kor">
+                <span class="n-icon">K-O.R</span>
+                <span class="n-name">K-O.R</span>
+                <span class="n-role">Construtor<br />Todas as IA de vídeo, imagens etc.</span>
+                <span class="n-open">Abrir página →</span>
+              </button>
+            </div>
+          </div>
+
+          <span class="arrow" aria-hidden="true">→</span>
+
+          <button class="node node-forja" type="button" data-open="forja">
+            <span class="n-icon">Ω</span>
+            <span class="n-name">FORJA</span>
+            <span class="n-role">Ômega, por último</span>
+            <span class="n-open">Abrir página →</span>
+          </button>
+
+        </div>
+        <p class="flow-caption">Fluxo: <b>Alfa → Ômega</b></p>
+      </section>
+
+      <section class="info-panel" aria-label="Looping automático do fluxo">
+        <h2>Looping automático — Alfa até o Ômega, e de volta</h2>
+        <p>A criação nasce no Alfa, passa por cada parte seguindo o fluxo, o Ômega implementa a criação final no KORVIL APP — e o que precisar complementar volta pro Alfa. O looping segue sozinho. Toque numa etapa pra abrir a tela dela aqui mesmo.</p>
+        <div class="loop-strip" aria-hidden="false">
+          <button class="loop-step" type="button" data-nav="alfa">ALFA</button><span class="loop-arrow">→</span>
+          <button class="loop-step" type="button" data-nav="sok">S.O.K.</button><span class="loop-arrow">→</span>
+          <button class="loop-step" type="button" data-nav="kai">K-A.I</button><span class="loop-arrow">→</span>
+          <button class="loop-step" type="button" data-nav="kbd">K-B.D</button><span class="loop-arrow">→</span>
+          <button class="loop-step" type="button" data-nav="kor">K-O.R</button><span class="loop-arrow">→</span>
+          <button class="loop-step" type="button" data-nav="forja">FORJA</button><span class="loop-arrow">→</span>
+          <button class="loop-step omega" type="button" data-nav="forja">ÔMEGA</button><span class="loop-arrow">→</span>
+          <button class="loop-step" type="button" data-nav="forja">KORVIL APP</button><span class="loop-arrow">↩ volta ao</span>
+          <button class="loop-step" type="button" data-nav="alfa">ALFA</button>
+        </div>
+      </section>
+
+      <section class="info-panel" aria-label="Navegar pelo projeto">
+        <h2>Navegar pelo projeto</h2>
+        <p>Cada parte do projeto abre aqui mesmo, nesta tela — e de dentro de qualquer parte você pula direto pra outra pela faixa de navegação no topo, sem voltar ao início.</p>
+        <div class="hub-grid">
+          <button class="hub-btn" type="button" data-open="alfa"><span class="h-name">ALFA</span><span class="h-role">Painel de criação · primeiro e primário</span></button>
+          <button class="hub-btn" type="button" data-open="sok"><span class="h-name">S.O.K.</span><span class="h-role">Sistema Operacional · estrutura e repositórios</span></button>
+          <button class="hub-btn" type="button" data-open="kai"><span class="h-name">K-A.I</span><span class="h-role">Arquiteto · conversa e ideias</span></button>
+          <button class="hub-btn" type="button" data-open="kbd"><span class="h-name">K-B.D</span><span class="h-role">Engenheiro · lógicas, dados e memória</span></button>
+          <button class="hub-btn" type="button" data-open="kor"><span class="h-name">K-O.R</span><span class="h-role">Construtor · cria já renderizado</span></button>
+          <button class="hub-btn violet" type="button" data-open="forja"><span class="h-name">FORJA</span><span class="h-role">Ômega · gera e instala as criações</span></button>
+        </div>
+        <p class="hint">Arquivo da página inicial do projeto — uso interno, nunca pra clientes. Index do Ômega.</p>
+      </section>
+
+      <section class="info-panel" aria-label="Criações do projeto">
+        <h2>Criações — tudo que já foi feito</h2>
+        <p>Cada criação montada do mesmo jeito: o criador no começo, a criação embaixo e a função embaixo dela. O contexto completo de cada uma se salva no painel de criação do Alfa.</p>
+        <div id="homeCreations" style="margin-top:12px;"></div>
+        <div class="hub-grid">
+          <button class="hub-btn" type="button" data-open="alfa"><span class="h-name">Abrir o painel de criação</span><span class="h-role">Alfa · editar, anexar e salvar os contextos</span></button>
+          <button class="hub-btn" type="button" data-open="kai"><span class="h-name">Falar com o Kai</span><span class="h-role">K-A.I · por voz ou por texto, no mesmo chat</span></button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= ALFA: painel de criação ================= -->
+    <section class="part-view" id="view-alfa" aria-label="Página do Alfa">
+      <div class="kor-topbar">
+        <button class="back-btn" type="button" data-nav="home">← Início</button>
+        <div class="kor-title">ALFA — Painel de criação</div>
+        <div class="kor-top-right">
+          <a class="tag" href="https://github.com/korvil-app/alfa" target="_blank" rel="noopener">Repositório ↗</a>
+        </div>
+      </div>
+      <nav class="nav-chips" aria-label="Navegar pelo projeto">
+        <span class="nc-label">Ir para</span>
+        <button class="nav-chip" type="button" data-nav="home">Início</button>
+        <button class="nav-chip active" type="button" data-nav="alfa">ALFA</button>
+        <button class="nav-chip" type="button" data-nav="sok">S.O.K.</button>
+        <button class="nav-chip" type="button" data-nav="kai">K-A.I</button>
+        <button class="nav-chip" type="button" data-nav="kbd">K-B.D</button>
+        <button class="nav-chip" type="button" data-nav="kor">K-O.R</button>
+        <button class="nav-chip violet" type="button" data-nav="forja">FORJA · Ômega</button>
+      </nav>
+
+      <div class="kor-scale-outer">
+      <div class="kor-body">
+        <!-- Esquerda: estrutura de pastas e arquivos do projeto todo -->
+        <nav class="kor-menu wide" aria-label="Estrutura do projeto">
+          <div class="m-brand">Estrutura do projeto</div>
+          <button class="m-item" type="button" data-alfa="korvil-app"><span class="m-ico">▣</span> KORVIL APP</button>
+          <div class="m-sec">Alfa</div>
+          <button class="m-item" type="button" data-alfa="alfa"><span class="m-ico">⬡</span> ALFA</button>
+          <button class="m-item sub" type="button" data-alfa="cientista"><span class="m-ico">·</span> Cientista</button>
+          <button class="m-item sub" type="button" data-alfa="inventor"><span class="m-ico">·</span> Inventor</button>
+          <button class="m-item sub" type="button" data-alfa="criacoes"><span class="m-ico">·</span> Criações</button>
+          <div class="m-sec">S.O.K.</div>
+          <button class="m-item" type="button" data-alfa="sok"><span class="m-ico">▤</span> S.O.K.</button>
+          <button class="m-item sub" type="button" data-alfa="kai"><span class="m-ico">·</span> K-A.I · Arquiteto</button>
+          <button class="m-item sub" type="button" data-alfa="kbd"><span class="m-ico">·</span> K-B.D · Engenheiro</button>
+          <button class="m-item sub" type="button" data-alfa="kor"><span class="m-ico">·</span> K-O.R · Construtor</button>
+          <div class="m-sec">Forja</div>
+          <button class="m-item" type="button" data-alfa="forja"><span class="m-ico">Ω</span> FORJA</button>
+          <button class="m-item sub" type="button" data-alfa="projetos"><span class="m-ico">·</span> Projetos</button>
+          <button class="m-item sub" type="button" data-alfa="scanner"><span class="m-ico">·</span> Scanner</button>
+          <button class="m-item" type="button" data-alfa="omega"><span class="m-ico">◎</span> ÔMEGA</button>
+          <button class="m-item sub" type="button" data-alfa="tarefas"><span class="m-ico">·</span> Tarefas</button>
+          <button class="m-item sub" type="button" data-alfa="index-omega"><span class="m-ico">·</span> Index (esta página)</button>
+        </nav>
+
+        <!-- Meio: tela-diagrama do fluxo -->
+        <div class="kor-chat">
+          <div class="alfa-diagram">
+            <div class="chat-head"><span class="dot"></span> Diagrama do fluxo · toque num item pra editar ao lado</div>
+            <div class="d-flow">
+              <button class="d-node" type="button" data-alfa="alfa" style="--dc:var(--cyan)"><span class="d-name">ALFA</span><span class="d-role">Primeiro e primário</span></button>
+              <span class="d-arrow" aria-hidden="true">→</span>
+              <button class="d-node" type="button" data-alfa="sok"><span class="d-name">S.O.K.</span><span class="d-role">Sistema Operacional</span></button>
+              <span class="d-arrow" aria-hidden="true">→</span>
+              <button class="d-node" type="button" data-alfa="kai"><span class="d-name">K-A.I</span><span class="d-role">Arquiteto</span></button>
+              <button class="d-node" type="button" data-alfa="kbd"><span class="d-name">K-B.D</span><span class="d-role">Engenheiro</span></button>
+              <button class="d-node" type="button" data-alfa="kor"><span class="d-name">K-O.R</span><span class="d-role">Construtor</span></button>
+              <span class="d-arrow" aria-hidden="true">→</span>
+              <button class="d-node" type="button" data-alfa="forja" style="--dc:var(--violet)"><span class="d-name">FORJA</span><span class="d-role">Gera e instala</span></button>
+              <span class="d-arrow" aria-hidden="true">→</span>
+              <button class="d-node" type="button" data-alfa="omega" style="--dc:var(--violet)"><span class="d-name">ÔMEGA</span><span class="d-role">Conclusão final</span></button>
+            </div>
+            <p class="msg dim" style="margin-top:14px;">O S.O.K. lê o Alfa e transforma cada criação em código e prompts, organizados nas pastas certas. O que passa pra Forja e chega ao Ômega é final.</p>
+
+            <div class="loop-strip" aria-label="Looping do fluxo">
+              <button class="loop-step" type="button" data-nav="alfa">ALFA</button><span class="loop-arrow">→</span>
+              <button class="loop-step" type="button" data-nav="sok">S.O.K.</button><span class="loop-arrow">→</span>
+              <button class="loop-step" type="button" data-nav="kai">K-A.I</button><span class="loop-arrow">→</span>
+              <button class="loop-step" type="button" data-nav="kbd">K-B.D</button><span class="loop-arrow">→</span>
+              <button class="loop-step" type="button" data-nav="kor">K-O.R</button><span class="loop-arrow">→</span>
+              <button class="loop-step" type="button" data-nav="forja">FORJA</button><span class="loop-arrow">→</span>
+              <button class="loop-step omega" type="button" data-nav="forja">ÔMEGA</button><span class="loop-arrow">→</span>
+              <button class="loop-step" type="button" data-nav="forja">KORVIL APP</button><span class="loop-arrow">↩</span>
+              <button class="loop-step" type="button" data-nav="alfa">ALFA</button>
+            </div>
+
+            <!-- Console do Alfa: chama qualquer IA ou ferramenta do projeto por comando -->
+            <div class="alfa-panel" aria-label="Console de comandos do Alfa">
+              <h3>Console do Alfa — tudo do projeto, por comando</h3>
+              <p>Fala ou digita contextos, palavras e ideias. O Alfa usa tudo que existe no projeto — o chat do Kai, o K-B.D, o K-O.R, cada ferramenta e cada sistema — sem você precisar entrar no repositório de cada um. É só chamar pelo nome ou pela função: “K-B.D, monta a lógica…”, “K-O.R, abre as câmeras”, “scanner, o que é isso?”.</p>
+              <span class="magic-badge" id="magicBadge">✦ CRIAR — comando mágico ativo: fala ou digita o que criar</span>
+              <div class="console-log" id="alfaLog" aria-live="polite">
+                <p class="cmsg"><b>Alfa:</b> estou com tudo do projeto ligado aqui dentro, chefe — Kai, K-B.D, K-O.R, S.O.K., Forja e as ferramentas de cada um. Só falar ou digitar o comando.</p>
+              </div>
+              <form class="chat-input-row part-chat-form" id="alfaConsoleForm" style="border:1px solid var(--line); border-radius:12px;">
+                <button class="mic-btn" type="button" id="alfaMicBtn" aria-label="Falar o comando por voz" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg></button>
+                <input type="text" id="alfaConsoleInput" placeholder="Comando pro Alfa — ex.: criar caixa de avisos / K-B.D monta a lógica" autocomplete="off" aria-label="Comando para o Alfa" />
+                <button class="send-btn" type="submit">Enviar</button>
+              </form>
+            </div>
+
+            <!-- Criação mágica: caixa fixa com título/nome + comando "criar" -->
+            <div class="alfa-panel" aria-label="Criação mágica">
+              <h3>✦ Criação mágica — comando: criar</h3>
+              <p>Escreve o título/nome na caixa, toca em <b>Criar</b> (ou fala “criar” no console): a estrela mágica aparece brilhando na tela. Toca nela 1x e a palavra <b>CRIAR</b> entra como comando no console — o que você falar ou digitar em seguida é criado na hora, já montado e funcionando, e fica salvo nas criações aqui embaixo, no lugar mais coerente do fluxo.</p>
+              <form class="creation-form" id="magicForm">
+                <input type="text" id="magicName" placeholder="Título / nome da criação" aria-label="Título ou nome da criação" autocomplete="off" />
+                <button class="mini-btn gold" type="submit" id="magicArmBtn">✦ Criar</button>
+              </form>
+            </div>
+
+            <!-- Seletor mágico: clica e arrasta, ele reconhece a forma -->
+            <div class="alfa-panel" aria-label="Seletor mágico">
+              <h3>Seletor mágico — arrasta que ele reconhece a forma</h3>
+              <p>Clica e arrasta dentro da área: desenha um quadrado, um círculo ou traça livre como um lápis. O seletor reconhece a forma e cria o elemento já desenhado na tela. Depois dá pra melhorar ou mudar a criação quando quiser.</p>
+              <div class="magic-stage" id="magicStage" aria-label="Área do seletor mágico: arraste para desenhar uma forma">
+                <div id="stageEls" style="position:absolute; inset:0;"></div>
+                <svg class="draw" id="magicSvg" preserveAspectRatio="none" aria-hidden="true"><polyline id="magicLine" fill="none" style="stroke:var(--gold)" stroke-width="2.5" points="" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              </div>
+              <p class="msg dim" id="shapeLabel" style="margin-top:8px; font-size:12.5px;">Nenhuma forma ainda — arrasta na área acima pra criar a primeira.</p>
+              <div class="btn-row">
+                <button class="mini-btn" type="button" id="shapeImprove">Melhorar a última forma</button>
+                <button class="mini-btn ghost" type="button" id="shapeRecolor">Mudar a cor</button>
+                <button class="mini-btn ghost" type="button" id="shapeClear">Limpar a área</button>
+              </div>
+            </div>
+
+            <!-- Câmeras, telas, microfone e gestos CGM -->
+            <div class="alfa-panel" aria-label="Câmeras e comandos de gesto">
+              <h3>Câmeras, telas e CGM — as IAs vendo junto</h3>
+              <p>Várias câmeras ao mesmo tempo com as IAs: o Kai na voz e na conversa, o K-B.D nas lógicas e na memória, o K-O.R na visão, nas câmeras e no scanner — do mundo físico e das telas e páginas em tempo real. Os botões de gesto disparam os comandos CGM aqui mesmo.</p>
+              <div class="cam-grid">
+                <div class="cam-tile"><span class="cam-tag">K-A.I · câmera 1</span><video id="camA" autoplay playsinline muted></video><span class="cam-off" id="camAOff">Câmera desligada</span></div>
+                <div class="cam-tile"><span class="cam-tag">K-B.D · câmera 2</span><video id="camB" autoplay playsinline muted></video><span class="cam-off" id="camBOff">Segunda câmera / outro aparelho</span></div>
+                <div class="cam-tile"><span class="cam-tag">K-O.R · tela compartilhada</span><video id="camScreen" autoplay playsinline muted></video><span class="cam-off" id="camScreenOff">Tela ainda não compartilhada</span></div>
+              </div>
+              <p class="msg dim" id="camStatus" style="margin-top:8px; font-size:12.5px;">Câmeras desligadas. Microfone: pelo botão de microfone do console aqui em cima.</p>
+              <div class="btn-row">
+                <button class="mini-btn" type="button" id="camStartBtn">Ligar câmera 1 + microfone</button>
+                <button class="mini-btn" type="button" id="camSecondBtn">Ligar câmera 2</button>
+                <button class="mini-btn" type="button" id="screenBtn">Compartilhar a tela</button>
+                <button class="mini-btn ghost" type="button" id="camStopBtn">Desligar tudo</button>
+              </div>
+              <p class="set-label">Comandos de gesto de mão — CGM</p>
+              <div class="btn-row" style="margin-top:0;">
+                <button class="mini-btn ghost" type="button" data-cgm="pausar">✋ Palma aberta — pausar câmeras</button>
+                <button class="mini-btn ghost" type="button" data-cgm="fechar">✊ Mão fechada — desligar câmera e microfone</button>
+                <button class="mini-btn ghost" type="button" data-cgm="apontar">👉 Apontar — focar no console</button>
+                <button class="mini-btn ghost" type="button" data-cgm="confirmar">👍 Polegar pra cima — confirmar e executar</button>
+              </div>
+              <p class="msg dim" style="margin-top:8px; font-size:12px;">Nesta tela os gestos são disparados por toque ou por voz no console (“pausar câmeras”, “confirmar”). O reconhecimento do gesto direto pela câmera é a função de visão do K-O.R no arquivo Multi Câmeras.</p>
+            </div>
+
+            <div class="set-label" style="margin-top:20px;">Criações · criador, criação e função</div>
+            <form class="creation-form" id="creationForm">
+              <input type="text" id="newCreationName" placeholder="Nome da criação" aria-label="Nome da criação" autocomplete="off" />
+              <input type="text" id="newCreationFunc" placeholder="Função dela" aria-label="Função da criação" autocomplete="off" />
+              <button class="save-all-btn" type="submit">Adicionar criação</button>
+            </form>
+            <div id="alfaCreations"></div>
+            <button class="save-all-btn" type="button" id="saveAllCtx">Salvar todos os contextos</button>
+            <p class="msg dim" style="margin-top:10px; font-size:12px;">Salvar o contexto baixa um arquivo com o criador, a criação, a função e a etapa de cada coisa criada — o contexto inteiro, pra nada se perder.</p>
+          </div>
+        </div>
+
+        <!-- Direita: editar o item selecionado -->
+        <aside class="kor-settings" aria-label="Editar item do Alfa">
+          <h2>Editar item</h2>
+          <div class="set-label" style="margin-top:0;">Nome</div>
+          <input type="text" id="alfaName" value="ALFA" aria-label="Nome do item" />
+          <div class="set-label">Descrição</div>
+          <textarea id="alfaDesc" aria-label="Descrição do item">Primeiro e primário: onde ficam as criações e as ideias do projeto. Tudo começa nele.</textarea>
+          <div class="set-label">Cor</div>
+          <div class="swatches" id="alfaSwatches">
+            <button class="swatch sel" type="button" data-color="var(--cyan)" style="--sc:#0e7d99" aria-label="Cor ciano"></button>
+            <button class="swatch" type="button" data-color="var(--violet)" style="--sc:#6d4fc4" aria-label="Cor violeta"></button>
+            <button class="swatch" type="button" data-color="var(--green)" style="--sc:#0d8a5f" aria-label="Cor verde"></button>
+            <button class="swatch" type="button" data-color="var(--gold)" style="--sc:#9a6a12" aria-label="Cor dourada"></button>
+          </div>
+          <div class="set-label">Anexar arquivo (qualquer tipo)</div>
+          <label class="file-pick">＋ Anexar arquivo<input type="file" id="alfaAttach" multiple /></label>
+          <ul class="attach-list" id="alfaAttachList"></ul>
+          <div class="render-box" aria-label="Renderizado da última criação">
+            <div class="rb-title">Renderizado · última criação</div>
+            <div class="rb-name" id="alfaRenderName">Nada criado por aqui ainda</div>
+            <p class="rb-func" id="alfaRenderFunc">Quando você criar pelo comando mágico ou pelo console, a criação aparece renderizada aqui e entra no fluxo: S.O.K. → Trindade → Forja → Ômega → KORVIL APP.</p>
+          </div>
+        </aside>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= S.O.K.: Sistema Operacional (formato GitHub) ================= -->
+    <section class="part-view" id="view-sok" aria-label="Página do S.O.K.">
+      <div class="kor-topbar">
+        <button class="back-btn" type="button" data-nav="home">← Início</button>
+        <div class="kor-title">S.O.K. — Sistema Operacional</div>
+        <div class="kor-top-right">
+          <a class="tag" href="https://github.com/korvil-app/sok" target="_blank" rel="noopener">Repositório ↗</a>
+        </div>
+      </div>
+      <nav class="nav-chips" aria-label="Navegar pelo projeto">
+        <span class="nc-label">Ir para</span>
+        <button class="nav-chip" type="button" data-nav="home">Início</button>
+        <button class="nav-chip" type="button" data-nav="alfa">ALFA</button>
+        <button class="nav-chip active" type="button" data-nav="sok">S.O.K.</button>
+        <button class="nav-chip" type="button" data-nav="kai">K-A.I</button>
+        <button class="nav-chip" type="button" data-nav="kbd">K-B.D</button>
+        <button class="nav-chip" type="button" data-nav="kor">K-O.R</button>
+        <button class="nav-chip violet" type="button" data-nav="forja">FORJA · Ômega</button>
+      </nav>
+
+      <div class="kor-scale-outer">
+      <div class="kor-body">
+        <!-- Esquerda: funções do S.O.K. -->
+        <nav class="kor-menu" aria-label="Menu do S.O.K.">
+          <div class="m-brand">S.O.K.</div>
+          <div class="m-sec">Sistema</div>
+          <button class="m-item active" type="button"><span class="m-ico">▣</span> Visão geral</button>
+          <button class="m-item" type="button"><span class="m-ico">▦</span> Repositórios</button>
+          <button class="m-item" type="button"><span class="m-ico">▤</span> Estrutura do projeto</button>
+          <button class="m-item" type="button"><span class="m-ico">▥</span> Arquivos</button>
+          <div class="m-sec">Operação</div>
+          <button class="m-item" type="button"><span class="m-ico">&gt;_</span> Terminal (Kai)</button>
+          <button class="m-item" type="button"><span class="m-ico">✦</span> Prompts por IA</button>
+          <button class="m-item" type="button"><span class="m-ico">⚙</span> Configurações</button>
+          <div class="m-user">korvil-app · GitHub</div>
+        </nav>
+
+        <!-- Meio: repositórios do projeto -->
+        <div class="kor-chat">
+          <div class="chat-scroll">
+            <div class="chat-head"><span class="dot"></span> korvil-app · repositórios do projeto — toque pra ver renderizado ao lado</div>
+            <div id="repoList">
+              <button class="repo-row sel" type="button" data-repo="sok">
+                <span class="r-name">korvil-app/sok</span>
+                <span class="r-desc">O sistema operacional do KORVIL: lê o Alfa e organiza o projeto inteiro.</span>
+                <span class="file-chips"><span class="file-chip">README.md</span><span class="file-chip">c.html</span></span>
+              </button>
+              <button class="repo-row" type="button" data-repo="kai">
+                <span class="r-name">korvil-app/kai</span>
+                <span class="r-desc">K-A.I, o Arquiteto: a IA principal, conversa, ideias e voz.</span>
+                <span class="file-chips"><span class="file-chip">index.html</span><span class="file-chip">FLUXO.md</span><span class="file-chip">multi-cameras.html</span><span class="file-chip">voz-conversacao/</span></span>
+              </button>
+              <button class="repo-row" type="button" data-repo="kbd">
+                <span class="r-name">korvil-app/kbd</span>
+                <span class="r-desc">K-B.D, o Engenheiro: lógicas, banco de dados e memória.</span>
+                <span class="file-chips"><span class="file-chip">index.html</span><span class="file-chip">FLUXO.md</span><span class="file-chip">logicas-memoria/</span></span>
+              </button>
+              <button class="repo-row" type="button" data-repo="kor">
+                <span class="r-name">korvil-app/kor</span>
+                <span class="r-desc">K-O.R, o Construtor: cria já renderizado — telas, vídeo e imagens.</span>
+                <span class="file-chips"><span class="file-chip">index.html</span><span class="file-chip">FLUXO.md</span><span class="file-chip">visao-cameras-scanner/</span></span>
+              </button>
+              <button class="repo-row" type="button" data-repo="forja">
+                <span class="r-name">korvil-app/forja</span>
+                <span class="r-desc">Forja, o Ômega: a máquina que gera e instala as criações prontas.</span>
+                <span class="file-chips"><span class="file-chip">index.html</span><span class="file-chip">FLUXO.md</span></span>
+              </button>
+              <button class="repo-row" type="button" data-repo="alfa">
+                <span class="r-name">korvil-app/alfa</span>
+                <span class="r-desc">Alfa: a semente — criações e invenções, o laboratório.</span>
+                <span class="file-chips"><span class="file-chip">index.html</span><span class="file-chip">FLUXO.md</span></span>
+              </button>
+              <button class="repo-row" type="button" data-repo="korvil-app">
+                <span class="r-name">korvil-app/korvil-app</span>
+                <span class="r-desc">KORVIL APP: a apresentação final da marca, o app dos clientes.</span>
+                <span class="file-chips"><span class="file-chip">index.html</span><span class="file-chip">FLUXO.md</span></span>
+              </button>
+            </div>
+            <p class="msg dim">Cada parte vive no seu próprio repositório, todos ligados entre si: os arquivos chamam cada IA pelo nome, e abrindo o index de um repositório aparece o painel completo daquela parte.</p>
+          </div>
+        </div>
+
+        <!-- Direita: página do repositório renderizada -->
+        <div class="kor-preview">
+          <div class="preview-bar">
+            <span class="pv-tab">◉ Renderizado</span>
+            <span class="pv-mode" id="repoRenderedName">korvil-app/sok</span>
+          </div>
+          <div class="preview-stage">
+            <div class="mini-page">
+              <h3 id="repoTitle">S.O.K. — Sistema Operacional</h3>
+              <p id="repoDesc">O sistema operacional do KORVIL: lê o Alfa e transforma cada criação em código-fonte e prompts, organizados nas pastas certas de cada repositório.</p>
+              <p style="margin-bottom:6px;"><b style="color:var(--ink);">Arquivos</b></p>
+              <p id="repoFiles"><span class="file-chip">README.md</span><span class="file-chip">c.html</span></p>
+              <p style="margin-top:12px;"><a id="repoLink" href="https://github.com/korvil-app/sok" target="_blank" rel="noopener" style="color:var(--cyan); font-weight:700; font-size:12.5px;">Abrir o repositório no GitHub ↗</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= K-A.I: Arquiteto (formato Gemini) ================= -->
+    <section class="part-view" id="view-kai" aria-label="Página do K-A.I">
+      <div class="kor-topbar">
+        <button class="back-btn" type="button" data-nav="home">← Início</button>
+        <div class="kor-title">K-A.I — Arquiteto</div>
+        <div class="kor-top-right">
+          <a class="tag" href="https://github.com/korvil-app/kai" target="_blank" rel="noopener">Repositório ↗</a>
+        </div>
+      </div>
+      <nav class="nav-chips" aria-label="Navegar pelo projeto">
+        <span class="nc-label">Ir para</span>
+        <button class="nav-chip" type="button" data-nav="home">Início</button>
+        <button class="nav-chip" type="button" data-nav="alfa">ALFA</button>
+        <button class="nav-chip" type="button" data-nav="sok">S.O.K.</button>
+        <button class="nav-chip active" type="button" data-nav="kai">K-A.I</button>
+        <button class="nav-chip" type="button" data-nav="kbd">K-B.D</button>
+        <button class="nav-chip" type="button" data-nav="kor">K-O.R</button>
+        <button class="nav-chip violet" type="button" data-nav="forja">FORJA · Ômega</button>
+      </nav>
+
+      <div class="kor-scale-outer">
+      <div class="kor-body">
+        <!-- Esquerda: funções + trilho de IAs -->
+        <nav class="kor-menu wide" aria-label="Menu do K-A.I">
+          <div class="m-brand">K-A.I · Kai</div>
+          <div class="m-sec">Conversa</div>
+          <button class="m-item active" type="button"><span class="m-ico">+</span> Nova conversa</button>
+          <button class="m-item" type="button"><span class="m-ico">◷</span> Histórico</button>
+          <div class="m-sec">Modos de IA</div>
+          <div class="rail" id="kaiRail">
+            <button class="rail-chip active" type="button" data-mode="Kai">Kai</button>
+            <button class="rail-chip" type="button" data-mode="Gemini">Gemini</button>
+            <button class="rail-chip" type="button" data-mode="ChatGPT">ChatGPT</button>
+            <button class="rail-chip" type="button" data-mode="Claude">Claude</button>
+            <button class="rail-chip" type="button" data-mode="Grok">Grok</button>
+            <button class="rail-chip" type="button" data-mode="Groq">Groq</button>
+            <button class="rail-chip" type="button" data-mode="Meta AI">Meta AI</button>
+          </div>
+          <div class="m-sec">Criação</div>
+          <button class="m-item" type="button"><span class="m-ico">✦</span> Ideias</button>
+          <button class="m-item" type="button"><span class="m-ico">▤</span> Arquivos indexados</button>
+          <div class="m-sec">Voz e reconhecimento</div>
+          <div id="kaiVoiceStatus" style="padding:2px 8px 8px; font-size:12px; color:var(--ink-2); font-weight:600; line-height:1.5;">Reconhecimento de voz: desligado. Toque no microfone do chat, fala “Kai” que eu apito e te ouço.</div>
+          <div class="m-user">Um só chat do Kai em todos os lugares</div>
+        </nav>
+
+        <!-- Meio: conversa -->
+        <div class="kor-chat">
+          <div class="chat-scroll">
+            <div class="chat-head"><span class="dot"></span> <span id="kaiModeLabel">Kai</span> &nbsp;·&nbsp; Arquiteto <button class="voice-toggle on" type="button" id="kaiSpeakToggle">Resposta falada: ligada</button></div>
+            <div class="kai-hero">
+              <h2>Olá, <em>criador</em>.</h2>
+              <p>Você só fala, eu faço. Me chama pelo nome — fala “Kai” que eu apito e te ouço: sua fala aparece escrita aqui, palavra por palavra, com a correção automática, e eu respondo falando e escrevendo, no mesmo chat de sempre.</p>
+            </div>
+            <div class="suggest-row">
+              <button class="suggest" type="button" data-say="Quero criar uma coisa nova no Alfa">Criar uma coisa nova</button>
+              <button class="suggest" type="button" data-say="Abre o K-O.R pra mim">Abrir o K-O.R</button>
+              <button class="suggest" type="button" data-say="Me mostra as criações que eu já fiz">Ver minhas criações</button>
+              <button class="suggest" type="button" data-say="Como anda o fluxo do Alfa pro Ômega?">Fluxo Alfa → Ômega</button>
+            </div>
+            <p class="msg">Oi, chefe. Sou o Kai, o Arquiteto. Me fala a ideia que eu entendo, melhoro e passo a lógica pro K-B.D montar e o K-O.R construir renderizado.</p>
+            <p class="msg dim">A conversa é uma só em todo o projeto: o mesmo chat do Kai, com a mesma memória, em todas as telas.</p>
+            <div class="chat-extra"></div>
+          </div>
+          <div class="live-line" id="kaiLive" aria-live="polite"></div>
+          <form class="chat-input-row part-chat-form" id="kaiForm" data-reply="Kai: entendi, chefe. Vou organizar essa ideia, passar a lógica pro K-B.D e o K-O.R constrói renderizado. Os arquivos aparecem indexados aqui do lado.">
+            <button class="mic-btn" type="button" id="kaiMicBtn" aria-label="Falar com o Kai por voz" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg></button>
+            <input type="text" placeholder="Fala a ideia pro Kai — ou toca no microfone e fala" autocomplete="off" aria-label="Mensagem para o Kai" />
+            <button class="send-btn" type="submit">Enviar</button>
+          </form>
+        </div>
+
+        <!-- Direita: arquivos indexados do que está sendo criado -->
+        <aside class="kor-settings" style="flex-basis:248px;" aria-label="Arquivos indexados">
+          <h2>Arquivos indexados</h2>
+          <div class="idx-file"><span class="f-ico">✦</span><span><span class="f-name">ideia.md</span><br /><span class="f-desc">A ideia original, como você falou</span></span></div>
+          <div class="idx-file"><span class="f-ico">✎</span><span><span class="f-name">prompt.txt</span><br /><span class="f-desc">O prompt que o S.O.K. gera da ideia</span></span></div>
+          <div class="idx-file"><span class="f-ico">▤</span><span><span class="f-name">estrutura.md</span><br /><span class="f-desc">Pastas e arquivos da criação</span></span></div>
+          <div class="idx-file"><span class="f-ico">⬡</span><span><span class="f-name">origem: ALFA</span><br /><span class="f-desc">Toda criação nasce no Alfa</span></span></div>
+          <p class="msg dim" style="font-size:12px;">O K-A.I pega a ideia e melhora; o K-B.D monta a lógica; o K-O.R cria renderizado.</p>
+          <div class="sketch" aria-label="Desenho da criação em andamento">
+            <div class="sk-title">Desenho da criação</div>
+            <div class="sk-cols" aria-hidden="true"><div class="sk-col c1"></div><div class="sk-col c2"></div><div class="sk-col c3"></div></div>
+            <p class="sk-cap" id="sketchCap">Conforme você fala comigo, o desenho do que está sendo criado aparece aqui: menu de funções à esquerda, produção no meio e o renderizado à direita — o mesmo formato de todas as telas do projeto.</p>
+          </div>
+        </aside>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= K-B.D: Engenheiro (formato Supabase) ================= -->
+    <section class="part-view" id="view-kbd" aria-label="Página do K-B.D">
+      <div class="kor-topbar">
+        <button class="back-btn" type="button" data-nav="home">← Início</button>
+        <div class="kor-title">K-B.D — Engenheiro</div>
+        <div class="kor-top-right">
+          <a class="tag" href="https://github.com/korvil-app/kbd" target="_blank" rel="noopener">Repositório ↗</a>
+        </div>
+      </div>
+      <nav class="nav-chips" aria-label="Navegar pelo projeto">
+        <span class="nc-label">Ir para</span>
+        <button class="nav-chip" type="button" data-nav="home">Início</button>
+        <button class="nav-chip" type="button" data-nav="alfa">ALFA</button>
+        <button class="nav-chip" type="button" data-nav="sok">S.O.K.</button>
+        <button class="nav-chip" type="button" data-nav="kai">K-A.I</button>
+        <button class="nav-chip active" type="button" data-nav="kbd">K-B.D</button>
+        <button class="nav-chip" type="button" data-nav="kor">K-O.R</button>
+        <button class="nav-chip violet" type="button" data-nav="forja">FORJA · Ômega</button>
+      </nav>
+
+      <div class="kor-scale-outer">
+      <div class="kor-body">
+        <!-- Esquerda: funções do K-B.D -->
+        <nav class="kor-menu" aria-label="Menu do K-B.D">
+          <div class="m-brand">K-B.D · Banco de Dados</div>
+          <div class="m-sec">Dados</div>
+          <button class="m-item active" type="button"><span class="m-ico">▣</span> Projetos</button>
+          <button class="m-item" type="button"><span class="m-ico">▦</span> Tabelas</button>
+          <button class="m-item" type="button"><span class="m-ico">&gt;_</span> Editor SQL</button>
+          <div class="m-sec">Sistema</div>
+          <button class="m-item" type="button"><span class="m-ico">⬡</span> Memória e dados</button>
+          <button class="m-item" type="button"><span class="m-ico">⇄</span> Lógicas</button>
+          <button class="m-item" type="button"><span class="m-ico">▤</span> Logs</button>
+          <div class="m-user">Super base SQL do projeto</div>
+        </nav>
+
+        <!-- Meio: produção — tabelas e SQL -->
+        <div class="kor-chat">
+          <div class="chat-scroll">
+            <div class="chat-head"><span class="dot"></span> Projeto K-AI APP · estrutura das tabelas</div>
+            <div class="tbl-card">
+              <div class="t-name">criacoes</div>
+              <p class="t-desc">Cada criação do Alfa, com a etapa do fluxo onde ela está.</p>
+              <span class="col-chip"><b>id</b> uuid</span><span class="col-chip"><b>nome</b> text</span><span class="col-chip"><b>etapa</b> text</span><span class="col-chip"><b>status</b> text</span><span class="col-chip"><b>objetivo</b> text</span><span class="col-chip"><b>imagem_url</b> text</span>
+            </div>
+            <div class="tbl-card">
+              <div class="t-name">tarefas</div>
+              <p class="t-desc">O que está sendo feito, executando e concluído — dentro do Ômega.</p>
+              <span class="col-chip"><b>id</b> uuid</span><span class="col-chip"><b>titulo</b> text</span><span class="col-chip"><b>responsavel</b> text</span><span class="col-chip"><b>estado</b> text</span><span class="col-chip"><b>criada_em</b> timestamp</span>
+            </div>
+            <div class="tbl-card">
+              <div class="t-name">memoria_ias</div>
+              <p class="t-desc">O que cada IA aprende e guarda: lógicas, comandos e gestos.</p>
+              <span class="col-chip"><b>id</b> uuid</span><span class="col-chip"><b>ia</b> text</span><span class="col-chip"><b>tipo</b> text</span><span class="col-chip"><b>conteudo</b> text</span><span class="col-chip"><b>atualizado_em</b> timestamp</span>
+            </div>
+            <p class="set-label" style="margin-top:4px;">Editor SQL</p>
+            <p class="sql-box"><span class="k">select</span> nome, etapa, status
+<span class="k">from</span> criacoes
+<span class="k">where</span> etapa = 'omega'
+<span class="k">order by</span> nome;</p>
+            <p class="msg dim">O K-B.D recebe a ideia do K-A.I, monta a lógica passo a passo e entrega pronta pro K-O.R construir.</p>
+          </div>
+        </div>
+
+        <!-- Direita: estrutura renderizada -->
+        <div class="kor-preview">
+          <div class="preview-bar">
+            <span class="pv-tab">◉ Renderizado</span>
+            <span class="pv-mode">Dashboard do projeto</span>
+          </div>
+          <div class="preview-stage">
+            <div class="mini-page">
+              <h3>Fluxo Alfa → Ômega</h3>
+              <p>Como os dados andam pelo projeto, etapa por etapa:</p>
+              <p><span class="file-chip">1 · ALFA — a ideia nasce</span></p>
+              <p><span class="file-chip">2 · K-A.I — entende e melhora</span></p>
+              <p><span class="file-chip">3 · K-B.D — monta a lógica e os dados</span></p>
+              <p><span class="file-chip">4 · K-O.R — constrói renderizado</span></p>
+              <p><span class="file-chip">5 · FORJA — gera e instala</span></p>
+              <p><span class="file-chip">6 · ÔMEGA — criação final</span></p>
+              <p style="margin-top:10px;">As tabelas ao lado guardam cada etapa: criações, tarefas e a memória das IAs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= FORJA: Ômega (formato Bolt.new) ================= -->
+    <section class="part-view" id="view-forja" aria-label="Página da Forja">
+      <div class="kor-topbar">
+        <button class="back-btn" type="button" data-nav="home">← Início</button>
+        <div class="kor-title">FORJA — Ômega</div>
+        <div class="kor-top-right">
+          <a class="tag" href="https://github.com/korvil-app/forja" target="_blank" rel="noopener">Repositório ↗</a>
+        </div>
+      </div>
+      <nav class="nav-chips" aria-label="Navegar pelo projeto">
+        <span class="nc-label">Ir para</span>
+        <button class="nav-chip" type="button" data-nav="home">Início</button>
+        <button class="nav-chip" type="button" data-nav="alfa">ALFA</button>
+        <button class="nav-chip" type="button" data-nav="sok">S.O.K.</button>
+        <button class="nav-chip" type="button" data-nav="kai">K-A.I</button>
+        <button class="nav-chip" type="button" data-nav="kbd">K-B.D</button>
+        <button class="nav-chip" type="button" data-nav="kor">K-O.R</button>
+        <button class="nav-chip violet active" type="button" data-nav="forja">FORJA · Ômega</button>
+      </nav>
+
+      <div class="kor-scale-outer">
+      <div class="kor-body">
+        <!-- Esquerda: funções da Forja -->
+        <nav class="kor-menu" aria-label="Menu da Forja">
+          <div class="m-brand">FORJA</div>
+          <div class="m-sec">Criar</div>
+          <button class="m-item active" type="button"><span class="m-ico">+</span> Novo projeto</button>
+          <div class="m-sec">Projetos</div>
+          <div id="forjaProjects">
+            <button class="m-item" type="button"><span class="m-ico">▣</span> sistemak / korvil-app2</button>
+          </div>
+          <button class="m-item" type="button"><span class="m-ico">▦</span> Todos os projetos</button>
+          <button class="m-item" type="button"><span class="m-ico">↗</span> Publicado</button>
+          <div class="m-user">Ômega: só é final quando passa pra cá</div>
+        </nav>
+
+        <!-- Meio: produção — pedir como conversa -->
+        <div class="kor-chat">
+          <div class="chat-scroll">
+            <div class="chat-head"><span class="dot"></span> Forja · produção</div>
+            <p class="msg" style="font-size:16px; font-weight:800;">O que você vai construir hoje?</p>
+            <p class="msg dim">Peça como conversa: a Forja monta os arquivos, gera e instala a criação. Quando fica pronta, ela passa pro Ômega.</p>
+            <p class="set-label">Arquivos do projeto</p>
+            <div class="idx-file"><span class="f-ico">▣</span><span><span class="f-name">app.html</span><br /><span class="f-desc">A página gerada</span></span></div>
+            <div class="idx-file"><span class="f-ico">✦</span><span><span class="f-name">ideia.md</span><br /><span class="f-desc">A ideia vinda do Alfa</span></span></div>
+            <div class="idx-file"><span class="f-ico">⇄</span><span><span class="f-name">logica.sql</span><br /><span class="f-desc">A lógica montada pelo K-B.D</span></span></div>
+            <div class="idx-file"><span class="f-ico">✎</span><span><span class="f-name">prompt.txt</span><br /><span class="f-desc">O prompt gerado pelo S.O.K.</span></span></div>
+            <div class="chat-extra"></div>
+          </div>
+          <form class="chat-input-row part-chat-form" id="forjaForm" data-reply="Forja: pedido recebido. Vou montar os arquivos do projeto e mostrar o resultado renderizado aqui do lado.">
+            <input type="text" id="forjaInput" placeholder="Descreva o que construir" autocomplete="off" aria-label="Pedido para a Forja" />
+            <button class="send-btn" type="submit">Criar</button>
+          </form>
+        </div>
+
+        <!-- Direita: renderizado — a home do cliente gerada -->
+        <div class="kor-preview">
+          <div class="preview-bar">
+            <span class="pv-tab">◉ Preview</span>
+            <span class="pv-mode">KORVIL APP · publicado</span>
+          </div>
+          <div class="preview-stage">
+            <div class="client-home" role="img" aria-label="Prévia renderizada da página inicial do KORVIL APP com os setores SISTEMA K, K-TP, K-AFORTUNADO e K-ALMA">
+              <h3>CENTRAL KORVIL</h3>
+              <p class="c-sub">A apresentação final da marca, pronta pra clientes</p>
+              <div class="sector-grid">
+                <div class="sector">SISTEMA K<small>Serviços</small></div>
+                <div class="sector">K-TP<small>Serviços</small></div>
+                <div class="sector">K-AFORTUNADO<small>Serviços</small></div>
+                <div class="sector">K-ALMA<small>Serviços</small></div>
+              </div>
+              <p class="c-foot">GERADO PELA FORJA · ÔMEGA</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= K-O.R: Construtor (formato AI Studio) ================= -->
+    <section class="part-view" id="view-kor" aria-label="Página inicial do K-O.R">
+      <div class="kor-topbar">
+        <button class="back-btn" type="button" data-nav="home">← Back to start</button>
+        <div class="kor-title">Korvil Auto WhatsApp</div>
+        <div class="kor-top-right">
+          <span class="tag">Remix</span>
+          <span class="tag">Publish</span>
+        </div>
+      </div>
+      <nav class="nav-chips" aria-label="Navegar pelo projeto">
+        <span class="nc-label">Ir para</span>
+        <button class="nav-chip" type="button" data-nav="home">Início</button>
+        <button class="nav-chip" type="button" data-nav="alfa">ALFA</button>
+        <button class="nav-chip" type="button" data-nav="sok">S.O.K.</button>
+        <button class="nav-chip" type="button" data-nav="kai">K-A.I</button>
+        <button class="nav-chip" type="button" data-nav="kbd">K-B.D</button>
+        <button class="nav-chip active" type="button" data-nav="kor">K-O.R</button>
+        <button class="nav-chip violet" type="button" data-nav="forja">FORJA · Ômega</button>
+      </nav>
+
+      <div class="kor-scale-outer">
+      <div class="kor-body">
+        <!-- Esquerda: menu de funções -->
+        <nav class="kor-menu" aria-label="Menu do K-O.R">
+          <div class="m-brand">Google AI Studio</div>
+          <div class="m-sec">Explore</div>
+          <button class="m-item active" type="button"><span class="m-ico">▣</span> Playground</button>
+          <button class="m-item" type="button"><span class="m-ico">◷</span> History</button>
+          <div class="m-sec">Build</div>
+          <button class="m-item" type="button"><span class="m-ico">+</span> New app</button>
+          <button class="m-item" type="button"><span class="m-ico">▦</span> My apps</button>
+          <button class="m-item" type="button"><span class="m-ico">▤</span> Gallery</button>
+          <div class="m-sec">Manage</div>
+          <button class="m-item" type="button"><span class="m-ico">↗</span> Dashboard</button>
+          <button class="m-item" type="button"><span class="m-ico">▥</span> Documentation</button>
+          <div class="m-user">korvil.p@gmail.com</div>
+        </nav>
+
+        <!-- Meio: conversa e produção -->
+        <div class="kor-chat">
+          <div class="chat-scroll">
+            <div class="chat-head"><span class="dot"></span> Gemini &nbsp;·&nbsp; Gemini 4 Hydrogen · <span style="color:var(--ink-3)">Canceled</span></div>
+            <p class="msg dim">…pausa configurável (15 a 30 segundos) entre mensagens.</p>
+            <p class="msg dim">• Painel de mensagens agendadas com barra de progresso em tempo real, botões de pausar, reagendar, disparar agora e excluir.</p>
+            <p class="msg dim">• Histórico detalhado de disparos com taxa de sucesso, data/hora e motivos de falha se houver.</p>
+            <div class="msg">
+              <h3>Instruções de Uso</h3>
+              <ol>
+                <li>Abra o link do aplicativo no navegador do celular ou computador.</li>
+                <li>Clique no botão do topo [ INSTALAR APP NO CELULAR ] para adicionar o ícone à tela inicial.</li>
+                <li>Com o número 5521997696393 no campo, clique em [ GERAR CÓDIGO DE CONEXÃO 8 DÍGITOS ].</li>
+                <li>Copie o código exibido e no WhatsApp acesse: Menu (3 pontinhos) &gt; Aparelhos conectados &gt; Conectar aparelho &gt; Conectar com número de telefone e insira o código.</li>
+                <li>Após o status mudar para CONECTADO REAL, selecione ou importe os contatos, redija a mensagem com variáveis {nome} e clique em [ AGENDAR ENVIO AUTOMÁTICO SOZINHO ] ou [ ENVIAR AGORA ].</li>
+              </ol>
+            </div>
+            <p class="msg"><span class="bubble-note">The dev server didn't start, please fix it</span></p>
+            <div class="chat-head"><span class="dot"></span> Gemini 4 Hydrogen · Running</div>
+            <div class="chat-extra"></div>
+          </div>
+          <form class="chat-input-row part-chat-form" data-reply="K-O.R: recebido. Vou aplicar isso no projeto e atualizar o Preview ao lado.">
+            <input type="text" placeholder="Make changes, add new features, ask for anything" autocomplete="off" aria-label="Mensagem para o K-O.R" />
+            <button class="send-btn" type="submit">Run</button>
+          </form>
+        </div>
+
+        <!-- Direita do meio: projeto renderizado (Preview) -->
+        <div class="kor-preview">
+          <div class="preview-bar">
+            <span class="pv-tab">◉ Preview</span>
+            <span class="pv-mode">&lt;/&gt; Code</span>
+          </div>
+          <div class="preview-stage">
+            <div class="app" role="img" aria-label="Prévia renderizada do app Korvil Auto WhatsApp: conectar WhatsApp sem QR Code">
+              <p class="a-badge">O NÚMERO DO WHATSAPP PRECISA ESTAR NO MESMO APARELHO</p>
+              <h2>Conecte seu WhatsApp <em>sem QR Code</em></h2>
+              <p class="a-sub">Insira seu número com DDD, clique no botão e use o código de 8 dígitos para conectar — sem escanear QR Code.</p>
+              <label>Seu número de telefone</label>
+              <div class="a-input">5521997696393</div>
+              <div class="a-btn">GERAR CÓDIGO DE CONEXÃO 8 DÍGITOS</div>
+              <div class="a-list">
+                <b>INSTRUÇÕES NO WHATSAPP</b>
+                1. Abra o WhatsApp no celular<br />
+                2. Toque em Menu ou Configurações<br />
+                3. Toque em Aparelhos conectados<br />
+                4. Toque em Conectar um aparelho<br />
+                5. Toque em “Conectar com número de telefone” e digite o código de 8 dígitos
+              </div>
+              <p class="a-foot">KORVIL AUTO WHATSAPP · PROJETO RENDERIZADO PELO K-O.R</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ponta direita: Run settings -->
+        <aside class="kor-settings" aria-label="Run settings">
+          <h2>Run settings</h2>
+          <div class="set-card">
+            <div class="s-name">Gemini 4 Hydrogen</div>
+            <div class="s-id">gemini-4-hydrogen</div>
+            <p>An efficient model with cutting-edge intelligence for fast, dependable execution across coding, agentic workflows, and multimodal knowledge work.</p>
+          </div>
+          <div class="set-card">
+            <div class="s-name" style="font-size:12.5px;">System instructions</div>
+            <p class="s-placeholder" style="margin-top:4px;">Optional tone and style instructions for the model</p>
+          </div>
+          <div class="set-label">Thinking level</div>
+          <select aria-label="Thinking level">
+            <option selected>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+          <div class="set-label">Tools</div>
+          <div class="toggle-row"><span>Structured outputs</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Structured outputs"></button></div>
+          <div class="toggle-row"><span>Code execution</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Code execution"></button></div>
+          <div class="toggle-row"><span>Function calling</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Function calling"></button></div>
+          <div class="toggle-row"><span>Grounding with Google Search<span class="t-sub">Source: Google Search</span></span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Grounding with Google Search"></button></div>
+          <div class="toggle-row"><span>URL context</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="URL context"></button></div>
+          <div class="set-label" style="margin-top:16px;">Advanced settings</div>
+        </aside>
+      </div>
+      </div>
+    </section>
+
+    <!-- Estrela mágica do comando "criar": aparece brilhando sobre a tela -->
+    <button id="magicStar" type="button" aria-label="Estrela mágica: tocar para ativar o comando CRIAR no console do Alfa">✦</button>
+
+    <script>
+      (function () {
+        var homeView = document.getElementById("homeView");
+        var views = {};
+        var viewEls = document.querySelectorAll(".part-view");
+        for (var v = 0; v < viewEls.length; v++) {
+          views[viewEls[v].id.replace("view-", "")] = viewEls[v];
+        }
+        var current = "home";
+
+        /* Telas sempre horizontais: em telas estreitas a área de trabalho é
+           desenhada na largura de referência e reduzida proporcionalmente,
+           menor e ajustada, sem empilhar e sem apertar as colunas. */
+        var DESIGN_W = 780;
+        function fitView(view) {
+          var outer = view.querySelector(".kor-scale-outer");
+          var body = view.querySelector(".kor-body");
+          if (!outer || !body) return;
+          var w = outer.clientWidth, h = outer.clientHeight;
+          if (!w || !h) return;
+          var s = w < DESIGN_W ? w / DESIGN_W : 1;
+          body.style.width = (w / s) + "px";
+          body.style.height = (h / s) + "px";
+          body.style.transform = "scale(" + s + ")";
+        }
+        function fitCurrent() {
+          if (current !== "home" && views[current]) fitView(views[current]);
+        }
+        window.addEventListener("resize", fitCurrent);
+
+        /* Navegação do Ômega: troca de tela na hora, na mesma página,
+           sem recarregar e sem sair do navegador. */
+        function showView(name) {
+          current = name;
+          if (name === "home") {
+            homeView.classList.remove("hidden");
+            for (var k in views) views[k].classList.remove("active");
+          } else {
+            homeView.classList.add("hidden");
+            for (var k2 in views) views[k2].classList.toggle("active", k2 === name);
+            fitView(views[name]);
+            requestAnimationFrame(function () { fitView(views[name]); });
+          }
+          window.scrollTo(0, 0);
+        }
+        var navBtns = document.querySelectorAll("[data-nav], [data-open]");
+        for (var n = 0; n < navBtns.length; n++) {
+          navBtns[n].addEventListener("click", function () {
+            showView(this.getAttribute("data-nav") || this.getAttribute("data-open"));
+          });
+        }
+
+        /* Menus laterais: marca o item ativo dentro da própria tela */
+        var allViews = document.querySelectorAll(".part-view");
+        for (var a = 0; a < allViews.length; a++) {
+          (function (view) {
+            var items = view.querySelectorAll(".kor-menu .m-item");
+            for (var i = 0; i < items.length; i++) {
+              items[i].addEventListener("click", function () {
+                if (this.hasAttribute("data-alfa")) return;
+                for (var j = 0; j < items.length; j++) items[j].classList.remove("active");
+                this.classList.add("active");
+              });
+            }
+          })(allViews[a]);
+        }
+
+        /* Run settings (K-O.R): interruptores */
+        var switches = document.querySelectorAll(".switch");
+        for (var s = 0; s < switches.length; s++) {
+          switches[s].addEventListener("click", function () {
+            this.setAttribute("aria-checked", this.getAttribute("aria-checked") === "true" ? "false" : "true");
+          });
+        }
+
+        /* Chats das telas: envia e mostra a resposta na própria conversa */
+        var forms = document.querySelectorAll(".part-chat-form");
+        for (var f = 0; f < forms.length; f++) {
+          (function (form) {
+            if (form.id === "kaiForm" || form.id === "alfaConsoleForm") return; /* Kai e o console do Alfa têm motores próprios */
+            form.addEventListener("submit", function (ev) {
+              ev.preventDefault();
+              var input = form.querySelector("input");
+              var text = input.value.trim();
+              if (!text) return;
+              var col = form.parentElement;
+              var extra = col.querySelector(".chat-extra");
+              var scroll = col.querySelector(".chat-scroll");
+              var userMsg = document.createElement("p");
+              userMsg.className = "msg user";
+              var bubble = document.createElement("span");
+              bubble.className = "bubble-note";
+              bubble.textContent = text;
+              userMsg.appendChild(bubble);
+              extra.appendChild(userMsg);
+              var reply = document.createElement("p");
+              reply.className = "msg dim";
+              reply.textContent = form.getAttribute("data-reply") || "Recebido.";
+              extra.appendChild(reply);
+              input.value = "";
+              if (scroll) scroll.scrollTop = scroll.scrollHeight;
+              if (form.id === "forjaForm") {
+                var list = document.getElementById("forjaProjects");
+                var item = document.createElement("button");
+                item.className = "m-item";
+                item.type = "button";
+                item.innerHTML = '<span class="m-ico">▣</span> ';
+                item.appendChild(document.createTextNode(text.length > 26 ? text.slice(0, 26) + "…" : text));
+                list.appendChild(item);
+              }
+            });
+          })(forms[f]);
+        }
+
+        /* ALFA: selecionar item na árvore ou no diagrama e editar */
+        var ALFA = {
+          "korvil-app": { name: "KORVIL APP", desc: "App pronto pra clientes: a apresentação final da marca. Daqui pra baixo, tudo é interno." },
+          "alfa": { name: "ALFA", desc: "Primeiro e primário: onde ficam as criações e as ideias do projeto. Tudo começa nele." },
+          "cientista": { name: "Cientista", desc: "No laboratório do Alfa: pesquisa, experimenta e testa." },
+          "inventor": { name: "Inventor", desc: "Cria, testa e prototipa a partir do que o Cientista descobre." },
+          "criacoes": { name: "Criações", desc: "As criações e invenções guardadas no Alfa, a semente de tudo." },
+          "sok": { name: "S.O.K.", desc: "Sistema Operacional do KORVIL: lê o Alfa e organiza o projeto. Não é uma IA — as IAs vivem dentro dele." },
+          "kai": { name: "K-A.I", desc: "O Arquiteto da Trindade: todas as IA, ideias, conversa e voz." },
+          "kbd": { name: "K-B.D", desc: "O Engenheiro da Trindade: monta as lógicas, os dados e a memória." },
+          "kor": { name: "K-O.R", desc: "O Construtor da Trindade: cria já renderizado — telas, vídeo, imagens e o scanner." },
+          "forja": { name: "FORJA", desc: "A máquina geradora do Ômega: gera e instala as criações quando ficam prontas." },
+          "projetos": { name: "Projetos", desc: "Os projetos dentro da Forja, em produção." },
+          "scanner": { name: "Scanner", desc: "Dentro da Forja: escaneia tudo e o Kai explica o que é, pra que serve e como usar." },
+          "omega": { name: "ÔMEGA", desc: "A conclusão final: só é final quando a criação passa pra cá." },
+          "tarefas": { name: "Tarefas", desc: "Dentro do Ômega: o que está sendo feito, executando e concluído." },
+          "index-omega": { name: "Index do Ômega", desc: "Esta página: a página inicial do projeto, só interna, de onde se navega por tudo." }
+        };
+        var alfaKey = "alfa";
+        var alfaName = document.getElementById("alfaName");
+        var alfaDesc = document.getElementById("alfaDesc");
+        function selectAlfa(key) {
+          if (!ALFA[key]) return;
+          alfaKey = key;
+          alfaName.value = ALFA[key].name;
+          alfaDesc.value = ALFA[key].desc;
+          var els = document.querySelectorAll("#view-alfa [data-alfa]");
+          for (var i = 0; i < els.length; i++) {
+            els[i].classList.toggle("sel", els[i].getAttribute("data-alfa") === key);
+          }
+        }
+        var alfaEls = document.querySelectorAll("#view-alfa [data-alfa]");
+        for (var e = 0; e < alfaEls.length; e++) {
+          alfaEls[e].addEventListener("click", function () { selectAlfa(this.getAttribute("data-alfa")); });
+        }
+        alfaName.addEventListener("input", function () {
+          ALFA[alfaKey].name = alfaName.value;
+          var els = document.querySelectorAll('#view-alfa .d-node[data-alfa="' + alfaKey + '"] .d-name');
+          for (var i = 0; i < els.length; i++) els[i].textContent = alfaName.value;
+        });
+        alfaDesc.addEventListener("input", function () { ALFA[alfaKey].desc = alfaDesc.value; });
+        var swatches = document.querySelectorAll("#alfaSwatches .swatch");
+        for (var w2 = 0; w2 < swatches.length; w2++) {
+          swatches[w2].addEventListener("click", function () {
+            for (var j = 0; j < swatches.length; j++) swatches[j].classList.remove("sel");
+            this.classList.add("sel");
+            var node = document.querySelector('#view-alfa .d-node[data-alfa="' + alfaKey + '"]');
+            if (node) node.style.setProperty("--dc", this.getAttribute("data-color"));
+          });
+        }
+        var attach = document.getElementById("alfaAttach");
+        var attachList = document.getElementById("alfaAttachList");
+        attach.addEventListener("change", function () {
+          for (var i = 0; i < attach.files.length; i++) {
+            var li = document.createElement("li");
+            li.textContent = attach.files[i].name + " → " + ALFA[alfaKey].name;
+            attachList.appendChild(li);
+          }
+          attach.value = "";
+        });
+        selectAlfa("alfa");
+
+        /* S.O.K.: tocar num repositório mostra a página dele renderizada */
+        var REPOS = {
+          "sok": { title: "S.O.K. — Sistema Operacional", desc: "O sistema operacional do KORVIL: lê o Alfa e transforma cada criação em código-fonte e prompts, organizados nas pastas certas de cada repositório.", files: ["README.md", "c.html"], url: "https://github.com/korvil-app/sok" },
+          "kai": { title: "K-A.I — Arquiteto", desc: "A IA principal do projeto: conversa, ideias, voz e o entendimento do que você quer fazer. Um só chat do Kai em todos os lugares.", files: ["index.html", "FLUXO.md", "multi-cameras.html", "voz-conversacao/"], url: "https://github.com/korvil-app/kai" },
+          "kbd": { title: "K-B.D — Engenheiro", desc: "Monta as lógicas de tudo: a super base SQL, os dados e a memória do projeto, e entrega a lógica pronta pro Construtor.", files: ["index.html", "FLUXO.md", "logicas-memoria/"], url: "https://github.com/korvil-app/kbd" },
+          "kor": { title: "K-O.R — Construtor", desc: "Cria já renderizado, como o AI Studio: telas, vídeo, imagens, as câmeras e o scanner — tudo que é visto passa por ele.", files: ["index.html", "FLUXO.md", "visao-cameras-scanner/"], url: "https://github.com/korvil-app/kor" },
+          "forja": { title: "FORJA — Ômega", desc: "A máquina que gera e instala as criações, como o Bolt.new. Dentro dela ficam Projetos e Scanner; o que passa pra cá é final.", files: ["index.html", "FLUXO.md"], url: "https://github.com/korvil-app/forja" },
+          "alfa": { title: "ALFA — a semente", desc: "Primeiro e primário: as criações e invenções no laboratório, com o Cientista e o Inventor. Se perder o projeto, é daqui que se recria tudo.", files: ["index.html", "FLUXO.md"], url: "https://github.com/korvil-app/alfa" },
+          "korvil-app": { title: "KORVIL APP — clientes", desc: "A apresentação final da marca: o app pronto pra clientes, com os setores SISTEMA K, K-TP, K-AFORTUNADO e K-ALMA.", files: ["index.html", "FLUXO.md"], url: "https://github.com/korvil-app/korvil-app" }
+        };
+        var repoRows = document.querySelectorAll("#repoList .repo-row");
+        for (var r = 0; r < repoRows.length; r++) {
+          repoRows[r].addEventListener("click", function () {
+            for (var j = 0; j < repoRows.length; j++) repoRows[j].classList.remove("sel");
+            this.classList.add("sel");
+            var repo = REPOS[this.getAttribute("data-repo")];
+            if (!repo) return;
+            document.getElementById("repoTitle").textContent = repo.title;
+            document.getElementById("repoDesc").textContent = repo.desc;
+            document.getElementById("repoRenderedName").textContent = "korvil-app/" + this.getAttribute("data-repo");
+            var filesEl = document.getElementById("repoFiles");
+            filesEl.innerHTML = "";
+            for (var i = 0; i < repo.files.length; i++) {
+              var chip = document.createElement("span");
+              chip.className = "file-chip";
+              chip.textContent = repo.files[i];
+              filesEl.appendChild(chip);
+            }
+            document.getElementById("repoLink").href = repo.url;
+          });
+        }
+
+        /* K-A.I: trilho de modos de IA */
+        var railChips = document.querySelectorAll("#kaiRail .rail-chip");
+        for (var m = 0; m < railChips.length; m++) {
+          railChips[m].addEventListener("click", function () {
+            for (var j = 0; j < railChips.length; j++) railChips[j].classList.remove("active");
+            this.classList.add("active");
+            document.getElementById("kaiModeLabel").textContent = this.getAttribute("data-mode");
+          });
+        }
+
+        /* ============ CRIAÇÕES: criador, criação, função + salvar contextos ============ */
+        var CREATIONS = [
+          { creator: "KORVIL", name: "Multi Câmeras", func: "Celular, webcam USB e câmera do notebook juntas ao vivo num monitor só, num link só, sem código de sala: cada câmera com a sua IA da Trindade focada — Kai na voz e na conversa, K-B.D nas lógicas e na memória, K-O.R na visão e no scanner.", stage: "Trindade · K-A.I, K-B.D e K-O.R" },
+          { creator: "KORVIL", name: "Korvil Auto WhatsApp", func: "Conecta o WhatsApp sem QR Code, com código de conexão de 8 dígitos, e agenda envios automáticos com pausa configurável entre as mensagens.", stage: "K-O.R · criado renderizado" },
+          { creator: "KORVIL", name: "Página Inicial do Projeto", func: "O Index interno do Ômega: mostra a estrutura toda do projeto e navega por todas as partes e telas sem sair da página. Só interna, nunca pra clientes.", stage: "Ômega · Index" },
+          { creator: "KORVIL", name: "Painel do Alfa", func: "Painel de criação do Alfa: árvore de pastas e arquivos do projeto todo, tela-diagrama editável (nomes, cores e descrições) e anexos de qualquer tipo de arquivo.", stage: "Alfa · criação" },
+          { creator: "KORVIL", name: "Scanner", func: "Escaneia tudo que a câmera vê e o Kai explica o que é, pra que serve e como usar.", stage: "Forja · visão do K-O.R" },
+          { creator: "KORVIL", name: "Organizador KORVIL APP", func: "O arquivo central do projeto: cada parte com menu de funções à esquerda, produção no meio e renderizado à direita, sempre na horizontal, com o Kai por voz e gestos.", stage: "S.O.K. · sistema" }
+        ];
+        function slugify(text) {
+          return text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        }
+        function contextText(list) {
+          var lines = ["CONTEXTOS DAS CRIAÇÕES — KORVIL", "Projeto: KORVIL APP · S.O.K. · fluxo Alfa → Ômega", "Salvo em: " + new Date().toLocaleString("pt-BR"), ""];
+          for (var i = 0; i < list.length; i++) {
+            lines.push("Criador: " + list[i].creator);
+            lines.push("Criação: " + list[i].name);
+            lines.push("Função: " + list[i].func);
+            lines.push("Etapa do fluxo: " + list[i].stage);
+            lines.push("");
+          }
+          return lines.join("\n");
+        }
+        function downloadText(filename, text) {
+          var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 800);
+        }
+        function renderCreations() {
+          var alfaBox = document.getElementById("alfaCreations");
+          var homeBox = document.getElementById("homeCreations");
+          alfaBox.innerHTML = "";
+          homeBox.innerHTML = "";
+          for (var i = 0; i < CREATIONS.length; i++) {
+            (function (c) {
+              var card = document.createElement("div");
+              card.className = "creation-card";
+              var cr = document.createElement("div");
+              cr.className = "cr-creator";
+              cr.innerHTML = "Criador · <b></b>";
+              cr.querySelector("b").textContent = c.creator;
+              var nm = document.createElement("div");
+              nm.className = "cr-name";
+              nm.textContent = c.name;
+              var fn = document.createElement("p");
+              fn.className = "cr-func";
+              fn.textContent = c.func;
+              var st = document.createElement("div");
+              st.className = "cr-stage";
+              st.textContent = c.stage;
+              var btn = document.createElement("button");
+              btn.className = "save-ctx-btn";
+              btn.type = "button";
+              btn.textContent = "Salvar contexto desta criação";
+              btn.addEventListener("click", function () {
+                downloadText("contexto-" + slugify(c.name) + ".txt", contextText([c]));
+              });
+              card.appendChild(cr); card.appendChild(nm); card.appendChild(fn); card.appendChild(st); card.appendChild(btn);
+              alfaBox.appendChild(card);
+
+              var row = document.createElement("div");
+              row.className = "home-creation";
+              var hc = document.createElement("div");
+              hc.className = "hc-creator";
+              hc.textContent = "Criador · " + c.creator;
+              var hn = document.createElement("div");
+              hn.className = "hc-name";
+              hn.textContent = c.name;
+              var hf = document.createElement("p");
+              hf.className = "hc-func";
+              hf.textContent = c.func;
+              row.appendChild(hc); row.appendChild(hn); row.appendChild(hf);
+              homeBox.appendChild(row);
+            })(CREATIONS[i]);
+          }
+        }
+        renderCreations();
+        document.getElementById("saveAllCtx").addEventListener("click", function () {
+          downloadText("contextos-de-todas-as-criacoes.txt", contextText(CREATIONS));
+        });
+        document.getElementById("creationForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var nameEl = document.getElementById("newCreationName");
+          var funcEl = document.getElementById("newCreationFunc");
+          var name = nameEl.value.trim();
+          if (!name) return;
+          CREATIONS.unshift({ creator: "KORVIL", name: name, func: funcEl.value.trim() || "Função a definir — o Kai organiza com você no chat.", stage: "Alfa · criação nova" });
+          nameEl.value = "";
+          funcEl.value = "";
+          renderCreations();
+        });
+
+        /* ============ K-A.I EVOLUÍDO: chat, reconhecimento de voz e comunicação ============ */
+        var kaiView = document.getElementById("view-kai");
+        var kaiForm = document.getElementById("kaiForm");
+        var kaiInput = kaiForm.querySelector("input");
+        var kaiExtra = kaiView.querySelector(".chat-extra");
+        var kaiScroll = kaiView.querySelector(".chat-scroll");
+        var kaiLive = document.getElementById("kaiLive");
+        var kaiStatus = document.getElementById("kaiVoiceStatus");
+        var sketchCap = document.getElementById("sketchCap");
+        var speakOn = true;
+
+        function kaiScrollDown() { if (kaiScroll) kaiScroll.scrollTop = kaiScroll.scrollHeight; }
+        function kaiAddUser(text) {
+          var p = document.createElement("p");
+          p.className = "msg user";
+          var b = document.createElement("span");
+          b.className = "bubble-note";
+          b.textContent = text;
+          p.appendChild(b);
+          kaiExtra.appendChild(p);
+          kaiScrollDown();
+        }
+        function kaiAddReply(text) {
+          var p = document.createElement("p");
+          p.className = "msg dim";
+          p.textContent = text;
+          kaiExtra.appendChild(p);
+          kaiScrollDown();
+        }
+        function kaiSpeak(text) {
+          if (!speakOn || !("speechSynthesis" in window)) return;
+          try {
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(text);
+            u.lang = "pt-BR";
+            var voices = window.speechSynthesis.getVoices();
+            for (var i = 0; i < voices.length; i++) {
+              if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("pt") === 0) { u.voice = voices[i]; break; }
+            }
+            window.speechSynthesis.speak(u);
+          } catch (e) { /* sem voz neste aparelho: a resposta escrita continua valendo */ }
+        }
+        function kaiHandle(text) {
+          text = (text || "").trim();
+          if (!text) return;
+          kaiAddUser(text);
+          sketchCap.textContent = "Desenhando: “" + (text.length > 60 ? text.slice(0, 60) + "…" : text) + "” — menu de funções à esquerda, produção no meio e o renderizado à direita, como em todas as telas do projeto.";
+          var t = text.toLowerCase();
+          var reply = null;
+          var navTo = null;
+          var wantsOpen = t.indexOf("abr") >= 0 || t.indexOf("mostr") >= 0 || t.indexOf("vai") >= 0 || t.indexOf("entra") >= 0;
+          if (wantsOpen) {
+            var targets = [["k-o.r", "kor", "K-O.R"], ["kor", "kor", "K-O.R"], ["k-b.d", "kbd", "K-B.D"], ["kbd", "kbd", "K-B.D"], ["k-a.i", "kai", "K-A.I"], ["alfa", "alfa", "Alfa"], ["s.o.k", "sok", "S.O.K."], ["sok", "sok", "S.O.K."], ["forja", "forja", "Forja"], ["início", "home", "início"], ["inicio", "home", "início"]];
+            for (var i = 0; i < targets.length; i++) {
+              if (t.indexOf(targets[i][0]) >= 0) { navTo = targets[i][1]; reply = "Abrindo " + targets[i][2] + " pra você, chefe."; break; }
+            }
+          }
+          if (!reply && (t.indexOf("cria") >= 0 && t.indexOf("nova") >= 0 || t.indexOf("criar") >= 0)) {
+            reply = "Boa, chefe. Criação nova nasce no Alfa: me fala o nome e a função dela que eu já deixo registrada no painel de criação, com o contexto pronto pra salvar.";
+          }
+          if (!reply && t.indexOf("cria") >= 0) {
+            reply = "Você já tem " + CREATIONS.length + " criações montadas, chefe — a mais recente é “" + CREATIONS[0].name + "”. Todas estão na página inicial e no painel do Alfa, cada uma com criador, função e o botão de salvar o contexto.";
+          }
+          if (!reply && t.indexOf("fluxo") >= 0) {
+            reply = "O fluxo é Alfa → Ômega, chefe: a ideia nasce no Alfa, eu entendo e melhoro, o K-B.D monta a lógica e os dados, o K-O.R constrói renderizado, a Forja gera e instala — e só é final quando chega ao Ômega.";
+          }
+          if (!reply) {
+            reply = "Entendi, chefe. Vou organizar isso: passo a ideia pro K-B.D montar a lógica e o K-O.R constrói renderizado. O desenho do que está sendo criado está aqui do lado, e os arquivos aparecem indexados.";
+          }
+          kaiAddReply("Kai: " + reply);
+          kaiSpeak(reply);
+          if (navTo) {
+            var dest = navTo;
+            setTimeout(function () { showView(dest); }, 1100);
+          }
+        }
+        kaiForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var text = kaiInput.value;
+          kaiInput.value = "";
+          kaiHandle(text);
+        });
+        var suggestBtns = kaiView.querySelectorAll(".suggest");
+        for (var sg = 0; sg < suggestBtns.length; sg++) {
+          suggestBtns[sg].addEventListener("click", function () { kaiHandle(this.getAttribute("data-say")); });
+        }
+        var speakToggle = document.getElementById("kaiSpeakToggle");
+        speakToggle.addEventListener("click", function () {
+          speakOn = !speakOn;
+          this.classList.toggle("on", speakOn);
+          this.textContent = speakOn ? "Resposta falada: ligada" : "Resposta falada: desligada";
+          if (!speakOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+        });
+
+        /* Reconhecimento de voz: palavra de ativação "Kai", apito, transcrição ao vivo */
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        var micBtn = document.getElementById("kaiMicBtn");
+        var recog = null, wantListening = false, armed = false, audioCtx = null;
+        function beep() {
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = audioCtx || new AC();
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = 880;
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.3);
+          } catch (e) { /* sem áudio: segue só com a transcrição */ }
+        }
+        function setKaiStatus(msg) { if (kaiStatus) kaiStatus.textContent = msg; }
+        function stopListening() {
+          wantListening = false;
+          armed = false;
+          if (recog) { try { recog.stop(); } catch (e) {} }
+          micBtn.classList.remove("listening");
+          micBtn.setAttribute("aria-pressed", "false");
+          kaiLive.classList.remove("on");
+          kaiLive.textContent = "";
+          setKaiStatus("Reconhecimento de voz: desligado. Toque no microfone do chat, fala “Kai” que eu apito e te ouço.");
+        }
+        function startListening() {
+          recog = new SR();
+          recog.lang = "pt-BR";
+          recog.continuous = true;
+          recog.interimResults = true;
+          recog.onresult = function (ev) {
+            var interim = "";
+            for (var i = ev.resultIndex; i < ev.results.length; i++) {
+              var res = ev.results[i];
+              var txt = res[0].transcript;
+              if (res.isFinal) {
+                var finalText = txt.trim();
+                var low = finalText.toLowerCase();
+                if (!armed) {
+                  var idx = low.indexOf("kai");
+                  if (idx >= 0) {
+                    beep();
+                    var rest = finalText.slice(idx + 3).replace(/^[\s,.:;!-]+/, "").trim();
+                    if (rest) {
+                      kaiHandle(rest);
+                      setKaiStatus("Kai: comando executado. Fala “Kai” de novo pro próximo comando — ou continua falando que eu sigo ouvindo.");
+                    } else {
+                      armed = true;
+                      setKaiStatus("Kai: estou te ouvindo, chefe. Fala o comando.");
+                      kaiLive.textContent = "Kai ouvindo… fala o comando";
+                      kaiLive.classList.add("on");
+                    }
+                  }
+                } else {
+                  armed = false;
+                  kaiHandle(finalText);
+                  setKaiStatus("Kai: comando executado. Fala “Kai” de novo pro próximo comando — ou continua falando que eu sigo ouvindo.");
+                }
+              } else {
+                interim += txt;
+              }
+            }
+            if (interim) {
+              kaiLive.textContent = "Ouvindo: " + interim;
+              kaiLive.classList.add("on");
+            }
+          };
+          recog.onend = function () {
+            if (wantListening) { try { recog.start(); } catch (e) {} }
+          };
+          recog.onerror = function (ev) {
+            if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+              wantListening = false;
+              micBtn.classList.remove("listening");
+              micBtn.setAttribute("aria-pressed", "false");
+              setKaiStatus("O microfone foi bloqueado neste navegador. Libera o microfone pra falar comigo — o chat escrito funciona do mesmo jeito.");
+            }
+          };
+          wantListening = true;
+          try { recog.start(); } catch (e) {}
+          micBtn.classList.add("listening");
+          micBtn.setAttribute("aria-pressed", "true");
+          setKaiStatus("Reconhecimento de voz: ligado. Fala “Kai” que eu apito, te ouço e mostro sua fala escrita aqui no chat.");
+        }
+        micBtn.addEventListener("click", function () {
+          if (!SR) {
+            setKaiStatus("Este navegador não tem reconhecimento de voz (o Chrome no Android tem). Sem ele, fala comigo pelo chat escrito que funciona igual.");
+            kaiAddReply("Kai: neste navegador eu não consigo ouvir sua voz, chefe — mas o chat escrito funciona do mesmo jeito, é só digitar aqui embaixo.");
+            return;
+          }
+          if (wantListening) stopListening(); else startListening();
+        });
+
+        /* ============ LOOPING AUTOMÁTICO: o destaque anda pelo fluxo sozinho ============ */
+        var loopSteps = document.querySelectorAll(".loop-step");
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (loopSteps.length && !reduceMotion) {
+          var loopIdx = 0;
+          setInterval(function () {
+            for (var i = 0; i < loopSteps.length; i++) loopSteps[i].classList.remove("on");
+            /* acende a mesma etapa nas duas faixas (inicial e Alfa) */
+            var perStrip = 9;
+            for (var s2 = 0; s2 < loopSteps.length; s2++) {
+              if (s2 % perStrip === loopIdx % perStrip) loopSteps[s2].classList.add("on");
+            }
+            loopIdx++;
+          }, 950);
+        }
+
+        /* ============ ALFA UNIVERSAL: console, criação mágica, seletor, câmeras e CGM ============ */
+        var alfaLog = document.getElementById("alfaLog");
+        var alfaForm = document.getElementById("alfaConsoleForm");
+        var alfaInput = document.getElementById("alfaConsoleInput");
+        var magicBadge = document.getElementById("magicBadge");
+        var magicStar = document.getElementById("magicStar");
+        var magicNameEl = document.getElementById("magicName");
+        var renderName = document.getElementById("alfaRenderName");
+        var renderFunc = document.getElementById("alfaRenderFunc");
+        var magicArmed = false;
+        var colorCycle = ["var(--cyan)", "var(--violet)", "var(--green)", "var(--gold)"];
+        var colorSoft = ["var(--cyan-soft)", "var(--violet-soft)", "rgba(13,138,95,.12)", "rgba(154,106,18,.14)"];
+        var lastStageEl = null, lastColorIdx = 0;
+
+        function alfaSay(html, isUser) {
+          var p = document.createElement("p");
+          p.className = "cmsg" + (isUser ? " user" : "");
+          p.innerHTML = html;
+          alfaLog.appendChild(p);
+          alfaLog.scrollTop = alfaLog.scrollHeight;
+        }
+        function alfaSayText(who, text) {
+          var p = document.createElement("p");
+          p.className = "cmsg";
+          var b = document.createElement("b");
+          b.textContent = who + ": ";
+          p.appendChild(b);
+          p.appendChild(document.createTextNode(text));
+          alfaLog.appendChild(p);
+          alfaLog.scrollTop = alfaLog.scrollHeight;
+        }
+        function addDiagramNode(name) {
+          var flow = document.querySelector("#view-alfa .d-flow");
+          if (!flow) return;
+          var btn = document.createElement("button");
+          btn.className = "d-node";
+          btn.type = "button";
+          btn.style.setProperty("--dc", "var(--gold)");
+          var nm = document.createElement("span");
+          nm.className = "d-name";
+          nm.textContent = name.length > 22 ? name.slice(0, 22) + "…" : name;
+          var rl = document.createElement("span");
+          rl.className = "d-role";
+          rl.textContent = "Criação nova · no fluxo";
+          btn.appendChild(nm); btn.appendChild(rl);
+          flow.appendChild(btn);
+        }
+        function placeStageEl(kind, x, y, w, h, label) {
+          var box = document.getElementById("stageEls");
+          var el = document.createElement("div");
+          el.className = "stage-el" + (kind === "circle" ? " circle" : "");
+          el.style.left = x + "px"; el.style.top = y + "px";
+          el.style.width = Math.max(w, 30) + "px"; el.style.height = Math.max(h, 24) + "px";
+          el.textContent = label;
+          box.appendChild(el);
+          lastStageEl = el; lastColorIdx = 0;
+          return el;
+        }
+        function registerCreation(name, funcText, via) {
+          CREATIONS.unshift({ creator: "KORVIL", name: name, func: funcText, stage: "Alfa · criação nova (" + via + ")" });
+          renderCreations();
+          addDiagramNode(name);
+          renderName.textContent = name;
+          renderFunc.textContent = funcText + " — salva no Alfa e enviada pro fluxo: S.O.K. → K-A.I → K-B.D → K-O.R → Forja → Ômega → KORVIL APP.";
+          placeStageEl("rect", 18, 16, 150, 56, name);
+          document.getElementById("shapeLabel").textContent = "Criação “" + name + "” desenhada na área do seletor — dá pra melhorar ou mudar a cor aqui do lado.";
+        }
+        function doMagicCreate(rawText) {
+          var text = rawText.replace(/^criar[:\s✦]*/i, "").trim();
+          var name = magicNameEl.value.trim();
+          if (!name) name = text ? (text.length > 34 ? text.slice(0, 34) + "…" : text) : "Criação nova";
+          var func = text || "Criada pelo comando mágico do Alfa, já montada e funcionando.";
+          registerCreation(name, func, "comando mágico CRIAR");
+          alfaSayText("Alfa ✦", "Criado: “" + name + "”. Já montei funcionando, salvei nas criações do Alfa com o contexto e enviei pro lugar mais coerente do fluxo. Se quiser, pede “melhorar” ou “mudar” que eu ajusto a mesma criação.");
+          magicNameEl.value = "";
+          disarmMagic();
+        }
+        function armMagicStar() {
+          magicStar.classList.add("on");
+          alfaSayText("Alfa ✦", "Estrela mágica na tela, chefe. Toca nela 1x que o comando CRIAR entra no console — aí é só falar ou digitar o que criar.");
+        }
+        function disarmMagic() {
+          magicArmed = false;
+          magicBadge.classList.remove("on");
+          magicStar.classList.remove("on");
+        }
+        document.getElementById("magicForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          armMagicStar();
+        });
+        magicStar.addEventListener("click", function () {
+          magicArmed = true;
+          magicBadge.classList.add("on");
+          magicStar.classList.remove("on");
+          alfaInput.value = "CRIAR: ";
+          alfaInput.focus();
+          alfaSayText("Alfa ✦", "Comando CRIAR ativo no console. Fala ou digita o que você quer criar, do jeito que vier — eu monto o resto.");
+        });
+
+        /* Roteador de comandos: chama cada IA/ferramenta pela função, sem sair do Alfa */
+        var ROUTES = [
+          { re: /(k-b\.d|kbd|lógica|logica|sql|banco de dados|tabela|memória|memoria|dado)/i, who: "K-B.D · Engenheiro", act: "montei a lógica passo a passo, organizei os dados e guardei na memória do projeto. A lógica pronta segue pro K-O.R construir." },
+          { re: /(k-o\.r|kor|câmera|camera|visão|visao|scanner|escanear|imagem|vídeo|video|css|layout|template|visual|tela)/i, who: "K-O.R · Construtor", act: "cuido da parte visual: construí já renderizado e deixei a prévia atualizada. Câmeras e scanner também são comigo — é só pedir “abrir câmeras”." },
+          { re: /(s\.o\.k|sok|terminal|prompt|repositório|repositorio|estrutura|organiza|arquivo)/i, who: "S.O.K. · Sistema Operacional", act: "li o Alfa, transformei em código e prompts e organizei cada coisa na pasta e no lugar certos do projeto." },
+          { re: /(forja|ômega|omega|gerar|instalar|publicar|final)/i, who: "Forja · Ômega", act: "recebi pelo fluxo, gerei a criação final e deixei pronta pra implementar no KORVIL APP. O que faltar complementar volta pro Alfa no looping." },
+          { re: /(k-a\.i|kai|voz|conversa|ideia|idéia|fala|conversar)/i, who: "K-A.I · Kai, o Arquiteto", act: "entendi a ideia, melhorei o que dava e já passei pro fluxo: K-B.D monta a lógica e o K-O.R constrói renderizado." }
+        ];
+        function alfaCommand(raw) {
+          var text = (raw || "").trim();
+          if (!text) return;
+          var userP = document.createElement("p");
+          userP.className = "cmsg user";
+          userP.textContent = text;
+          alfaLog.appendChild(userP);
+          alfaLog.scrollTop = alfaLog.scrollHeight;
+
+          if (magicArmed || /^criar\b/i.test(text)) { doMagicCreate(text); return; }
+          var low = text.toLowerCase();
+
+          if (/(pausar|parar) (as )?câmeras|pausar cameras/.test(low)) { pauseCams(); alfaSayText("CGM", "Palma aberta reconhecida por comando: câmeras pausadas."); return; }
+          if (/confirmar|polegar/.test(low)) { alfaSayText("CGM", "Polegar pra cima: confirmado. Sigo executando sem perguntar de novo."); return; }
+          if (/(abrir|ligar|mostrar) (as )?câmeras|(abrir|ligar) cameras/.test(low)) { startCamA(); alfaSayText("K-O.R · Construtor", "Abrindo as câmeras aqui no Alfa — câmera 1 com o K-A.I, câmera 2 com o K-B.D e a tela compartilhada comigo."); return; }
+          if (/salvar (todos |os )?contextos?/.test(low)) { downloadText("contextos-de-todas-as-criacoes.txt", contextText(CREATIONS)); alfaSayText("Alfa", "Contextos de todas as " + CREATIONS.length + " criações salvos num arquivo só, chefe."); return; }
+          if (/(melhorar|aprimorar)/.test(low) && lastStageEl) {
+            lastStageEl.classList.add("improved");
+            alfaSayText("Alfa ✦", "Melhorei a última criação: visual reforçado, sombra e acabamento aplicados — e a mudança já está salva no contexto dela.");
+            return;
+          }
+          if (/(mudar|trocar) (a )?cor/.test(low) && lastStageEl) { recolorLast(); alfaSayText("Alfa ✦", "Cor trocada na última criação e salva. Pede de novo que eu passo pra próxima cor."); return; }
+
+          var wantsOpen = /(abr|mostr|vai|entra)/.test(low);
+          if (wantsOpen) {
+            var targets = [["k-o.r", "kor", "K-O.R"], ["k-b.d", "kbd", "K-B.D"], ["k-a.i", "kai", "K-A.I"], ["alfa", "alfa", "Alfa"], ["s.o.k", "sok", "S.O.K."], ["forja", "forja", "Forja"], ["início", "home", "início"], ["inicio", "home", "início"]];
+            for (var i = 0; i < targets.length; i++) {
+              if (low.indexOf(targets[i][0]) >= 0) {
+                var dest = targets[i][1], label = targets[i][2];
+                alfaSayText("Alfa", "Abrindo " + label + " — sem sair daqui, é o Ômega navegando por tudo.");
+                setTimeout(function () { showView(dest); }, 900);
+                return;
+              }
+            }
+          }
+          for (var r2 = 0; r2 < ROUTES.length; r2++) {
+            if (ROUTES[r2].re.test(text)) { alfaSayText(ROUTES[r2].who, "recebi “" + (text.length > 70 ? text.slice(0, 70) + "…" : text) + "” — " + ROUTES[r2].act); return; }
+          }
+          alfaSayText("Alfa", "entendi, chefe. Usei o que o projeto tem de mais coerente pra isso e organizei aqui dentro: o Kai entende, o K-B.D monta a lógica, o K-O.R constrói e tudo segue no fluxo até o Ômega. O contexto ficou salvo nas criações.");
+        }
+        alfaForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var v = alfaInput.value;
+          alfaInput.value = "";
+          alfaCommand(v);
+        });
+
+        /* Microfone do console do Alfa */
+        var alfaMicBtn = document.getElementById("alfaMicBtn");
+        var alfaRecog = null, alfaListening = false;
+        alfaMicBtn.addEventListener("click", function () {
+          var SR2 = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR2) { alfaSayText("Alfa", "este navegador não tem reconhecimento de voz (o Chrome no Android tem). Digita o comando que funciona do mesmo jeito."); return; }
+          if (alfaListening) { alfaListening = false; try { alfaRecog.stop(); } catch (e) {} alfaMicBtn.classList.remove("listening"); alfaMicBtn.setAttribute("aria-pressed", "false"); return; }
+          alfaRecog = new SR2();
+          alfaRecog.lang = "pt-BR";
+          alfaRecog.interimResults = false;
+          alfaRecog.onresult = function (ev) {
+            var said = ev.results[0][0].transcript.trim();
+            alfaListening = false;
+            alfaMicBtn.classList.remove("listening");
+            alfaMicBtn.setAttribute("aria-pressed", "false");
+            alfaCommand(said);
+          };
+          alfaRecog.onend = function () { alfaListening = false; alfaMicBtn.classList.remove("listening"); alfaMicBtn.setAttribute("aria-pressed", "false"); };
+          alfaRecog.onerror = function () { alfaListening = false; alfaMicBtn.classList.remove("listening"); alfaMicBtn.setAttribute("aria-pressed", "false"); };
+          alfaListening = true;
+          try { alfaRecog.start(); } catch (e) {}
+          alfaMicBtn.classList.add("listening");
+          alfaMicBtn.setAttribute("aria-pressed", "true");
+        });
+
+        /* ============ SELETOR MÁGICO: arrastar, reconhecer a forma e criar ============ */
+        var stage = document.getElementById("magicStage");
+        var svg = document.getElementById("magicSvg");
+        var line = document.getElementById("magicLine");
+        var shapeLabel = document.getElementById("shapeLabel");
+        var drawing = false, pts = [];
+        function stagePos(ev) {
+          var rect = stage.getBoundingClientRect();
+          var scaleX = stage.offsetWidth / rect.width, scaleY = stage.offsetHeight / rect.height;
+          return { x: (ev.clientX - rect.left) * scaleX, y: (ev.clientY - rect.top) * scaleY };
+        }
+        function classify(p) {
+          var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9, i;
+          for (i = 0; i < p.length; i++) { minX = Math.min(minX, p[i].x); minY = Math.min(minY, p[i].y); maxX = Math.max(maxX, p[i].x); maxY = Math.max(maxY, p[i].y); }
+          var w = maxX - minX, h = maxY - minY;
+          if (w < 14 || h < 14) return null;
+          var first = p[0], last = p[p.length - 1];
+          var closed = Math.hypot(first.x - last.x, first.y - last.y) < 0.3 * Math.max(w, h);
+          var cx = minX + w / 2, cy = minY + h / 2;
+          var meanR = 0;
+          for (i = 0; i < p.length; i++) meanR += Math.hypot(p[i].x - cx, p[i].y - cy);
+          meanR /= p.length;
+          var varR = 0;
+          for (i = 0; i < p.length; i++) { var d = Math.hypot(p[i].x - cx, p[i].y - cy) - meanR; varR += d * d; }
+          varR = Math.sqrt(varR / p.length) / (meanR || 1);
+          var ratio = w / h;
+          if (closed && varR < 0.16 && ratio > 0.65 && ratio < 1.5) return { kind: "circle", label: "círculo", x: minX, y: minY, w: w, h: h };
+          if (closed) return { kind: "rect", label: (ratio > 0.8 && ratio < 1.25) ? "quadrado" : "retângulo", x: minX, y: minY, w: w, h: h };
+          return { kind: "free", label: "desenho livre", x: minX, y: minY, w: w, h: h };
+        }
+        stage.addEventListener("pointerdown", function (ev) {
+          drawing = true; pts = [stagePos(ev)];
+          try { stage.setPointerCapture(ev.pointerId); } catch (e) {}
+          line.setAttribute("points", pts[0].x + "," + pts[0].y);
+        });
+        stage.addEventListener("pointermove", function (ev) {
+          if (!drawing) return;
+          pts.push(stagePos(ev));
+          var str = "";
+          for (var i = 0; i < pts.length; i++) str += pts[i].x + "," + pts[i].y + " ";
+          line.setAttribute("points", str);
+        });
+        function finishDraw() {
+          if (!drawing) return;
+          drawing = false;
+          line.setAttribute("points", "");
+          var res = classify(pts);
+          if (!res) { shapeLabel.textContent = "Traço muito pequeno — arrasta um pouco mais pra eu reconhecer a forma."; return; }
+          var el = placeStageEl(res.kind === "circle" ? "circle" : "rect", res.x, res.y, res.w, res.h, res.label);
+          if (res.kind === "free") { el.style.borderStyle = "dashed"; el.style.background = "transparent"; }
+          shapeLabel.textContent = "Seletor mágico reconheceu: " + res.label + ". Criei o elemento na tela — “Melhorar a última forma” e “Mudar a cor” ajustam ele, e pelo console você pede qualquer mudança.";
+          alfaSayText("Alfa ✦", "Seletor mágico: reconheci um " + res.label + " e criei o elemento na área de criação. Salvei no contexto da tela — pede pra melhorar ou mudar quando quiser.");
+        }
+        stage.addEventListener("pointerup", finishDraw);
+        stage.addEventListener("pointercancel", finishDraw);
+        function recolorLast() {
+          if (!lastStageEl) return;
+          lastColorIdx = (lastColorIdx + 1) % colorCycle.length;
+          lastStageEl.style.borderColor = colorCycle[lastColorIdx];
+          lastStageEl.style.background = colorSoft[lastColorIdx];
+        }
+        document.getElementById("shapeImprove").addEventListener("click", function () {
+          if (!lastStageEl) { shapeLabel.textContent = "Ainda não tem forma pra melhorar — arrasta na área pra criar uma."; return; }
+          lastStageEl.classList.add("improved");
+          shapeLabel.textContent = "Forma melhorada: acabamento, sombra e presença reforçados — mudança salva no contexto.";
+        });
+        document.getElementById("shapeRecolor").addEventListener("click", function () {
+          if (!lastStageEl) { shapeLabel.textContent = "Ainda não tem forma pra recolorir — arrasta na área pra criar uma."; return; }
+          recolorLast();
+          shapeLabel.textContent = "Cor trocada e salva. Toca de novo pra passar pra próxima cor.";
+        });
+        document.getElementById("shapeClear").addEventListener("click", function () {
+          document.getElementById("stageEls").innerHTML = "";
+          lastStageEl = null;
+          shapeLabel.textContent = "Área limpa. Arrasta pra criar a próxima forma.";
+        });
+
+        /* ============ CÂMERAS, TELA E CGM ============ */
+        var camStatus = document.getElementById("camStatus");
+        var streams = [];
+        function bindStream(videoId, offId, stream, label) {
+          var v = document.getElementById(videoId);
+          v.srcObject = stream;
+          streams.push(stream);
+          var off = document.getElementById(offId);
+          if (off) off.style.display = "none";
+          camStatus.textContent = label;
+        }
+        function startCamA() {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camStatus.textContent = "Este navegador não libera câmera aqui dentro. No Chrome do celular ou do computador funciona."; return; }
+          navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true }).then(function (stream) {
+            bindStream("camA", "camAOff", stream, "Câmera 1 ligada com microfone — K-A.I ouvindo e vendo junto. Fala os comandos no console ou usa os gestos CGM.");
+          }).catch(function () {
+            navigator.mediaDevices.getUserMedia({ video: true }).then(function (stream) {
+              bindStream("camA", "camAOff", stream, "Câmera 1 ligada (sem microfone neste aparelho). A conversa segue pelo console.");
+            }).catch(function () { camStatus.textContent = "A câmera 1 foi bloqueada. Libera a câmera e o microfone nas permissões do navegador e toca de novo."; });
+          });
+        }
+        document.getElementById("camStartBtn").addEventListener("click", startCamA);
+        document.getElementById("camSecondBtn").addEventListener("click", function () {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) { camStatus.textContent = "Este navegador não lista as câmeras do aparelho."; return; }
+          navigator.mediaDevices.enumerateDevices().then(function (devs) {
+            var cams = [];
+            for (var i = 0; i < devs.length; i++) if (devs[i].kind === "videoinput") cams.push(devs[i]);
+            if (cams.length < 2) { camStatus.textContent = "Só achei uma câmera neste aparelho. A segunda câmera entra ligando outro aparelho (celular ou webcam USB) — no arquivo Multi Câmeras todas aparecem juntas no monitor."; return; }
+            navigator.mediaDevices.getUserMedia({ video: { deviceId: { exact: cams[1].deviceId } } }).then(function (stream) {
+              bindStream("camB", "camBOff", stream, "Câmera 2 ligada — K-B.D acompanhando pelas lógicas e pela memória.");
+            }).catch(function () { camStatus.textContent = "Não consegui abrir a segunda câmera agora."; });
+          });
+        });
+        document.getElementById("screenBtn").addEventListener("click", function () {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) { camStatus.textContent = "Compartilhar a tela não existe neste navegador/aparelho — no computador, pelo Chrome, funciona."; return; }
+          navigator.mediaDevices.getDisplayMedia({ video: true }).then(function (stream) {
+            bindStream("camScreen", "camScreenOff", stream, "Tela compartilhada — o K-O.R está vendo a tela junto, em tempo real.");
+          }).catch(function () { camStatus.textContent = "Compartilhamento de tela cancelado."; });
+        });
+        function stopAllCams() {
+          for (var i = 0; i < streams.length; i++) {
+            var tracks = streams[i].getTracks();
+            for (var t = 0; t < tracks.length; t++) tracks[t].stop();
+          }
+          streams = [];
+          var ids = [["camA", "camAOff"], ["camB", "camBOff"], ["camScreen", "camScreenOff"]];
+          for (var j = 0; j < ids.length; j++) {
+            var v = document.getElementById(ids[j][0]);
+            v.srcObject = null;
+            var off = document.getElementById(ids[j][1]);
+            if (off) off.style.display = "flex";
+          }
+          camStatus.textContent = "Câmeras e tela desligadas.";
+        }
+        function pauseCams() {
+          var ids = ["camA", "camB", "camScreen"];
+          for (var i = 0; i < ids.length; i++) { var v = document.getElementById(ids[i]); if (v.srcObject) v.pause(); }
+          camStatus.textContent = "Câmeras pausadas pelo gesto de palma aberta. Toca em ligar de novo pra retomar.";
+        }
+        document.getElementById("camStopBtn").addEventListener("click", stopAllCams);
+        var cgmBtns = document.querySelectorAll("[data-cgm]");
+        for (var g = 0; g < cgmBtns.length; g++) {
+          cgmBtns[g].addEventListener("click", function () {
+            var cmd = this.getAttribute("data-cgm");
+            if (cmd === "pausar") { pauseCams(); alfaSayText("CGM", "Gesto ✋ palma aberta: câmeras pausadas."); }
+            if (cmd === "fechar") { stopAllCams(); if (alfaListening) { try { alfaRecog.stop(); } catch (e) {} alfaListening = false; alfaMicBtn.classList.remove("listening"); } alfaSayText("CGM", "Gesto ✊ mão fechada: câmera e microfone desligados na hora — gesto de privacidade."); }
+            if (cmd === "apontar") { alfaInput.focus(); alfaSayText("CGM", "Gesto 👉 apontar: foco no console do Alfa. Fala ou digita o comando apontado."); }
+            if (cmd === "confirmar") { alfaSayText("CGM", "Gesto 👍 polegar pra cima: confirmado e executado — sem perguntar de novo."); }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
