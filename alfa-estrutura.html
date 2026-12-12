@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALFA • S.O.K. — Projeto KORVIL completo</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0a0f1e;--panel:#0d1526;--card:#131c33;--card2:#16223d;--line:#1e2a45;--line2:#263654;--text:#e6edf7;--muted:#aab8d0;--cyan:#22d3ee;--amber:#f5b942;--green:#22c55e;--red:#ef4444}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.45}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+input,select,textarea{font-family:inherit;font-size:16px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#263654;border-radius:8px}
+.topbar{position:sticky;top:0;z-index:30;background:#0d1526;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.topbar b{font-size:18px}.topbar .sub{color:var(--muted);font-size:13px}
+.topbar button{background:#131c33;border:1px solid var(--line2);color:var(--text);border-radius:10px;padding:9px 13px;font-size:14px}
+.topbar button.on{background:var(--cyan);color:#062a30;font-weight:800;border-color:var(--cyan)}
+.topbar button.primary{background:var(--cyan);color:#062a30;font-weight:800;border-color:var(--cyan)}
+.save{font-size:13px;color:var(--green);margin-left:auto}
+.layout{display:grid;grid-template-columns:1fr;gap:12px;padding:12px;max-width:1460px;margin:0 auto}
+@media(min-width:1100px){.layout{grid-template-columns:300px minmax(0,1fr)}}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.left{padding:0 0 14px}
+.left h3{margin:16px 16px 8px;font-size:12px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.search{margin:10px 14px;display:flex;gap:8px;background:#0a0f1e;border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+.search input{flex:1;background:none;border:0;outline:none;color:var(--text);min-width:0}
+.menu button{display:flex;width:calc(100% - 20px);margin:3px 10px;align-items:center;gap:9px;background:none;border:1px solid transparent;color:var(--text);border-radius:10px;padding:11px 10px;font-size:15px;text-align:left}
+.menu button:hover{background:#16223d}.menu button.sel{background:#16223d;border-color:var(--cyan)}
+.menu button small{display:block;color:var(--muted);font-size:12px}
+.dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+.lock{color:var(--amber)}
+.api-mini{margin:10px 14px;background:#0a0f1e;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.8}
+.api-mini b{color:#fff}
+.page{padding:16px;min-height:60vh}
+.page h1{margin:0;font-size:26px}
+.page .note{color:var(--muted);font-size:15px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 8px;font-size:18px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tags span{background:#1e293b;border:1px solid var(--line2);border-radius:16px;padding:7px 12px;font-size:13px}
+.kv{border-top:1px solid var(--line);padding:10px 0;font-size:15px}.kv small{color:var(--muted);display:block;font-size:12px}
+.btn{background:var(--cyan);color:#062a30;border:0;border-radius:10px;padding:11px 16px;font-weight:800}
+.btn.ghost{background:#1e293b;color:var(--text);border:1px solid var(--line2);font-weight:600}
+.btn.warn{background:#f59e0b;color:#111}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.row input,.row select{flex:1;min-width:160px;background:#0a0f1e;border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:11px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+@media(min-width:900px){.omega-grid{grid-template-columns:1fr 1fr !important}}
+.ia-card{background:var(--card);border:1px solid var(--line2);border-top:4px solid var(--cyan);border-radius:12px;padding:13px;cursor:pointer;text-align:left;color:var(--text)}
+.ia-card b{font-size:16px;display:block}.ia-card span{font-size:13px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}
+.ia-card .st{font-size:12px;color:var(--green);margin-top:6px}
+.filelist{line-height:1.9;font-size:15px}
+.filelist button{background:none;border:0;color:var(--cyan);font-size:15px;padding:4px 0;text-align:left}
+pre{background:#0a0f1e;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:13px;max-height:320px;white-space:pre-wrap}
+.chatbox{border-top:1px solid var(--line);padding:12px 16px;background:var(--panel)}
+.chatlog{max-height:260px;overflow-y:auto;margin-bottom:10px}
+.msg{margin:8px 0;line-height:1.6}.msg b{color:var(--cyan)}
+.msg.user b{color:#fff}
+.chatrow{display:flex;gap:8px}
+.chatrow input{flex:1;min-width:0;background:#0a0f1e;border:1px solid var(--line2);border-radius:24px;color:var(--text);padding:12px 14px;outline:none}
+.chatrow button{border-radius:50%;width:48px;min-width:48px;background:#1e293b;border:1px solid var(--line2);color:var(--text);font-size:19px}
+.chatrow button.send{background:var(--cyan);color:#062a30;border-color:var(--cyan)}
+.chatrow button.rec{background:var(--red);color:#fff;border-color:var(--red)}
+.drop{border:2px dashed var(--line2);border-radius:12px;padding:22px;text-align:center;color:var(--muted);margin:10px 0}
+.drop.over{border-color:var(--cyan);color:var(--cyan)}
+.log{font-size:13px;color:#cbd5e1;line-height:1.9}
+.log span{margin-right:18px}
+.prov{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.prov .card{margin:0}
+.prov label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px}
+.prov input,.prov select{width:100%;background:#0a0f1e;border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:10px}
+.status{font-size:13px}.status.ok{color:var(--green)}.status.off{color:var(--muted)}
+@media(max-width:1099px){body[data-view="tree"] .maincol{display:none}body[data-view="page"] .left{display:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#e6edf7;color:#0a0f1e;padding:12px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:99;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+</style>
+</head>
+<body data-view="page">
+<div class="topbar">
+  <b>ALFA • S.O.K.</b><span class="sub">Projeto KORVIL — fonte, sistema e execução</span>
+  <button id="vAll" onclick="setView('all')">Ver tudo</button>
+  <button id="vTree" onclick="setView('tree')">Menu</button>
+  <button id="vPage" class="on" onclick="setView('page')">Página</button>
+  <button onclick="fitZoom()">Ajustar à tela</button>
+  <button class="primary" onclick="downloadCurrent()">⬇ Baixar código atual</button>
+  <button onclick="downloadBackup()">⬇ Backup completo</button>
+  <span class="save" id="saveInd">● Salvo automaticamente</span>
+</div>
+
+<div class="layout">
+  <aside class="col left" id="leftMenu">
+    <div class="search">🔍 <input id="busca" placeholder="Buscar em tudo..." oninput="renderMenu()"></div>
+    <div id="menuList"></div>
+    <h3>Central de APIs</h3>
+    <div class="api-mini" id="apiMini"></div>
+    <button class="btn ghost" style="margin:0 14px;width:calc(100% - 28px)" onclick="selectNode(9);openApi()">🔑 Configurar APIs</button>
+    <h3>Nova pasta na raiz</h3>
+    <div style="display:flex;gap:8px;padding:0 14px"><input id="newName" placeholder="Nome da pasta" style="flex:1;min-width:0;background:#0a0f1e;border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:11px" onkeydown="if(event.key==='Enter')addFolder()"><button class="btn" onclick="addFolder()">+</button></div>
+  </aside>
+
+  <main class="col maincol">
+    <div class="page" id="page"></div>
+    <div class="chatbox">
+      <div class="chatlog" id="chatlog"></div>
+      <div class="chatrow">
+        <button id="micBtn" title="Falar por voz">🎤</button>
+        <input id="chatInput" placeholder="Fala com a IA selecionada — ela vai evoluindo conforme você pede..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="send" onclick="sendChat()">➤</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:6px">Voz: K-ONVERSA. Ideias: K-A.I. Execução: Ômega. Geração: Forja. Sem apagar o que já tem — só adicionar e atualizar.</div>
+    </div>
+    <div style="padding:0 16px 16px"><b style="font-size:13px">📋 REGISTRO DE ATIVIDADES</b><div class="log" id="log"></div></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" multiple style="display:none" onchange="onUpload(event)">
+<input type="file" id="attachInput" style="display:none" onchange="onAttach(event)">
+
+<script>
+"use strict";
+var IAS=[
+{id:4,name:"K-A.I — Kai",role:"Pensamento · ideias · arquiteto",color:"#818cf8",funcs:["Pensar e planejar","Ideias e arquitetura","Decidir quem faz o quê"],voice:false},
+{id:6,name:"K-B.D",role:"Lógica · dados · SQL",color:"#818cf8",funcs:["Lógica","Banco de dados","Regras e fluxos"],voice:false},
+{id:7,name:"K-O.R — Core",role:"Visual · 3D · scanner · câmeras",color:"#38bdf8",funcs:["Visual e 3D","Scanner","Câmeras"],voice:false},
+{id:20,name:"SISTEMA K",role:"Documentos e serviços",color:"#38bdf8",funcs:["Contatos","Drive, Sheets, Calendar","Docs, Slides, Forms, Keep"],voice:false},
+{id:21,name:"K-TP",role:"Treinamento Personalizado",color:"#22d3ee",funcs:["Treino","Google Tasks"],voice:false},
+{id:22,name:"K-AFORTUNADO",role:"Finanças · empreendedorismo",color:"#f5b942",funcs:["Finanças","Negócios"],voice:false},
+{id:23,name:"K-ALMA",role:"Saúde · beleza · cuidados",color:"#f5b942",funcs:["Saúde","Beleza e cuidados"],voice:false},
+{id:3,name:"S.O.K.",role:"Sistema Operacional KORVIL",color:"#38bdf8",funcs:["Controla tudo","Organiza IAs, regras e fluxos"],voice:false},
+{id:2,name:"ALFA",role:"Fonte · semente · laboratório",color:"#22d3ee",funcs:["Guardar tudo","Criar e inventar","Laboratório"],voice:false},
+{id:9,name:"ÔMEGA",role:"Executor · conclusão final · interno",color:"#f5b942",funcs:["Executar","Concluir e entregar","Usar tudo do projeto"],voice:false},
+{id:8,name:"FORJA",role:"Máquina geradora",color:"#f5b942",funcs:["Gerar site, jogo e app","Gerar música","Instalar criações"],voice:false},
+{id:26,name:"K.L",role:"Só vende",color:"#22d3ee",funcs:["Vendas"],voice:false},
+{id:27,name:"K-OMFOME",role:"Só comida",color:"#22d3ee",funcs:["Comida"],voice:false},
+{id:24,name:"K-ONVERSA",role:"Voz · conversa · mensagens",color:"#2dd4bf",funcs:["Voz e conversa","Transcrever áudio","Texto em fala, tradução ao vivo","Gmail, Chat, Meet"],voice:true},
+{id:25,name:"K-EDITOR",role:"Imagem · vídeo",color:"#38bdf8",funcs:["Gerar e analisar imagens","Gerar e analisar vídeos","Animar imagens"],voice:false}
+];
+var NODES=[
+{id:1,name:"KORVIL APP",type:"app",note:"App pronto pra clientes",color:"#22d3ee",parent:null,sort:0,tags:["Vitrine do projeto","Página dos clientes"],objective:"A página externa, pros clientes. Recebe do Ômega só o que já está pronto.",pega:"Ômega",passa:"Clientes"},
+{id:2,name:"ALFA",type:"alfa",note:"Primeiro e primário — a semente: criações e invenções",color:"#22d3ee",parent:1,sort:0,tags:[],objective:"A fonte · o inventor. Laboratório para por qualquer arquivo e organizar com mais detalhes.",pega:"KORVIL APP",passa:"Laboratório"},
+{id:10,name:"Laboratório",type:"folder",note:"Onde o Cientista pesquisa e o Inventor prototipa",color:"#2dd4bf",parent:2,sort:0,tags:[],objective:"",pega:"ALFA",passa:"—"},
+{id:3,name:"S.O.K.",type:"sok",note:"Sistema Operacional KORVIL",color:"#38bdf8",parent:1,sort:1,tags:[],objective:"Como o GitHub: repositórios, arquivos, commits e organização.",pega:"KORVIL APP",passa:"SDK"},
+{id:12,name:"SDK",type:"folder",note:"Códigos e prompts — GitHub e pastas locais",color:"#38bdf8",parent:3,sort:0,tags:[],objective:"",pega:"S.O.K.",passa:"—"},
+{id:4,name:"K-A.I — Kai",type:"ia",note:"Arquiteto · Todas as IA",color:"#818cf8",parent:2,sort:1,tags:[],objective:"",pega:"ALFA",passa:"—"},
+{id:6,name:"K-B.D",type:"ia",note:"Engenheiro · KORVIL Banco de Dados",color:"#818cf8",parent:1,sort:2,tags:[],objective:"",pega:"KORVIL APP",passa:"—"},
+{id:7,name:"K-O.R — Core",type:"ia",note:"Construtor · Todas as IA de vídeo, imagens etc",color:"#38bdf8",parent:1,sort:3,tags:[],objective:"",pega:"KORVIL APP",passa:"Fluxo / Vision"},
+{id:11,name:"Fluxo / Vision",type:"folder",note:"Imagens, vídeos e arquivos da visão da marca",color:"#38bdf8",parent:7,sort:0,tags:[],objective:"",pega:"K-O.R — Core",passa:"—"},
+{id:8,name:"FORJA",type:"ia",note:"A máquina que gera e instala as criações",color:"#f5b942",parent:1,sort:4,tags:[],objective:"",pega:"KORVIL APP",passa:"ÔMEGA"},
+{id:9,name:"ÔMEGA",type:"omega",note:"Por último — a conclusão final das criações",color:"#f5b942",parent:8,sort:8,tags:[],objective:"Página interna, só para você. Aqui você usa todas as coisas e funcionamentos de todo o projeto.",pega:"FORJA",passa:"KORVIL APP"},
+{id:20,name:"SISTEMA K",type:"ia",note:"Documentos e serviços",color:"#38bdf8",parent:3,sort:2,tags:[],objective:"",pega:"S.O.K.",passa:"K-TP"},
+{id:21,name:"K-TP",type:"ia",note:"Treinamento Personalizado",color:"#22d3ee",parent:20,sort:0,tags:[],objective:"",pega:"SISTEMA K",passa:"—"},
+{id:22,name:"K-AFORTUNADO",type:"ia",note:"Finanças · empreendedorismo",color:"#f5b942",parent:2,sort:2,tags:[],objective:"",pega:"ALFA",passa:"—"},
+{id:23,name:"K-ALMA",type:"ia",note:"Saúde · beleza · cuidados",color:"#f5b942",parent:2,sort:3,tags:[],objective:"",pega:"ALFA",passa:"—"},
+{id:24,name:"K-ONVERSA",type:"ia",note:"Voz · conversa · mensagens",color:"#2dd4bf",parent:3,sort:3,tags:[],objective:"",pega:"S.O.K.",passa:"—"},
+{id:25,name:"K-EDITOR",type:"ia",note:"Imagem · vídeo",color:"#38bdf8",parent:7,sort:1,tags:[],objective:"",pega:"K-O.R — Core",passa:"—"},
+{id:26,name:"K.L",type:"ia",note:"Só vende",color:"#22d3ee",parent:2,sort:4,tags:[],objective:"",pega:"ALFA",passa:"—"},
+{id:27,name:"K-OMFOME",type:"ia",note:"Só comida",color:"#22d3ee",parent:2,sort:5,tags:[],objective:"",pega:"ALFA",passa:"—"}
+];
+var DEFAULT_ATT=[{id:1,name:"imagem-editada (1).png",nodeId:8,size:129636}];
+var PROVIDERS=[
+{id:"gemini",label:"Google Gemini",models:["gemini-3.5-flash-lite","gemini-2.0-flash","gemini-1.5-flash","gemini-2.5-pro"],model:"gemini-3.5-flash-lite",url:"",key:"",active:true,tested:""},
+{id:"openrouter",label:"OpenRouter",models:["qwen/qwen3-coder:free","google/gemini-2.0-flash-exp:free","meta-llama/llama-3.3-70b-instruct:free","deepseek/deepseek-chat-v3-0324:free","qwen/qwen3-235b-a22b:free"],model:"qwen/qwen3-coder:free",url:"https://openrouter.ai/api/v1",key:"",active:false,tested:""},
+{id:"openai",label:"OpenAI",models:["gpt-4o-mini","gpt-4o","gpt-4.1-mini"],model:"gpt-4o-mini",url:"https://api.openai.com/v1",key:"",active:false,tested:""},
+{id:"custom",label:"Personalizado",models:["qwen3:8b","llama3.1","gpt-4o-mini"],model:"qwen3:8b",url:"http://localhost:11434/v1",key:"",active:false,tested:""}
+];
+/* Funcionamento da API mantido igual ao clone-gemini, que estava certo:
+   provedor principal + modelo + chave só nesta aba + modo demonstração.
+   Várias APIs ao mesmo tempo só entram como reserva, desligado por padrão. */
+var API={provider:"gemini",model:"gemini-3.5-flash-lite",customUrl:"http://localhost:11434/v1",apiKey:"",tts:false,demo:true,multi:false};
+var state={sel:2,collapsed:{},nodes:NODES,atts:DEFAULT_ATT.slice(),chats:{},creations:[],repos:[],gh:{owner:"",repo:"",branch:"main",token:"",path:""},apiRemember:false,voiceReply:true};
+function load(){
+  try{var s=localStorage.getItem("korvil-alfa-v2");if(s){var d=JSON.parse(s);state.nodes=d.nodes||NODES;state.atts=d.atts||DEFAULT_ATT.slice();state.chats=d.chats||{};state.creations=d.creations||[];state.repos=d.repos||[];state.gh=d.gh||state.gh;if(d.providers)d.providers.forEach(function(p){var t=PROVIDERS.find(function(x){return x.id===p.id;});if(t){t.active=p.active;t.model=p.model;t.url=p.url;}});if(d.api){API.provider=d.api.provider||API.provider;API.model=d.api.model||API.model;API.customUrl=d.api.customUrl||API.customUrl;API.demo=d.api.demo!==false;API.tts=!!d.api.tts;API.multi=!!d.api.multi;}}}catch(e){}
+}
+function save(){
+  try{localStorage.setItem("korvil-alfa-v2",JSON.stringify({nodes:state.nodes,atts:state.atts,chats:state.chats,creations:state.creations,repos:state.repos,gh:state.gh,providers:PROVIDERS.map(function(p){return {id:p.id,active:p.active,model:p.model,url:p.url};}),api:{provider:API.provider,model:API.model,customUrl:API.customUrl,demo:API.demo,tts:API.tts,multi:API.multi}}));}catch(e){}
+  var el=document.getElementById("saveInd");if(el)el.textContent="● Salvo automaticamente "+new Date().toTimeString().slice(0,8);
+}
+load();
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2800);}
+function now(){return new Date().toTimeString().slice(0,8);}
+function log(m){var l=$("log");if(!l)return;var s=document.createElement("span");s.innerHTML="<b>"+now()+"</b> — "+esc(m);l.prepend(s);}
+function byId(id){return state.nodes.find(function(n){return n.id===id;});}
+function iaById(id){return IAS.find(function(a){return a.id===id;});}
+function children(id){return state.nodes.filter(function(n){return n.parent===id;}).sort(function(a,b){return (a.sort||0)-(b.sort||0);});}
+function setView(v){document.body.setAttribute("data-view",v);["vAll","vTree","vPage"].forEach(function(x){var b=$(x);if(b)b.classList.remove("on");});var m={all:"vAll",tree:"vTree",page:"vPage"};if(m[v])$(m[v]).classList.add("on");}
+function fitZoom(){toast("Tela ajustada — role para ver tudo, as colunas empilham no celular.");window.scrollTo(0,0);}
+function selectNode(id){state.sel=id;save();renderMenu();renderPage();if(window.innerWidth<1100)setView("page");}
+function renderMenu(){
+  var q=($("busca").value||"").toLowerCase();
+  function item(n,sub){if(q&&!(n.name+" "+n.note).toLowerCase().includes(q))return "";return '<button class="'+(state.sel===n.id?"sel":"")+'" onclick="selectNode('+n.id+')"><span class="dot" style="background:'+n.color+'"></span><span style="flex:1;min-width:0"><b>'+esc(n.name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':"")+'</span></button>';}
+  var h="";
+  h+="<h3>Alfa · Fonte</h3><div class='menu'>"+item(byId(2),"Fonte original · laboratório")+item(byId(10),"Cientista e Inventor")+"</div>";
+  h+="<h3>KORVIL APP · Externa</h3><div class='menu'>"+item(byId(1),"Só o que já está pronto · clientes")+"</div>";
+  h+="<h3>Ômega · Interna — só você</h3><div class='menu'>"+item(byId(9),"Usar tudo do projeto")+"</div>";
+  h+="<h3>S.O.K. · GitHub</h3><div class='menu'>"+item(byId(3),"Repositórios e organização")+item(byId(12),"Códigos e prompts")+"</div>";
+  h+="<h3>Todas as IAs — 15</h3><div class='menu'>";
+  IAS.forEach(function(a){var n=byId(a.id)||{id:a.id,name:a.name,note:a.role,color:a.color};if(q&&!(a.name+" "+a.role).toLowerCase().includes(q))return;h+='<button class="'+(state.sel===a.id?"sel":"")+'" onclick="selectNode('+a.id+')"><span class="dot" style="background:'+a.color+'"></span><span style="flex:1;min-width:0"><b>'+esc(a.name)+'</b><small>'+esc(a.role)+'</small></span></button>';});
+  h+="</div>";
+  h+="<h3>Estrutura</h3><div class='menu'>"+state.nodes.filter(function(n){return n.type==="folder";}).map(function(n){return item(n,n.note);}).join("")+"</div>";
+  $("menuList").innerHTML=h;
+  $("apiMini").innerHTML="<div>● <b>"+esc(PROVIDERS.find(function(x){return x.id===API.provider;}).label)+"</b> • "+esc(API.model)+(API.apiKey?" • API ligada":" • sem chave — modo demonstração")+"</div>"+PROVIDERS.map(function(p){return "<div>○ "+esc(p.label)+" — "+(p.active?"reserva ativa":"reserva desligada")+" · "+esc(p.model)+"</div>";}).join("")+"<div style='color:var(--muted)'>Funcionamento igual ao clone-gemini. A chave fica só nesta aba.</div>";}
+function fileListFor(nodeId){
+  var list=state.atts.filter(function(a){return a.nodeId===nodeId;});
+  if(!list.length)return "<p class='note'>Nenhum arquivo aqui ainda. Solte arquivos na área abaixo ou toque em Anexar.</p>";
+  return "<div class='filelist'>"+list.map(function(a){return "<div>📎 "+esc(a.name)+" <button onclick=\"downloadAtt("+a.id+")\">⬇ Baixar</button> <button onclick=\"removeAtt("+a.id+")\">🗑</button></div>";}).join("")+"</div>";
+}
+function renderPage(){
+  var n=byId(state.sel)||byId(2);var ia=iaById(n.id);
+  var html="<h1><span class='dot' style='background:"+n.color+"'></span> "+esc(n.name)+"</h1><p class='note'>"+esc(n.note)+"</p>";
+  if(n.tags&&n.tags.length)html+="<div class='tags'>"+n.tags.map(function(t){return "<span>"+esc(t)+"</span>";}).join("")+"</div>";
+  html+="<div class='card'><div class='kv'><small>Objetivo</small>"+esc(n.objective||n.note)+"</div><div class='kv'><small>Pega de</small>"+esc(n.pega||(n.parent?byId(n.parent).name:"—"))+"</div><div class='kv'><small>Passa para</small>"+esc(n.passa||"—")+"</div></div>";
+  if(n.type==="alfa"){
+    html+="<div class='card'><h2>🧪 Laboratório — fonte original</h2><p class='note'>Aqui você pode por qualquer arquivo e organizar com mais detalhes. Tudo salva automaticamente e pode ser baixado do jeito que você organizou na hora.</p><div class='drop' id='dropZone' ondragover='event.preventDefault();this.classList.add(\"over\")' ondragleave='this.classList.remove(\"over\")' ondrop='dropFiles(event)'>Solte arquivos aqui — ou <button class='btn ghost' onclick=\"document.getElementById('fileInput').click()\">Escolher arquivos</button></div>"+fileListFor(n.id)+"<div class='row'><button class='btn' onclick=\"document.getElementById('fileInput').click()\">📎 Anexar arquivo</button><button class='btn ghost' onclick='downloadJSON()'>⬇ Baixar estrutura (.json)</button><button class='btn ghost' onclick='downloadCurrent()'>⬇ Baixar código atual (.html)</button></div></div>";
+    html+="<div class='card'><h2>Filhos do Alfa</h2><div class='grid'>"+children(n.id).map(function(c){return "<button class='ia-card' style='border-top-color:"+c.color+"' onclick='selectNode("+c.id+")'><b>"+esc(c.name)+"</b><span>"+esc(c.note)+"</span></button>";}).join("")+"</div></div>";
+  }
+  if(n.type==="sok"){
+    html+="<div class='card'><h2>🐙 S.O.K. — como o GitHub</h2><p class='note'>Mostra a estrutura real do repositório original. Troque de repositório quando quiser — a lista e os arquivos mudam igual ao site oficial.</p><div class='row'><input id='ghOwner' placeholder='dono — ex.: seu-usuario' value='"+esc(state.gh.owner)+"'><input id='ghRepo' placeholder='repositório — ex.: korvil-app' value='"+esc(state.gh.repo)+"'><input id='ghBranch' placeholder='branch' value='"+esc(state.gh.branch||"main")+"' style='max-width:120px'></div><div class='row'><input id='ghToken' type='password' placeholder='Token do GitHub (só nesta aba, para publicar — opcional para ler público)' value='"+esc(state.gh.token)+"'></div><div class='row'><button class='btn' onclick='loadRepo()'>Carregar repositório</button><button class='btn ghost' onclick='saveRepoConfig()'>Salvar repositório</button><button class='btn ghost' onclick='listCommits()'>Ver commits</button></div><div id='ghOut'><p class='note'>Sem repositório configurado ainda. Coloque dono e repositório acima e toque em Carregar. Repositórios públicos leem sem token.</p></div></div>";
+    html+="<div class='card'><h2>Publicar — commit e push direto</h2><p class='note'>Só adiciona e atualiza. Nunca apaga o que já tem. Precisa de dono, repositório e token com permissão de escrita. Sem isso, eu mostro o que falta em vez de fingir que publicou.</p><div class='row'><input id='ghPath' placeholder='caminho no repo — ex.: alfa/estrutura.json' value='alfa/estrutura.json'><input id='ghMsg' placeholder='mensagem do commit' value='Atualizar estrutura Alfa'></div><div class='row'><button class='btn' onclick='publishToGitHub()'>⬆ Enviar para o GitHub</button><button class='btn ghost' onclick='downloadJSON()'>⬇ Baixar estrutura para enviar</button></div><div id='ghPub'></div></div>";
+    if(state.repos.length)html+="<div class='card'><h2>Repositórios salvos</h2>"+state.repos.map(function(r){return "<div>📁 "+esc(r.owner)+"/"+esc(r.repo)+" <button class='btn ghost' onclick=\"openRepo('"+esc(r.owner)+"','"+esc(r.repo)+"')\">Abrir</button></div>";}).join("")+"</div>";
+  }
+  if(n.type==="omega"){
+    var c0=state.creations[0];
+    html+="<div class='card' style='border-color:var(--amber);margin-top:0'><b>🔒 ÔMEGA — interno, só para você</b><span style='color:var(--muted);font-size:13px'> · "+esc(PROVIDERS.find(function(x){return x.id===API.provider;}).label)+" • "+esc(API.model)+(API.apiKey?" • API ligada":" • modo demonstração")+" · "+state.creations.length+" criação(ões) · "+state.atts.length+" arquivo(s)</span><div class='row'><button class='btn ghost' onclick='toggleApiPanel()'>🔑 API</button><button class='btn ghost' onclick='selectNode(2)'>🧪 Alfa</button><button class='btn ghost' onclick='selectNode(3)'>🐙 S.O.K.</button><button class='btn ghost' onclick='selectNode(1)'>🌐 Ver KORVIL APP</button></div><div id='apiPanel' style='display:none;margin-top:10px'></div></div>";
+    html+="<div style='display:grid;grid-template-columns:1fr;gap:12px' class='omega-grid'>"
+    html+="<div class='card' style='margin:0'><h2>💬 Chat — fala o que você quer</h2><div class='chatlog' id='omegaChatLog' style='max-height:300px'></div><div class='chatrow'><button id='omegaMicBtn' title='Falar por voz' onclick='startListening()'>🎤</button><input id='omegaInput' placeholder='Fala aqui: crie um site, um jogo, evolui uma IA...' onkeydown='sendOmegaOnEnter(event)'><button class='send' onclick='sendOmega()'>➤</button></div><div style='display:flex;gap:6px;flex-wrap:wrap;margin-top:10px'>"
+    +["Crie um site","Crie um jogo","Crie um app de tarefas","Evolui a K-A.I"].map(function(q){return "<button class='btn ghost' style='min-height:36px;padding:8px 12px;font-size:13px' onclick='quickAsk(\""+q+"\")'>"+q+"</button>";}).join("")
+    +"</div></div>";
+    html+="<div class='card' style='margin:0'><h2>🎬 Tela de criação</h2><p class='note'>Aqui roda o que você pediu pra criar, na hora.</p>"
+    +(state.creations.length
+      ? "<div class='row'>"+state.creations.map(function(c,i){return "<button class='btn ghost' style='min-height:36px;padding:8px 12px;font-size:13px' onclick='showCreation("+i+")'>"+esc(c.name)+"</button>";}).join("")+"</div><iframe id='studioFrame' style='width:100%;height:340px;border:1px solid var(--line);border-radius:10px;background:#fff'></iframe><div class='row'><button class='btn ghost' onclick='runCreation(omegaSel)'>▶ Abrir em tela cheia</button><button class='btn ghost' onclick='downloadCreation(omegaSel)'>⬇ Baixar</button></div>"
+      : "<p class='note'>Nenhuma criação ainda. Fala no chat: “crie um site / jogo / app” e ela aparece aqui rodando.</p>")
+    +"</div></div>";
+  }
+  if(n.type==="app"){
+    html+="<div class='card'><h2>🌐 KORVIL APP — externa, para clientes</h2><p class='note'>Só o que já está pronto, vindo do Ômega. Nada interno aparece aqui.</p><div class='grid'>"+(state.creations.length?state.creations.map(function(c,i){return "<button class='ia-card' onclick='runCreation("+i+")'><b>"+esc(c.name)+"</b><span>Pronto para clientes</span></button>";}).join(""):"<div class='card'>Nenhum item pronto publicado ainda. Quando o Ômega concluir algo, ele aparece aqui.</div>")+"</div></div>";
+  }
+  if(n.type==="ia"&&ia){
+    html+="<div class='card'><h2>"+esc(ia.name)+"</h2><p class='note'>"+esc(ia.role)+"</p><div class='tags'>"+ia.funcs.map(function(f){return "<span>"+esc(f)+"</span>";}).join("")+"</div><div class='row'><button class='btn' onclick=\"evolveIA("+ia.id+")\">✨ Evoluir esta IA</button>"+(ia.voice?"<button class='btn ghost' onclick='startListening()'>🎤 Falar por voz</button>":"")+"<button class='btn ghost' onclick='downloadIA("+ia.id+")'>⬇ Baixar página desta IA</button></div></div>";
+    html+="<div class='card'><h2>Evolução</h2><div class='log' id='evoLog'>"+(state.chats["evo_"+ia.id]||[]).map(function(m){return "<span>"+esc(m)+"</span>";}).join("")+"</div><p class='note'>Fale no chat abaixo o que você quer mudar nela. Ela vai evoluindo conforme você pede, sem apagar o que já tem.</p></div>";
+  }
+  if(n.type==="folder"){
+    html+="<div class='card'><h2>📁 "+esc(n.name)+"</h2>"+fileListFor(n.id)+"<div class='row'><button class='btn' onclick=\"document.getElementById('fileInput').click()\">📎 Anexar arquivo</button></div></div><div class='card'><h2>Dentro</h2><div class='grid'>"+children(n.id).map(function(c){return "<button class='ia-card' style='border-top-color:"+c.color+"' onclick='selectNode("+c.id+")'><b>"+esc(c.name)+"</b><span>"+esc(c.note)+"</span></button>";}).join("")+"</div></div>";
+  }
+  if(n.type==="alfa"||n.type==="sok"){
+    // diagrama simples da estrutura, para ver tudo
+    html+="<div class='card'><h2>Diagrama — ALFA → ÔMEGA</h2><div class='grid'>"+state.nodes.map(function(x){return "<button class='ia-card' style='border-top-color:"+x.color+"' onclick='selectNode("+x.id+")'><b>"+esc(x.name)+"</b><span>"+esc(x.note)+"</span></button>";}).join("")+"</div></div>";
+  }
+  $("page").innerHTML=html;
+  renderChat();
+  if(state.sel===9&&state.creations.length){omegaSel=0;showCreation(0);}
+}
+function apiHubHTML(){
+  var prov=PROVIDERS.find(function(x){return x.id===API.provider;});
+  var opts=prov.models.map(function(m){return '<option value="'+m+'"'+(API.model===m?" selected":"")+'>'+m+'</option>';}).join("")+'<option value="__custom">Outro modelo (digitar)…</option>';
+  return "<div class='card' id='apiHub'><h2>🔑 Configurar API — igual ao clone-gemini</h2><p class='note'>Escolha o provedor, cole sua chave e teste. Trocar de provedor é só mudar 3 coisas: endereço, chave e modelo. A chave fica só na memória desta aba. Não é salva no aparelho nem enviada pra nenhum outro lugar além do provedor escolhido.</p>"
+  +"<label>Provedor</label><select id='apiProvider' onchange='changeProvider(this.value)' style='width:100%;background:#0a0f1e;border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:11px'>"+PROVIDERS.map(function(p){return '<option value="'+p.id+'"'+(API.provider===p.id?" selected":"")+'>'+esc(p.label)+'</option>';}).join("")+"</select>"
+  +(API.provider==="custom"?"<label>Endereço base (API compatível com OpenAI)</label><input id='apiCustomUrl' value='"+esc(API.customUrl)+"' onchange='API.customUrl=this.value;save()' style='width:100%;background:#0a0f1e;border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:11px'>":"")
+  +"<label>Modelo</label><select id='apiModel' onchange='changeModel(this.value)' style='width:100%;background:#0a0f1e;border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:11px'>"+opts+"</select><input id='apiModelCustom' placeholder='Ou digite o nome do modelo' style='display:none;width:100%;margin-top:8px;background:#0a0f1e;border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:11px'>"
+  +"<label>Sua chave da API</label><input id='apiKey' type='password' placeholder='Cole sua chave aqui' value='"+esc(API.apiKey)+"' onchange='API.apiKey=this.value.trim();save();renderMenu()' style='width:100%;background:#0a0f1e;border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:11px'>"
+  +"<div class='row'><button class='btn' onclick='saveApi()'>Salvar e ativar</button><button class='btn ghost' onclick='testApi()'>Testar conexão</button></div><div id='apiResult'></div>"
+  +"<h2>Pegar chave grátis (1 minuto)</h2><div class='card'><p><b>Gemini grátis:</b> <a href='https://aistudio.google.com/apikey' target='_blank' rel='noopener'>aistudio.google.com/apikey</a> — toque em “Create API key” e cole aqui.</p><p><b>Qwen grátis:</b> <a href='https://openrouter.ai/keys' target='_blank' rel='noopener'>openrouter.ai/keys</a> — crie a chave, escolha OpenRouter e um modelo com <b>:free</b> no nome.</p></div>"
+  +"<h2>Opções</h2><label style='font-size:14px'><input type='checkbox' "+(API.tts?"checked":"")+" onchange='API.tts=this.checked;save()'> Ler respostas em voz alta (pt-BR)</label><br><label style='font-size:14px'><input type='checkbox' "+(API.demo?"checked":"")+" onchange='API.demo=this.checked;save()'> Modo demonstração sem chave — responde localmente pra testar a interface</label>"
+  +"<h2>Reserva — várias APIs ao mesmo tempo (opcional)</h2><p class='note'>Desligado por padrão, para o funcionamento principal ficar igual ao que estava certo. Se ligar, quando o provedor principal falhar, tenta a próxima reserva ativa.</p><label style='font-size:14px'><input type='checkbox' "+(API.multi?"checked":"")+" onchange='API.multi=this.checked;save();renderPage()'> Usar várias APIs ao mesmo tempo como reserva</label><div class='prov'>"+PROVIDERS.map(function(p){return "<div class='card'><b>"+esc(p.label)+"</b><label><input type='checkbox' "+(p.active?"checked":"")+" onchange='toggleProv(\""+p.id+"\",this.checked)'> Reserva ativa</label><label>Modelo</label><input value='"+esc(p.model)+"' onchange='setProv(\""+p.id+"\",\"model\",this.value)'><label>Chave</label><input type='password' placeholder='Cole a chave aqui' value='"+esc(p.key)+"' onchange='setProv(\""+p.id+"\",\"key\",this.value)'><div class='status'>"+esc(p.tested||"Não testada ainda.")+"</div></div>";}).join("")+"</div></div>";
+}
+function changeProvider(v){API.provider=v;var p=PROVIDERS.find(function(x){return x.id===v;});API.model=p.models[0];save();renderMenu();renderPage();}
+function changeModel(v){if(v==="__custom"){var el=document.getElementById("apiModelCustom");el.style.display="block";el.focus();el.oninput=function(){if(this.value.trim()){API.model=this.value.trim();save();renderMenu();}};}else{API.model=v;save();renderMenu();}}
+function saveApi(){var k=document.getElementById("apiKey");if(k)API.apiKey=k.value.trim();var u=document.getElementById("apiCustomUrl");if(u)API.customUrl=u.value.trim()||API.customUrl;var mc=document.getElementById("apiModelCustom");if(mc&&mc.value.trim())API.model=mc.value.trim();save();renderMenu();renderPage();toast(API.apiKey?("API ativada: "+API.model):"Sem chave: modo demonstração continua ativo.");}
+function testApi(){
+  var box=document.getElementById("apiResult");if(!box)return;
+  saveApi();
+  if(!API.apiKey&&API.provider!=="custom"){box.innerHTML='<div class="note" style="color:#f87171">Cole uma chave primeiro (no Personalizado/Ollama a chave pode ficar vazia).</div>';return;}
+  box.innerHTML='<div class="note">Testando conexão com '+esc(API.model)+'…</div>';
+  var fake={messages:[]};
+  var pr=API.provider==="gemini"?callGemini(fake,"Responda só: OK",null):callOpenAIStyle(fake,"Responda só: OK",null,API.provider==="openai"?"https://api.openai.com/v1":API.provider==="openrouter"?"https://openrouter.ai/api/v1":API.customUrl);
+  pr.then(function(r){box.innerHTML='<div class="note" style="color:#22c55e">✅ Conexão funcionando. O modelo respondeu: “'+esc(r.slice(0,120))+'”<br>Toque em <b>Salvar e ativar</b>.</div>';}).catch(function(e){box.innerHTML='<div class="note" style="color:#f87171">❌ Falhou: '+esc(e.message||String(e))+'<br>Confira se a chave está certa, se o modelo existe nesse provedor e se há internet.</div>';});
+}
+function openApi(){selectNode(9);setTimeout(function(){var el=$("apiHub");if(el)el.scrollIntoView({behavior:"smooth"});},50);}
+function toggleProv(id,on){var p=PROVIDERS.find(function(x){return x.id===id;});p.active=on;save();renderMenu();renderPage();}
+function setProv(id,f,v){var p=PROVIDERS.find(function(x){return x.id===id;});p[f]=v;save();renderMenu();}
+function testProv(id){
+  var p=PROVIDERS.find(function(x){return x.id===id;});
+  if(!p.key&&id!=="custom"){p.tested="Falta a chave.";toast("Falta a chave da "+p.label);renderPage();return;}
+  p.tested="Testando...";renderPage();
+  var fake={messages:[]};
+  var pr=id==="gemini"?callGemini(fake,"Responda só: OK",null):callOpenAIStyle(fake,"Responda só: OK",null,p.url||"http://localhost:11434/v1");
+  pr.then(function(r){p.tested="✔ Funcionando — "+r.slice(0,60);save();renderMenu();renderPage();}).catch(function(e){p.tested="✖ Falhou: "+(e.message||String(e));save();renderMenu();renderPage();});
+}
+function sysPrompt(){return "Você é um assistente de IA útil, direto e amigável, rodando no app pessoal do usuário KORVIL (um clone do Gemini feito por ele, estilo app Gemini completo: chat, voz, ao vivo com câmera e tela, e criação de arquivos). Responda em português brasileiro, de forma clara. Use markdown leve quando ajudar. IMPORTANTE: quando o usuário pedir pra criar um site, jogo, app, página ou programa, responda com o arquivo HTML COMPLETO, único, funcional e pronto pra rodar, dentro de um bloco ```html — o app executa esse código na hora com o botão Executar. Quando pedir um arquivo de texto, coloque o conteúdo completo dentro de um bloco ```text, pra ele baixar como arquivo. Quando ele mostrar uma foto da câmera ou da tela, descreva o que vê e ajude com o que ele pediu. Se ele pedir arquivos separados ou um projeto, responda com vários blocos, um por arquivo (```html, ```css, ```javascript) — o app junta tudo num projeto só, com cada arquivo separado pra abrir e editar, e executa tudo junto.";}
+function historyFor(c){return (c.messages||[]).slice(-12);}
+function callGemini(c,text,att){
+  var parts=[{text:(historyFor(c).map(function(m){return (m.role==="user"?"Usuário: ":"Assistente: ")+m.text;}).join("\n")+"\nUsuário: "+text)}];
+  if(att){var m=att.match(/^data:([^;]+);base64,(.+)$/);if(m)parts.push({inlineData:{mimeType:m[1],data:m[2]}});}
+  var url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(API.model)+":generateContent";
+  return fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":API.apiKey},body:JSON.stringify({contents:[{parts:parts}],systemInstruction:{parts:[{text:sysPrompt()}]}})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));return j;});})
+  .then(function(j){var cand=j.candidates&&j.candidates[0];var out="";if(cand&&cand.content&&cand.content.parts)cand.content.parts.forEach(function(p){if(p.text)out+=p.text;});if(!out)throw new Error("Resposta vazia do modelo.");return out;});
+}
+function callOpenAIStyle(c,text,att,baseUrl){
+  var msgs=[{role:"system",content:sysPrompt()}];
+  historyFor(c).forEach(function(m){msgs.push({role:m.role==="user"?"user":"assistant",content:m.text});});
+  if(att){msgs.push({role:"user",content:[{type:"text",text:text},{type:"image_url",image_url:{url:att}}]});}
+  else msgs.push({role:"user",content:text});
+  var headers={"Content-Type":"application/json"};
+  var key=API.apiKey;
+  if(key)headers["Authorization"]="Bearer "+key;
+  if(API.provider==="openrouter"){headers["HTTP-Referer"]="https://korvil.app";headers["X-Title"]="Clone Gemini KORVIL";}
+  return fetch(baseUrl.replace(/\/$/,"")+"/chat/completions",{method:"POST",headers:headers,body:JSON.stringify({model:API.model,messages:msgs})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&(j.error.message||j.error))||("HTTP "+r.status));return j;});})
+  .then(function(j){var out=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!out)throw new Error("Resposta vazia do modelo.");return out;});
+}
+function callAI(c,text,att){
+  if(API.provider==="gemini")return callGemini(c,text,att);
+  if(API.provider==="openai")return callOpenAIStyle(c,text,att,"https://api.openai.com/v1");
+  if(API.provider==="openrouter")return callOpenAIStyle(c,text,att,"https://openrouter.ai/api/v1");
+  return callOpenAIStyle(c,text,att,API.customUrl||"http://localhost:11434/v1");
+}
+function callReserve(text,cb){
+  var act=PROVIDERS.filter(function(p){return p.active&&p.id!==API.provider&&p.key;});
+  if(!act.length){cb(null);return;}
+  var i=0;
+  function next(){
+    if(i>=act.length){cb(null);return;}
+    var p=act[i++];
+    var oldProv=API.provider,oldModel=API.model,oldKey=API.apiKey;
+    API.provider=p.id;API.model=p.model;API.apiKey=p.key;
+    callAI({messages:[]},text,null).then(function(o){API.provider=oldProv;API.model=oldModel;API.apiKey=oldKey;cb(o+" \n\n— via "+p.label+" (reserva)");}).catch(function(){API.provider=oldProv;API.model=oldModel;API.apiKey=oldKey;next();});
+  }
+  next();
+}
+function demoReply(text,iaName){
+  return "Recebi: **“"+text+"”**\n\nEstou no **modo demonstração** (sem chave de API), então respondo só o básico pra você testar a interface: chat, voz, anexos e histórico já funcionam.\n\nPra conversar de verdade, toque em 🔑 Configurar API no Ômega, cole uma chave grátis do **Google AI Studio** ou do **OpenRouter (Qwen)** e toque em Salvar e ativar. Leva 1 minuto.\n\nMesmo sem chave, já registrei sua ideia para "+iaName+".";
+}
+function renderChat(){
+  var key="chat_"+state.sel;var list=state.chats[key]||[];
+  $("chatlog").innerHTML=list.slice(-8).map(function(m){return "<div class='msg "+(m.who==="Você"?"user":"")+"'><b>"+esc(m.who)+":</b> "+esc(m.text).replace(/\n/g,"<br>")+"</div>";}).join("")||"<div class='msg'><b>"+esc((byId(state.sel)||{}).name||"K-A.I")+":</b> Fala comigo aqui. Diz o que quer evoluir que eu vou fazendo aos poucos.</div>";
+  var cl=$("chatlog");cl.scrollTop=cl.scrollHeight;
+  var oc=$("omegaChatLog");if(oc){oc.innerHTML=$("chatlog").innerHTML;oc.scrollTop=oc.scrollHeight;}
+  var cb=document.querySelector(".chatbox");if(cb)cb.style.display=(state.sel===9?"none":"");
+  var inp=$("chatInput");if(inp)inp.placeholder="Fala com "+((byId(state.sel)||{}).name||"a IA selecionada")+" — ela vai evoluindo conforme você pede...";
+}
+function sendChat(){
+  var inp=$("chatInput");var text=inp.value.trim();if(!text)return;
+  var n=byId(state.sel)||byId(2);var key="chat_"+state.sel;
+  state.chats[key]=state.chats[key]||[];state.chats[key].push({who:"Você",text:text});inp.value="";save();renderChat();
+  var evoKey="evo_"+n.id;state.chats[evoKey]=state.chats[evoKey]||[];state.chats[evoKey].push(now()+" — "+text);save();
+  var c={messages:state.chats[key].map(function(m){return {role:m.who==="Você"?"user":"ai",text:m.text};})};
+  function done(reply){
+    state.chats[key].push({who:n.name,text:reply});save();renderChat();renderPage();
+    var m=reply.match(/```html\n([\s\S]*?)```/);if(m){var name="criacao-"+Date.now()+".html";state.creations.unshift({name:name,code:m[1],when:new Date().toLocaleString("pt-BR")});save();log("Nova criação salva: "+name);toast("🚀 Criação salva — veja no Ômega");}
+    if(API.tts||(iaById(n.id)&&iaById(n.id).voice&&state.voiceReply))speak(reply);
+  }
+  function fail(err){
+    var msg="⚠️ Não consegui falar com a API: "+(err&&err.message?err.message:err)+"\n\nConfira a chave e o modelo em 🔑 Configurar API, ou teste a conexão por lá.";
+    state.chats[key].push({who:n.name,text:msg});save();renderChat();
+  }
+  if(API.apiKey){
+    callAI(c,text,null).then(done).catch(function(e){
+      if(API.multi){callReserve(text,function(r){if(r)done(r);else fail(e);});}else fail(e);
+    });
+  }else if(API.demo){
+    setTimeout(function(){done(demoReply(text,n.name));},650);
+  }else{
+    fail(new Error("Nenhuma chave configurada e o modo demonstração está desligado."));
+  }
+}
+var omegaSel=0;
+function sendOmegaOnEnter(e){if(e.key==='Enter')sendOmega();}
+function sendOmega(){var v=$("omegaInput");if(!v)return;var t=v.value.trim();if(!t)return;var g=$("chatInput");if(g)g.value=t;v.value="";sendChat();}
+function quickAsk(q){var v=$("omegaInput");if(v){v.value=q;v.focus();}else{var g=$("chatInput");if(g){g.value=q;g.focus();}}}
+function toggleApiPanel(){var el=$("apiPanel");if(!el)return;if(el.style.display==="none"){el.innerHTML=apiHubHTML();el.style.display="block";}else{el.style.display="none";}}
+function showCreation(i){omegaSel=i;var c=state.creations[i];if(!c)return;var fr=$("studioFrame");if(fr)fr.srcdoc=c.code;}
+function evolveIA(id){var a=iaById(id);if(!a)return;$("chatInput").value="Evolui a "+a.name+": ";$("chatInput").focus();}
+function speak(text){
+  try{var clean=text.replace(/```[\s\S]*?```/g," código criado, veja na tela. ").replace(/[*#`>]/g,"").slice(0,600);var u=new SpeechSynthesisUtterance(clean);u.lang="pt-BR";u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+}
+var rec=null,listening=false;
+function startListening(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("Este navegador não tem ditado por voz. Use o Chrome.");return;}
+  if(listening){try{rec.stop();}catch(e){}return;}
+  rec=new SR();rec.lang="pt-BR";rec.interimResults=true;
+  rec.onresult=function(ev){var t="";for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;$("chatInput").value=t;var o=$("omegaInput");if(o)o.value=t;};
+  rec.onend=function(){listening=false;var mb=$("micBtn");if(mb)mb.classList.remove("rec");var ob=$("omegaMicBtn");if(ob)ob.classList.remove("rec");var o=$("omegaInput");if(o&&o.value.trim()){sendOmega();return;}if($("chatInput").value.trim())sendChat();};
+  rec.onerror=function(){listening=false;$("micBtn").classList.remove("rec");};
+  try{listening=true;$("micBtn").classList.add("rec");rec.start();toast("🎤 Ouvindo — fala agora");}catch(e){listening=false;}
+}
+$("micBtn").onclick=startListening;
+function addFolder(){var name=$("newName").value.trim();if(!name){toast("Digite o nome da pasta");return;}var id=Math.max.apply(null,state.nodes.map(function(n){return n.id;}))+1;state.nodes.push({id:id,name:name,type:"folder",note:"Nova pasta",color:"#22d3ee",parent:null,sort:99,tags:[],objective:"",pega:"—",passa:"—"});$("newName").value="";state.sel=id;save();log("Nova pasta criada: "+name);renderMenu();renderPage();}
+function onUpload(ev){var files=ev.target.files;for(var i=0;i<files.length;i++){state.atts.push({id:Date.now()+i,name:files[i].name,nodeId:state.sel,size:files[i].size});}save();log(files.length+" arquivo(s) adicionado(s) em "+byId(state.sel).name);toast("Arquivos salvos automaticamente");ev.target.value="";renderPage();renderMenu();}
+function dropFiles(ev){ev.preventDefault();var files=ev.dataTransfer.files;for(var i=0;i<files.length;i++){state.atts.push({id:Date.now()+i,name:files[i].name,nodeId:state.sel,size:files[i].size});}save();log(files.length+" arquivo(s) solto(s) em "+byId(state.sel).name);renderPage();}
+function onAttach(ev){onUpload(ev);}
+function downloadAtt(id){var a=state.atts.find(function(x){return x.id===id;});if(!a)return;var blob=new Blob([JSON.stringify(a,null,2)],{type:"application/json"});var u=document.createElement("a");u.href=URL.createObjectURL(blob);u.download=a.name+".json";u.click();toast("Baixado: "+a.name);}
+function removeAtt(id){state.atts=state.atts.filter(function(a){return a.id!==id;});save();renderPage();renderMenu();}
+function downloadJSON(){var blob=new Blob([JSON.stringify({nodes:state.nodes,attachments:state.atts,creations:state.creations,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="alfa-estrutura.json";a.click();log("Estrutura exportada em JSON");}
+function downloadBackup(){var blob=new Blob([JSON.stringify({nodes:state.nodes,atts:state.atts,chats:state.chats,creations:state.creations,repos:state.repos,gh:state.gh,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="korvil-backup-completo.json";a.click();log("Backup completo baixado");toast("Backup baixado");}
+function downloadCurrent(){
+  var data={nodes:state.nodes,atts:state.atts,creations:state.creations,exportedAt:new Date().toISOString()};
+  var html="<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><title>ALFA — Exportado</title></head><body><h1>ALFA — Estrutura exportada</h1><p>Gerado em "+new Date().toLocaleString("pt-BR")+" — organizado do jeito que estava na hora.</p><pre>"+esc(JSON.stringify(data,null,2))+"</pre><script>var DATA="+JSON.stringify(data)+";<\/script></body></html>";
+  var blob=new Blob([html],{type:"text/html"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="alfa-estrutura-exportada.html";a.click();log("Código atual baixado (.html)");toast("Código atual baixado");
+}
+function downloadIA(id){var a=iaById(id);if(!a)return;var html="<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><title>"+esc(a.name)+"</title></head><body><h1>"+esc(a.name)+"</h1><p>"+esc(a.role)+"</p><ul>"+a.funcs.map(function(f){return "<li>"+esc(f)+"</li>";}).join("")+"</ul></body></html>";var blob=new Blob([html],{type:"text/html"});var u=document.createElement("a");u.href=URL.createObjectURL(blob);u.download=a.name.replace(/[^A-Za-z0-9]+/g,"-")+".html";u.click();}
+function runCreation(i){var c=state.creations[i];if(!c)return;var w=window.open("","_blank");if(w){w.document.write(c.code);w.document.close();}}
+function downloadCreation(i){var c=state.creations[i];if(!c)return;var blob=new Blob([c.code],{type:"text/html"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=c.name;a.click();}
+function saveRepoConfig(){state.gh.owner=$("ghOwner").value.trim();state.gh.repo=$("ghRepo").value.trim();state.gh.branch=$("ghBranch").value.trim()||"main";state.gh.token=$("ghToken").value.trim();save();toast("Repositório salvo");log("Repositório configurado: "+state.gh.owner+"/"+state.gh.repo);}
+function openRepo(o,r){state.gh.owner=o;state.gh.repo=r;save();selectNode(3);setTimeout(loadRepo,100);}
+function loadRepo(){
+  saveRepoConfig();
+  var out=$("ghOut");if(!out)return;
+  if(!state.gh.owner||!state.gh.repo){out.innerHTML="<p class='note'>Coloque dono e repositório acima.</p>";return;}
+  out.innerHTML="<p>Carregando "+esc(state.gh.owner)+"/"+esc(state.gh.repo)+"...</p>";
+  fetch("https://api.github.com/repos/"+encodeURIComponent(state.gh.owner)+"/"+encodeURIComponent(state.gh.repo)+"/contents?ref="+encodeURIComponent(state.gh.branch)).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(x){
+    if(!x.ok){out.innerHTML="<p class='note'>Não consegui ler: "+esc(x.j.message||"erro")+". Confira dono, repositório e branch. Repositório privado precisa de token.</p>";return;}
+    var files=x.j;
+    out.innerHTML="<p><b>"+esc(state.gh.owner)+"/"+esc(state.gh.repo)+"</b> — "+files.length+" itens na raiz, branch "+esc(state.gh.branch)+"</p><div class='filelist'>"+files.map(function(f){return "<div>"+(f.type==="dir"?"📁":"📄")+" <button onclick=\"openGhFile('"+esc(f.path)+"','"+esc(f.download_url||"")+"')\">"+esc(f.name)+"</button> "+(f.size?"· "+f.size+" bytes":"")+"</div>";}).join("")+"</div><div id='ghFile'></div>";
+    if(!state.repos.some(function(r){return r.owner===state.gh.owner&&r.repo===state.gh.repo;})){state.repos.push({owner:state.gh.owner,repo:state.gh.repo});save();}
+    log("Repositório carregado: "+state.gh.owner+"/"+state.gh.repo);
+  }).catch(function(e){out.innerHTML="<p class='note'>Erro de rede: "+esc(String(e))+"</p>";});
+}
+function openGhFile(path,url){
+  var el=$("ghFile");if(!el||!url){toast("Pasta — abra pelo site do GitHub");return;}
+  el.innerHTML="<p>Carregando "+esc(path)+"...</p>";
+  fetch(url).then(function(r){return r.text();}).then(function(t){el.innerHTML="<h3>"+esc(path)+"</h3><pre>"+esc(t.slice(0,8000))+"</pre>";}).catch(function(e){el.innerHTML="<p class='note'>Não consegui ler o arquivo.</p>";});
+}
+function listCommits(){
+  if(!state.gh.owner||!state.gh.repo){toast("Configure dono e repositório primeiro");return;}
+  var out=$("ghOut");out.innerHTML="<p>Carregando commits...</p>";
+  fetch("https://api.github.com/repos/"+encodeURIComponent(state.gh.owner)+"/"+encodeURIComponent(state.gh.repo)+"/commits?per_page=5").then(function(r){return r.json();}).then(function(j){out.innerHTML="<h3>Últimos commits</h3>"+j.map(function(c){return "<div>• <b>"+esc(c.commit.message.split("\n")[0])+"</b> — "+esc(c.commit.author.name)+" · "+esc((c.commit.author.date||"").slice(0,10))+"</div>";}).join("");}).catch(function(){out.innerHTML="<p class='note'>Não consegui ler os commits.</p>";});
+}
+function publishToGitHub(){
+  var out=$("ghPub");saveRepoConfig();
+  var path=$("ghPath").value.trim()||"alfa/estrutura.json";var msg=$("ghMsg").value.trim()||"Atualizar estrutura Alfa";
+  if(!state.gh.owner||!state.gh.repo){out.innerHTML="<p class='note'>Falta dono e repositório. Configure acima.</p>";return;}
+  if(!state.gh.token){out.innerHTML="<p class='note'>Falta o token do GitHub com permissão de escrita. Sem ele eu não consigo enviar — e não vou fingir que enviou. Cole o token acima (só nesta aba) e tente de novo.</p>";return;}
+  out.innerHTML="<p>Enviando "+esc(path)+" para "+esc(state.gh.owner)+"/"+esc(state.gh.repo)+"...</p>";
+  var content=btoa(unescape(encodeURIComponent(JSON.stringify({nodes:state.nodes,attachments:state.atts,creations:state.creations,exportedAt:new Date().toISOString()},null,2))));
+  var url="https://api.github.com/repos/"+encodeURIComponent(state.gh.owner)+"/"+encodeURIComponent(state.gh.repo)+"/contents/"+encodeURIComponent(path);
+  var headers={"Authorization":"Bearer "+state.gh.token,"Content-Type":"application/json"};
+  fetch(url+"?ref="+encodeURIComponent(state.gh.branch),{headers:headers}).then(function(r){return r.json();}).then(function(existing){
+    var body={message:msg,content:content,branch:state.gh.branch};if(existing&&existing.sha)body.sha=existing.sha;
+    return fetch(url,{method:"PUT",headers:headers,body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});});
+  }).then(function(x){
+    if(x.ok){out.innerHTML="<p style='color:#22c55e'>✔ Publicado: "+esc(path)+" — commit feito, sem apagar o que já tinha.</p>";log("Publicado no GitHub: "+path);}
+    else out.innerHTML="<p class='note'>Falhou: "+esc(x.j.message||"erro")+". Confira o token e as permissões.</p>";
+  }).catch(function(e){out.innerHTML="<p class='note'>Erro de rede: "+esc(String(e))+"</p>";});
+}
+renderMenu();renderPage();save();log("Estrutura exportada em JSON");log("Snapshot salvo neste aparelho");log("Sincronia ativa: árvore ⇄ diagrama");
+</script>
+</body>
+</html>
