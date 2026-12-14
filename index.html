@@ -644,7 +644,15 @@
         #magicStar.on, .magic-badge.on { animation: none !important; }
       }
     </style>
-  </head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050b14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ômega">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+</head>
   <body>
 
     <!-- ================= HOME: página inicial do projeto (Index do Ômega) ================= -->
@@ -2274,5 +2282,6 @@
         }
       })();
     </script>
-  </body>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
 </html>
