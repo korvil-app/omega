@@ -2289,5 +2289,5 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;b.styl
 if(location.search.indexOf('instalar')>=0){b.textContent='Toque para instalar o app';b.style.fontSize='17px';}});
 b.onclick=function(){if(p){p.prompt();p.userChoice.then(function(){b.style.display='none';});}};
 addEventListener('appinstalled',function(){b.style.display='none';});})();</script>
-</body>
+<script src="sistema/commit-tempo-real.js"></script></body>
 </html>
