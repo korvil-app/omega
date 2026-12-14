@@ -26,7 +26,7 @@ iframe{width:100%;height:520px;border:1px solid #555;border-radius:16px;backgrou
 <h1>K-LONE</h1>
 <p class="sub">Clona, extrai e recria qualquer site, app, programa e sistema — personalizado e único, sem plágio.</p>
 <div class="bar" style="justify-content:center">
-<button id="instalar" class="oculto">Instalar app do K-LONE</button>
+<button id="instalar">Baixar / Instalar app</button>
 <button class="ghost" onclick="baixarApp()">Baixar arquivo completo</button>
 <button class="ghost" onclick="copiarApp(this)">Copiar código completo</button>
 </div></header>
@@ -55,8 +55,8 @@ iframe{width:100%;height:520px;border:1px solid #555;border-radius:16px;backgrou
 </main>
 <script>
 var cloneAtual=null, instalador=null;
-addEventListener('beforeinstallprompt',function(e){e.preventDefault();instalador=e;document.getElementById('instalar').classList.remove('oculto');});
-document.getElementById('instalar').onclick=function(){if(instalador)instalador.prompt();};
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();instalador=e;});
+document.getElementById('instalar').onclick=function(){if(instalador){instalador.prompt();}else{baixarApp();status('Arquivo baixado. Pra instalar como app de verdade, abra o link do K-LONE no Chrome e toque neste botão.');}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
  document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('ativa',x===b);});
