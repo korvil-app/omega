@@ -63,7 +63,9 @@ function cartao(app){
  d.querySelector('.fn').textContent=app.func||'';
  var b=document.createElement('button');b.className='sel'+(esta(app.id)?' on':'');
  b.textContent=esta(app.id)?'✓ No KORVIL APP pros clientes — toque pra retirar':'+ Adicionar no KORVIL APP pros clientes';
- b.onclick=function(){alternar(app.id);};d.appendChild(b);return d;}
+ b.onclick=function(){alternar(app.id);};d.appendChild(b);
+ var bi=document.createElement('button');bi.className='sel';bi.textContent='Instalar este app';
+ bi.onclick=function(){location.href=app.url+'?instalar=1';};d.appendChild(bi);return d;}
 function desenhar(){
  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('ativa',b.dataset.aba===aba);});
  var lista=aba==='novos'?novos:CATALOGO.filter(function(a){return aba==='liberados'?esta(a.id):a.grupo===aba;});
