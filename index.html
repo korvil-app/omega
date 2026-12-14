@@ -2282,6 +2282,6 @@
         }
       })();
     </script>
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+  <script>(function(){if(!('serviceWorker' in navigator))return;var recarregou=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(recarregou)return;try{if(sessionStorage.getItem('korvil-sw-'+location.pathname)==='1')return;sessionStorage.setItem('korvil-sw-'+location.pathname,'1');}catch(e){}recarregou=true;location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(reg){function ativar(w){if(w)w.postMessage({type:'SKIP_WAITING'});}ativar(reg.waiting);reg.addEventListener('updatefound',function(){var novo=reg.installing;if(novo)novo.addEventListener('statechange',function(){if(novo.state==='installed'&&navigator.serviceWorker.controller)ativar(novo);});});return reg.update();}).catch(function(){});});})();</script>
 </body>
 </html>
