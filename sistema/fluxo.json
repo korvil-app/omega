@@ -1,0 +1,125 @@
+{
+ "maquina": "KORVIL",
+ "fluxo": [
+  "Alfa",
+  "Trindade (K-A.I, K-B.D, K-O.R)",
+  "S.O.K.",
+  "Ômega",
+  "KORVIL APP clientes"
+ ],
+ "regra": "Cada IA salva seus codigos no seu repositorio; as outras chamam comandos, sem copiar nem duplicar funcao.",
+ "ias": [
+  {
+   "id": "kai",
+   "nome": "K-A.I",
+   "foco": "ideias",
+   "url": "https://korvil-app.github.io/kai/",
+   "repo": "https://github.com/korvil-app/kai"
+  },
+  {
+   "id": "kbd",
+   "nome": "K-B.D",
+   "foco": "logica-dados",
+   "url": "https://korvil-app.github.io/kbd/",
+   "repo": "https://github.com/korvil-app/kbd"
+  },
+  {
+   "id": "kor",
+   "nome": "K-O.R",
+   "foco": "cameras-visual",
+   "url": "https://korvil-app.github.io/kor/",
+   "repo": "https://github.com/korvil-app/kor"
+  },
+  {
+   "id": "sistemak",
+   "nome": "SISTEMA K",
+   "foco": "documentos-servicos",
+   "url": "https://korvil-app.github.io/sistemak/",
+   "repo": "https://github.com/korvil-app/sistemak"
+  },
+  {
+   "id": "ktp",
+   "nome": "K-TP",
+   "foco": "treinamento",
+   "url": "https://korvil-app.github.io/ktp/",
+   "repo": "https://github.com/korvil-app/ktp"
+  },
+  {
+   "id": "kafortunado",
+   "nome": "K-AFORTUNADO",
+   "foco": "financas",
+   "url": "https://korvil-app.github.io/kafortunado/",
+   "repo": "https://github.com/korvil-app/kafortunado"
+  },
+  {
+   "id": "kalma",
+   "nome": "K-ALMA",
+   "foco": "saude-beleza",
+   "url": "https://korvil-app.github.io/kalma/",
+   "repo": "https://github.com/korvil-app/kalma"
+  },
+  {
+   "id": "sok",
+   "nome": "S.O.K.",
+   "foco": "sistema-operacional",
+   "url": "https://korvil-app.github.io/sok/",
+   "repo": "https://github.com/korvil-app/sok"
+  },
+  {
+   "id": "alfa",
+   "nome": "Alfa",
+   "foco": "fonte",
+   "url": "https://korvil-app.github.io/alfa/",
+   "repo": "https://github.com/korvil-app/alfa"
+  },
+  {
+   "id": "omega",
+   "nome": "Ômega",
+   "foco": "executor",
+   "url": "https://korvil-app.github.io/omega/",
+   "repo": "https://github.com/korvil-app/omega"
+  },
+  {
+   "id": "forja",
+   "nome": "Forja",
+   "foco": "gerador",
+   "url": "https://korvil-app.github.io/forja/",
+   "repo": "https://github.com/korvil-app/forja"
+  },
+  {
+   "id": "kloja",
+   "nome": "K.L",
+   "foco": "loja",
+   "url": "https://korvil-app.github.io/kloja/",
+   "repo": "https://github.com/korvil-app/kloja"
+  },
+  {
+   "id": "komfome",
+   "nome": "K-OMFOME",
+   "foco": "comida",
+   "url": "https://korvil-app.github.io/komfome/",
+   "repo": "https://github.com/korvil-app/komfome"
+  },
+  {
+   "id": "konversa",
+   "nome": "K-ONVERSA",
+   "foco": "voz-conversa",
+   "url": "https://korvil-app.github.io/konversa/",
+   "repo": "https://github.com/korvil-app/konversa"
+  },
+  {
+   "id": "keditor",
+   "nome": "K-EDITOR",
+   "foco": "imagem-video",
+   "url": "https://korvil-app.github.io/keditor/",
+   "repo": "https://github.com/korvil-app/keditor"
+  },
+  {
+   "id": "klone",
+   "nome": "K-LONE",
+   "foco": "clonador",
+   "url": "https://korvil-app.github.io/klone/",
+   "repo": "https://github.com/korvil-app/klone"
+  }
+ ]
+}

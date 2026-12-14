@@ -1,0 +1,24 @@
+{
+ "modulo": "evolucao",
+ "repo": "omega",
+ "foco": "executor e central de todos os apps",
+ "descricao": "Evolucao continua: toda melhoria entra no repo certo e e ligada nas outras sem duplicar.",
+ "interligado_com": [
+  "kai",
+  "kbd",
+  "kor",
+  "sistemak",
+  "ktp",
+  "kafortunado",
+  "kalma",
+  "sok",
+  "alfa",
+  "omega",
+  "forja",
+  "kloja",
+  "komfome",
+  "konversa",
+  "keditor",
+  "klone"
+ ]
+}

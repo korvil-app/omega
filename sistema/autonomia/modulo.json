@@ -1,0 +1,24 @@
+{
+ "modulo": "autonomia",
+ "repo": "omega",
+ "foco": "executor e central de todos os apps",
+ "descricao": "Decide o proximo passo seguro e pede confirmacao no que e irreversivel.",
+ "interligado_com": [
+  "kai",
+  "kbd",
+  "kor",
+  "sistemak",
+  "ktp",
+  "kafortunado",
+  "kalma",
+  "sok",
+  "alfa",
+  "omega",
+  "forja",
+  "kloja",
+  "komfome",
+  "konversa",
+  "keditor",
+  "klone"
+ ]
+}

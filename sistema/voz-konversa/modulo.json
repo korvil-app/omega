@@ -1,0 +1,24 @@
+{
+ "modulo": "voz-konversa",
+ "repo": "omega",
+ "foco": "executor e central de todos os apps",
+ "descricao": "Voz e conversa sao comandadas pela K-ONVERSA: chamar pelo nome sem pontuacao, respostas faladas pt-BR.",
+ "interligado_com": [
+  "kai",
+  "kbd",
+  "kor",
+  "sistemak",
+  "ktp",
+  "kafortunado",
+  "kalma",
+  "sok",
+  "alfa",
+  "omega",
+  "forja",
+  "kloja",
+  "komfome",
+  "konversa",
+  "keditor",
+  "klone"
+ ]
+}
