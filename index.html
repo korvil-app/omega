@@ -2289,5 +2289,15 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;b.styl
 if(location.search.indexOf('instalar')>=0){b.textContent='Toque para instalar o app';b.style.fontSize='17px';}});
 b.onclick=function(){if(p){p.prompt();p.userChoice.then(function(){b.style.display='none';});}};
 addEventListener('appinstalled',function(){b.style.display='none';});})();</script>
-<script src="sistema/commit-tempo-real.js"></script></body>
+<script src="sistema/commit-tempo-real.js"></script><!-- KORVIL formato app 2026-12-14: faixa compacta no topo, sem rolagem de pagina, centro menor -->
+<style>html,body{height:100dvh!important;max-height:100dvh;overflow:hidden!important}body{box-sizing:border-box;padding-top:30px!important}
+#korvil-faixa{position:fixed;top:0;left:0;right:0;height:30px;z-index:99999;display:flex;align-items:center;gap:10px;padding:0 10px;background:rgba(5,5,16,.94);color:#fff;font:12px system-ui,Arial;border-bottom:1px solid #a855f7}
+#korvil-faixa b{color:#a855f7;white-space:nowrap}#korvil-faixa a{color:#fff;text-decoration:none;white-space:nowrap}
+#korvil-faixa button{margin-left:auto;background:#a855f7;color:#000;border:0;border-radius:999px;padding:3px 10px;font:700 12px system-ui;cursor:pointer}
+@media(max-width:560px){#korvil-faixa{gap:7px;font-size:11px}#korvil-faixa .opcional{display:none}}</style>
+<nav id="korvil-faixa"><b>Ômega</b><a href="evolucao/">Evolução</a><a href="sistema/">Sistema</a><a class="opcional" href="https://korvil-app.github.io/klone/">K-LONE</a><button id="korvil-instalar" type="button">Instalar app</button></nav>
+<script>(function(){var p=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;});
+document.getElementById('korvil-instalar').onclick=function(){if(p){p.prompt();}else{alert('Abra no Chrome e toque em Instalar app quando o navegador liberar.');}};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}})();</script>
+</body>
 </html>

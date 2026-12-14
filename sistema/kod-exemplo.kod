@@ -1,0 +1,4 @@
+# K-O.D no Ômega — foco: executa e conclui tudo
+K-CHAMAR ia="Ômega"
+K-EVOLUIR leve=sim sem-rolagem=sim faixa-topo=compacta
+K-SALVAR destino="sistema/" backup="Alfa" apagar=nunca duplicar=nunca

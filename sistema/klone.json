@@ -1,0 +1,10 @@
+{
+ "ia": "Ômega",
+ "k_lone": {
+  "nome": "K-LONE",
+  "repo": "klone",
+  "url": "https://korvil-app.github.io/klone/",
+  "foco": "clona, extrai e recria sem plágio",
+  "comando": "chamar K-LONE"
+ }
+}
