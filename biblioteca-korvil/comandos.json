@@ -1,0 +1,59 @@
+{
+  "ia": "Ômega",
+  "repo": "omega",
+  "nicho": "conclusão e entrega final",
+  "comandos": [
+    {
+      "nome": "Central de apps das IAs",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Painel do dono",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "O que está pronto e liberado",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Entrega para o KORVIL APP dos clientes",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Resumo do dia",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Selecionar o que aparece para clientes",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Conclusão das criações",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Relatório final",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Chamar qualquer IA",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Fechar o ciclo Alfa até Ômega",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    }
+  ],
+  "combinacoes": {
+    "pesquisa": "kbd",
+    "extracao": "klone",
+    "voz": "konversa",
+    "imagem_camera": "kor",
+    "edicao": "keditor",
+    "texto": "kai",
+    "construcao": "forja",
+    "automacao": "sok",
+    "memoria": "alfa",
+    "entrega": "omega"
+  }
+}
