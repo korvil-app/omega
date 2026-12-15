@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OMEGA — Hub de Entregas</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#05010f;color:#e8e6ff;min-height:100vh}
+header{padding:18px;background:linear-gradient(90deg,#1a0533,#001a33);border-bottom:2px solid #00e5ff}
+h1{margin:0;font-size:22px;color:#00e5ff;text-shadow:0 0 12px #7c4dff}main{padding:16px;display:grid;gap:14px;max-width:980px;margin:auto}
+.card{background:#120826;border:1px solid #7c4dff;border-radius:14px;padding:14px;box-shadow:0 0 18px #311b92}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #00e5ff;background:#0a0420;color:#fff}
+button{background:linear-gradient(90deg,#7c4dff,#00b0ff);color:#fff;border:0;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:700;margin:4px 4px 4px 0}
+pre{white-space:pre-wrap;background:#07021a;padding:12px;border-radius:10px;overflow:auto}.aviso{color:#ffd54f}li{margin:6px 0}</style></head><body><header><h1>⚡ OMEGA — Hub de Entregas</h1><p>Demo dark neon nova, codigo nosso. Pronuncia sem ponto nem traco. Conta, chave ou servidor: pronto para conectar, avisando, sem fingir.</p></header><main><section class="card"><h2>Resumo do dia</h2><pre id="resumo"></pre></section>
+<section class="card"><h2>Registrar entrega manualmente</h2>
+<input id="ia" placeholder="IA dona (ex.: ktp)"><input id="titulo" placeholder="Titulo da entrega">
+<textarea id="detalhe" placeholder="Detalhe"></textarea><button id="add">Registrar entrega</button>
+<button id="simular">Simular evento korvil:entrega</button></section>
+<section class="card"><h2>Novo artefato para aprovacao</h2><input id="atitulo" placeholder="Titulo do artefato">
+<textarea id="aconteudo" placeholder="Conteudo"></textarea><button id="aadd">Enviar para fila</button></section>
+<section class="card"><h2>Fila de aprovacoes do dono</h2><ul id="fila"></ul></section>
+<section class="card"><h2>Feed de entregas das IAs</h2><ul id="feed"></ul>
+<button id="baixar">Baixar estado JSON</button><button id="copiar">Copiar resumo</button></section></main><script src="modulo.js"></script><script>var M=window.OmegaHub,estado;
+try{estado=JSON.parse(localStorage.getItem("omega-hub-v1"))||M.criarEstado();}catch(e){estado=M.criarEstado();}
+function salvar(){localStorage.setItem("omega-hub-v1",JSON.stringify(estado));render();}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function render(){
+ document.getElementById("resumo").textContent=JSON.stringify(M.resumoDia(estado),null,2);
+ document.getElementById("feed").innerHTML=estado.entregas.map(function(e){return "<li><b>"+esc(e.ia)+"</b> — "+esc(e.titulo)+" <small>("+esc(e.origem)+")</small><br>"+esc(e.detalhe)+"</li>";}).join("")||"<li>Nenhuma entrega ainda.</li>";
+ document.getElementById("fila").innerHTML=estado.artefatos.map(function(a){return "<li><b>"+esc(a.titulo)+"</b> ["+esc(a.status)+"] "+esc(a.conteudo)+(a.status==="pendente"?' <button data-ap="'+a.id+'">Aprovar</button><button data-re="'+a.id+'">Recusar</button>':"")+"</li>";}).join("")||"<li>Fila vazia.</li>";
+ document.querySelectorAll("[data-ap]").forEach(function(b){b.onclick=function(){estado=M.decidirArtefato(estado,b.dataset.ap,"aprovado");window.dispatchEvent(new CustomEvent("korvil:aprovado",{detail:{id:b.dataset.ap}}));salvar();};});
+ document.querySelectorAll("[data-re]").forEach(function(b){b.onclick=function(){estado=M.decidirArtefato(estado,b.dataset.re,"recusado");window.dispatchEvent(new CustomEvent("korvil:recusado",{detail:{id:b.dataset.re}}));salvar();};});
+}
+document.getElementById("add").onclick=function(){estado=M.registrarEntrega(estado,{ia:document.getElementById("ia").value||"manual",titulo:document.getElementById("titulo").value,detalhe:document.getElementById("detalhe").value});salvar();};
+document.getElementById("aadd").onclick=function(){estado=M.registrarArtefato(estado,{ia:"manual",titulo:document.getElementById("atitulo").value,conteudo:document.getElementById("aconteudo").value});salvar();};
+document.getElementById("simular").onclick=function(){window.dispatchEvent(new CustomEvent("korvil:entrega",{detail:{ia:"ktp",titulo:"Plano de treino pronto",detalhe:"Evento recebido de outra IA"}}));};
+window.addEventListener("korvil:entrega",function(ev){estado=M.registrarEntrega(estado,Object.assign({origem:"evento"},ev.detail));salvar();});
+document.getElementById("baixar").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(estado,null,2)],{type:"application/json"}));a.download="omega-estado.json";a.click();};
+document.getElementById("copiar").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(M.resumoDia(estado),null,2));};
+render();</script></body></html>

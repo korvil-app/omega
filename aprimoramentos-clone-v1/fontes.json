@@ -1,0 +1,50 @@
+{
+  "conferido_em": "2026-12-15",
+  "fontes": [
+    {
+      "plataforma": "ChatGPT Dots",
+      "url": "https://openai.com/index/introducing-dots/",
+      "uso": "agente pessoal sempre ativo, aprovacao do dono (inspiracao de conceito, codigo nosso)"
+    },
+    {
+      "plataforma": "ChatGPT Dots ajuda",
+      "url": "https://help-lb.openai.com/en/articles/20001530-getting-started-with-your-dot",
+      "uso": "configuracao e controles do agente"
+    },
+    {
+      "plataforma": "ChatGPT Remote",
+      "url": "https://learn.chatgpt.com/docs/remote-connections",
+      "uso": "acesso remoto a trabalho em outro aparelho (ja mapeado)"
+    },
+    {
+      "plataforma": "Gemini",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "uso": "agente proativo, resumo do dia, aprovacao de acoes"
+    },
+    {
+      "plataforma": "Gemini Spark Daily Brief",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/",
+      "uso": "resumo diario e agente 24/7"
+    },
+    {
+      "plataforma": "Meta AI",
+      "url": "https://ai.meta.com/meta-ai/assistant/",
+      "uso": "assistente pessoal, tarefas, documentos, planos de treino"
+    },
+    {
+      "plataforma": "Muse da Meta",
+      "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+      "uso": "agente pessoal com aprovacao antes de acao sensivel"
+    },
+    {
+      "plataforma": "Grok",
+      "url": "https://x.ai/pricing",
+      "uso": "planos, agentes na nuvem e automacoes (pagina oficial conferida)"
+    },
+    {
+      "plataforma": "Groq",
+      "url": "https://console.groq.com/docs/overview",
+      "uso": "inferencia rapida compativel; precisa conta e chave propria, nao fingimos conexao"
+    }
+  ]
+}

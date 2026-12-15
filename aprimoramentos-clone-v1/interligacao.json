@@ -1,0 +1,233 @@
+{
+  "versao": 1,
+  "repo": "omega",
+  "regra": "cada coisa so no repo da IA dona; combinado por eventos korvil:*; pronuncia sem ponto nem traco",
+  "ias": [
+    {
+      "id": "kai",
+      "nome_falado": "KAI",
+      "nicho": "texto e prompt",
+      "repo": "kai",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "konversa",
+      "nome_falado": "KONVERSA",
+      "nicho": "voz",
+      "repo": "konversa",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "kor",
+      "nome_falado": "KOR",
+      "nicho": "camera e imagem",
+      "repo": "kor",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "keditor",
+      "nome_falado": "KEDITOR",
+      "nicho": "edicao final",
+      "repo": "keditor",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "kbd",
+      "nome_falado": "KBD",
+      "nicho": "dado e banco",
+      "repo": "kbd",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "alfa",
+      "nome_falado": "ALFA",
+      "nicho": "memoria",
+      "repo": "alfa",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "sok",
+      "nome_falado": "SOK",
+      "nicho": "automacao",
+      "repo": "sok",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "forja",
+      "nome_falado": "FORJA",
+      "nicho": "construcao",
+      "repo": "forja",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "omega",
+      "nome_falado": "OMEGA",
+      "nicho": "entrega e assistente pessoal",
+      "repo": "omega",
+      "emite": [
+        "korvil:entrega",
+        "korvil:aprovacao-pendente"
+      ],
+      "escuta": [
+        "korvil:entrega",
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "klone",
+      "nome_falado": "KLONE",
+      "nicho": "clonagem",
+      "repo": "klone",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "sistemak",
+      "nome_falado": "SISTEMA K",
+      "nicho": "documentos e servicos",
+      "repo": "sistemak",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "ktp",
+      "nome_falado": "KTP",
+      "nicho": "treino",
+      "repo": "ktp",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "kafortunado",
+      "nome_falado": "KAFORTUNADO",
+      "nicho": "financas e sorte",
+      "repo": "kafortunado",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "kalma",
+      "nome_falado": "KALMA",
+      "nicho": "alma e bem estar",
+      "repo": "kalma",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "kloja",
+      "nome_falado": "KLOJA",
+      "nicho": "loja",
+      "repo": "kloja",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    },
+    {
+      "id": "komfome",
+      "nome_falado": "KOMFOME",
+      "nicho": "comida e delivery",
+      "repo": "komfome",
+      "emite": [
+        "korvil:entrega"
+      ],
+      "escuta": [
+        "korvil:aprovado",
+        "korvil:recusado"
+      ],
+      "evolucao_compartilhada": "melhoria de uma IA vira evento korvil:evolucao para as outras aprenderem sem duplicar codigo"
+    }
+  ]
+}
