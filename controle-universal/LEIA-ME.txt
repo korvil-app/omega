@@ -1,0 +1,35 @@
+KORVIL CONTROLE UNIVERSAL - COMO USAR
+
+1. Instala o KORVIL-Controle-Universal.apk no celular ou na TV Box
+   (pendrive, igual aos outros KORVIL). Android 8 ou mais novo.
+2. Abre o app e aceita as permissoes (localizacao/dispositivos proximos,
+   Bluetooth e camera). Sem elas o Android esconde Wi-Fi oculto e
+   Bluetooth sem nome.
+3. Ele procura tudo sozinho: redes Wi-Fi (inclusive ocultas, sem nome),
+   Bluetooth (inclusive sem nome) e aparelhos da rede da casa.
+   Para procurar de novo: botao PROCURAR TUDO AGORA.
+4. Toca num aparelho da lista para ver o que e e como controla.
+   Depois toca em "Usar no controle".
+5. Controle: botoes grandes, area de deslizar (desliza p/ setas/volume,
+   toca = OK, toque duplo = play/pausa) e botao de voz.
+6. Gestos: entra na tela Gestos, a camera/webcam liga e voce move a mao:
+   direita = seta direita, esquerda = seta esquerda, cima = volume +,
+   baixo = volume -, acenar = voltar, mao bem perto = play/pausa.
+7. TV/ar antigo: no Controle, liga "Usar infravermelho" e escolhe a marca.
+   So funciona se o celular/TV Box tiver emissor infravermelho (o app avisa).
+
+IMPORTANTE:
+- Rede Wi-Fi oculta aparece sem nome: o Android nao revela nome nem senha.
+- Lampada/plugue Steck/Tuya, Chromecast, Alexa e Bluetooth fechado ele
+  reconhece, mas controlar pede a ponte certa de cada um. O app explica
+  isso na tela do aparelho.
+- Depois de procurar na tua casa, manda um print da lista para ligarmos
+  a ponte exata dos teus aparelhos.
+
+ATUALIZACAO PELO GITHUB (v1.1 em diante):
+- Repositorio: github.com/korvil-app/omega, pasta controle-universal/
+- Ao abrir, o app consulta sozinho se tem versao nova. Se tiver, aparece
+  "Atualizar agora": toca, baixa e o Android pede para confirmar a
+  instalacao. Sem pendrive.
+- A v1.0 nao tinha atualizador: instala a v1.1 uma vez pelo pendrive ou
+  pelo celular; depois disso, atualiza pelo GitHub.

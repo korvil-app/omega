@@ -1,0 +1,7 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1",
+  "apkUrl": "https://raw.githubusercontent.com/korvil-app/omega/main/controle-universal/apk/KORVIL-Controle-Universal.apk.b64",
+  "sha256": "9a8a82c14c53e2d40535070f5f36e499dfefa6e7adf1072be72e921f5aa5fde2",
+  "notes": "Controle universal com procura automatica Wi-Fi/Bluetooth/rede da casa, toque, gestos na camera, voz e atualizacao pelo GitHub."
+}
