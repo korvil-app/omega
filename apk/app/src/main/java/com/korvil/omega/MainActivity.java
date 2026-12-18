@@ -203,25 +203,58 @@ public class MainActivity extends Activity {
         }).start();
     }
 
-    private void downloadUpdate(String apkUrl) {
-        try {
-            DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
-            DownloadManager.Request req = new DownloadManager.Request(Uri.parse(apkUrl));
-            req.setTitle("Ômega");
-            req.setDescription("Baixando atualização do Ômega");
-            req.setMimeType("application/vnd.android.package-archive");
-            req.setNotificationVisibility(
-                    DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-            req.setDestinationInExternalPublicDir(
-                    android.os.Environment.DIRECTORY_DOWNLOADS, "Omega.apk");
-            dm.enqueue(req);
-            Toast.makeText(this,
-                    "Baixando. Quando terminar, toque na notificação para instalar.",
-                    Toast.LENGTH_LONG).show();
-        } catch (Exception e) {
-            Toast.makeText(this, "Não consegui baixar a atualização.",
-                    Toast.LENGTH_LONG).show();
-        }
+    private void downloadUpdate(final String apkUrl) {
+        Toast.makeText(this, "Baixando a atualização do Ômega...",
+                Toast.LENGTH_LONG).show();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    HttpURLConnection c = (HttpURLConnection)
+                            new URL(apkUrl).openConnection();
+                    c.setConnectTimeout(15000);
+                    c.setReadTimeout(60000);
+                    java.io.InputStream in = c.getInputStream();
+                    java.io.ByteArrayOutputStream buffer =
+                            new java.io.ByteArrayOutputStream();
+                    byte[] chunk = new byte[8192];
+                    int n;
+                    while ((n = in.read(chunk)) > 0) buffer.write(chunk, 0, n);
+                    in.close();
+                    byte[] apk = buffer.toByteArray();
+                    if (apkUrl.endsWith(".b64")) {
+                        apk = android.util.Base64.decode(
+                                new String(apk, "UTF-8"),
+                                android.util.Base64.DEFAULT);
+                    }
+                    java.io.File out = new java.io.File(getCacheDir(), "Omega.apk");
+                    java.io.FileOutputStream fos = new java.io.FileOutputStream(out);
+                    fos.write(apk);
+                    fos.close();
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            Intent intent = new Intent(Intent.ACTION_VIEW);
+                            intent.setDataAndType(
+                                    Uri.parse("content://com.korvil.omega.files/Omega.apk"),
+                                    "application/vnd.android.package-archive");
+                            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                    | Intent.FLAG_ACTIVITY_NEW_TASK);
+                            startActivity(intent);
+                        }
+                    });
+                } catch (final Exception e) {
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            Toast.makeText(MainActivity.this,
+                                    "Não consegui baixar a atualização.",
+                                    Toast.LENGTH_LONG).show();
+                        }
+                    });
+                }
+            }
+        }).start();
     }
 
     private void requestMediaPermissions() {
