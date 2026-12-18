@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -94,6 +95,38 @@ public class MainActivity extends Activity {
                 } catch (Exception ignored) {
                 }
                 return true;
+            }
+
+
+            @Override
+            public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                injectCompat(view);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                injectCompat(view);
+            }
+
+            /** O navegador interno da TV Box (Android 10) não conhece
+             *  roundRect; sem isso as IAs que desenham em canvas quebram. */
+            private void injectCompat(WebView view) {
+                String js = "(function(){"
+                        + "if(window.CanvasRenderingContext2D && "
+                        + "!CanvasRenderingContext2D.prototype.roundRect){"
+                        + "CanvasRenderingContext2D.prototype.roundRect="
+                        + "function(x,y,w,h,r){"
+                        + "if(typeof r==='number')r=[r,r,r,r];"
+                        + "else if(!r)r=[0,0,0,0];"
+                        + "var tl=r[0]||0,tr=r[1]||0,br=r[2]||0,bl=r[3]||0;"
+                        + "this.moveTo(x+tl,y);"
+                        + "this.lineTo(x+w-tr,y);this.quadraticCurveTo(x+w,y,x+w,y+tr);"
+                        + "this.lineTo(x+w,y+h-br);this.quadraticCurveTo(x+w,y+h,x+w-br,y+h);"
+                        + "this.lineTo(x+bl,y+h);this.quadraticCurveTo(x,y+h,x,y+h-bl);"
+                        + "this.lineTo(x,y+tl);this.quadraticCurveTo(x,y,x+tl,y);"
+                        + "this.closePath();return this;};}"
+                        + "})();";
+                view.evaluateJavascript(js, null);
             }
 
             @Override
