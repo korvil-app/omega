@@ -12,7 +12,9 @@ import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.KeyEvent;
+import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
@@ -22,6 +24,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 
@@ -47,6 +50,8 @@ public class MainActivity extends Activity {
     private static final int REQ_FILE = 11;
 
     private WebView web;
+    private Button botaoReceber;
+    private ReceberArquivos recebedor;
     private ValueCallback<Uri[]> fileCallback;
 
     @Override
@@ -61,6 +66,40 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
 
+        botaoReceber = new Button(this);
+        botaoReceber.setText("Receber arquivos");
+        botaoReceber.setTextColor(0xFFFFFFFF);
+        botaoReceber.setBackgroundColor(0xCC7C3AED);
+        FrameLayout.LayoutParams botaoParams = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        botaoParams.gravity = Gravity.BOTTOM | Gravity.END;
+        botaoParams.setMargins(16, 16, 16, 16);
+        root.addView(botaoReceber, botaoParams);
+        botaoReceber.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mostrarReceberArquivos();
+            }
+        });
+
+        Button botaoMicrofone = new Button(this);
+        botaoMicrofone.setText("Testar microfone");
+        botaoMicrofone.setTextColor(0xFFFFFFFF);
+        botaoMicrofone.setBackgroundColor(0xCC7C3AED);
+        FrameLayout.LayoutParams micParams = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        micParams.gravity = Gravity.BOTTOM | Gravity.START;
+        micParams.setMargins(16, 16, 16, 16);
+        root.addView(botaoMicrofone, micParams);
+        botaoMicrofone.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                testarMicrofone();
+            }
+        });
+
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -72,7 +111,7 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        s.setUserAgentString(s.getUserAgentString() + " KORVIL-OMEGA/1.0");
+        s.setUserAgentString(s.getUserAgentString() + " KORVIL-OMEGA/1.2");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -290,6 +329,239 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+
+    /** Liga/desliga o recebimento de arquivos pelo Wi-Fi da casa. */
+    private void mostrarReceberArquivos() {
+        if (recebedor == null) {
+            recebedor = new ReceberArquivos(this,
+                    new ReceberArquivos.AoReceber() {
+                        @Override
+                        public void arquivoRecebido(final java.io.File arquivo) {
+                            runOnUiThread(new Runnable() {
+                                @Override
+                                public void run() {
+                                    avisarArquivoRecebido(arquivo);
+                                }
+                            });
+                        }
+                    });
+        }
+        try {
+            if (!recebedor.estaRodando()) {
+                if (Build.VERSION.SDK_INT >= 23
+                        && Build.VERSION.SDK_INT <= 29
+                        && checkSelfPermission(
+                                Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                                != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{
+                            Manifest.permission.WRITE_EXTERNAL_STORAGE},
+                            REQ_PERMISSIONS);
+                }
+                recebedor.iniciar();
+            }
+            String ip = ReceberArquivos.enderecoLocal();
+            String endereco = ip == null
+                    ? "Confira o endereço nas configurações de Wi-Fi"
+                    : "http://" + ip + ":" + ReceberArquivos.PORTA;
+            botaoReceber.setText("Recebendo arquivos");
+            new AlertDialog.Builder(this)
+                    .setTitle("Receber arquivos pelo Wi-Fi")
+                    .setMessage("No celular ou notebook, conectado no mesmo "
+                            + "Wi-Fi da casa, abra:\n\n" + endereco
+                            + "\n\nCódigo: " + recebedor.getCodigo()
+                            + "\n\nEscolha o arquivo lá e ele cai aqui na "
+                            + "TV Box, na pasta Downloads/Omega. "
+                            + "Se for um programa (.apk), eu pergunto se "
+                            + "quer instalar.")
+                    .setPositiveButton("Fechar", null)
+                    .setNegativeButton("Parar de receber",
+                            new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface d, int w) {
+                                    recebedor.parar();
+                                    botaoReceber.setText("Receber arquivos");
+                                    Toast.makeText(MainActivity.this,
+                                            "Recebimento desligado.",
+                                            Toast.LENGTH_SHORT).show();
+                                }
+                            })
+                    .show();
+        } catch (Exception e) {
+            Toast.makeText(this,
+                    "Não consegui ligar o recebimento. "
+                            + "Confira o Wi-Fi da TV Box.",
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void avisarArquivoRecebido(final java.io.File arquivo) {
+        boolean apk = arquivo.getName().toLowerCase(java.util.Locale.US)
+                .endsWith(".apk");
+        if (!apk) {
+            Toast.makeText(this, "Recebido: " + arquivo.getName()
+                    + " (pasta Downloads/Omega)", Toast.LENGTH_LONG).show();
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("Programa recebido")
+                .setMessage(arquivo.getName()
+                        + "\n\nQuer instalar esse programa agora?")
+                .setPositiveButton("Instalar agora",
+                        new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface d, int w) {
+                                Intent intent = new Intent(Intent.ACTION_VIEW);
+                                intent.setDataAndType(Uri.parse(
+                                        "content://com.korvil.omega.files"
+                                                + "/recebidos/"
+                                                + Uri.encode(arquivo.getName())),
+                                        "application/vnd.android.package-archive");
+                                intent.addFlags(
+                                        Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                                | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                startActivity(intent);
+                            }
+                        })
+                .setNegativeButton("Depois", null)
+                .show();
+    }
+
+    /** Mostra se a TV Box enxerga algum microfone e ouve 3 segundos
+     *  para medir o nível. Saída de áudio e tvAuto* não ligam microfone:
+     *  microfone é entrada, normalmente USB ou webcam com microfone. */
+    private void testarMicrofone() {
+        if (Build.VERSION.SDK_INT >= 23
+                && checkSelfPermission(Manifest.permission.RECORD_AUDIO)
+                        != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},
+                    REQ_PERMISSIONS);
+            Toast.makeText(this, "Permita o microfone e toque de novo.",
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
+        final StringBuilder entradas = new StringBuilder();
+        try {
+            android.media.AudioManager am = (android.media.AudioManager)
+                    getSystemService(Context.AUDIO_SERVICE);
+            android.media.AudioDeviceInfo[] devices =
+                    am.getDevices(android.media.AudioManager.GET_DEVICES_INPUTS);
+            if (devices.length == 0) {
+                entradas.append("Nenhuma entrada de áudio encontrada.");
+            }
+            for (android.media.AudioDeviceInfo d : devices) {
+                if (entradas.length() > 0) entradas.append("\n");
+                entradas.append("- ").append(d.getProductName())
+                        .append(" (").append(tipoEntrada(d.getType())).append(")");
+            }
+        } catch (Exception e) {
+            entradas.append("Não consegui listar as entradas de áudio.");
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("Testar microfone")
+                .setMessage("Entradas que a TV Box enxerga:\n" + entradas
+                        + "\n\nAo tocar em Começar, fale perto do microfone "
+                        + "por uns 3 segundos.")
+                .setPositiveButton("Começar",
+                        new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface d, int w) {
+                                ouvirMicrofone(entradas.toString());
+                            }
+                        })
+                .setNegativeButton("Fechar", null)
+                .show();
+    }
+
+    private String tipoEntrada(int tipo) {
+        switch (tipo) {
+            case android.media.AudioDeviceInfo.TYPE_BUILTIN_MIC:
+                return "microfone embutido";
+            case android.media.AudioDeviceInfo.TYPE_USB_DEVICE:
+            case android.media.AudioDeviceInfo.TYPE_USB_HEADSET:
+                return "USB";
+            case android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO:
+                return "Bluetooth";
+            case android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET:
+                return "fone com microfone";
+            case android.media.AudioDeviceInfo.TYPE_HDMI:
+            case android.media.AudioDeviceInfo.TYPE_HDMI_ARC:
+                return "HDMI";
+            default:
+                return "tipo " + tipo;
+        }
+    }
+
+    private void ouvirMicrofone(final String entradas) {
+        Toast.makeText(this, "Ouvindo... fale agora.", Toast.LENGTH_SHORT).show();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                int maximo = 0;
+                String erro = null;
+                android.media.AudioRecord gravador = null;
+                try {
+                    int taxa = 16000;
+                    int minimo = android.media.AudioRecord.getMinBufferSize(
+                            taxa, android.media.AudioFormat.CHANNEL_IN_MONO,
+                            android.media.AudioFormat.ENCODING_PCM_16BIT);
+                    gravador = new android.media.AudioRecord(
+                            android.media.MediaRecorder.AudioSource.MIC, taxa,
+                            android.media.AudioFormat.CHANNEL_IN_MONO,
+                            android.media.AudioFormat.ENCODING_PCM_16BIT,
+                            Math.max(minimo, taxa * 2));
+                    if (gravador.getState()
+                            != android.media.AudioRecord.STATE_INITIALIZED) {
+                        erro = "O Android não conseguiu abrir o microfone.";
+                    } else {
+                        gravador.startRecording();
+                        short[] buffer = new short[1600];
+                        long fim = System.currentTimeMillis() + 3000;
+                        while (System.currentTimeMillis() < fim) {
+                            int lidos = gravador.read(buffer, 0, buffer.length);
+                            for (int i = 0; i < lidos; i++) {
+                                int v = Math.abs((int) buffer[i]);
+                                if (v > maximo) maximo = v;
+                            }
+                        }
+                        gravador.stop();
+                    }
+                } catch (Exception e) {
+                    erro = "Erro ao testar: " + e.getMessage();
+                } finally {
+                    if (gravador != null) gravador.release();
+                }
+                final int nivel = maximo;
+                final String erroFinal = erro;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        String resultado;
+                        if (erroFinal != null) {
+                            resultado = erroFinal;
+                        } else if (nivel > 500) {
+                            resultado = "Microfone funcionando! "
+                                    + "Nível captado: " + nivel + " de 32767.";
+                        } else {
+                            resultado = "Quase nenhum som captado (nível "
+                                    + nivel + "). Provavelmente não há "
+                                    + "microfone ligado: conecte uma webcam "
+                                    + "com microfone ou um microfone USB na "
+                                    + "TV Box e teste de novo. As opções de "
+                                    + "saída de áudio e tvAuto não ligam "
+                                    + "microfone.";
+                        }
+                        new AlertDialog.Builder(MainActivity.this)
+                                .setTitle("Resultado do microfone")
+                                .setMessage(resultado + "\n\nEntradas:\n"
+                                        + entradas)
+                                .setPositiveButton("Fechar", null)
+                                .show();
+                    }
+                });
+            }
+        }).start();
+    }
+
     private void requestMediaPermissions() {
         if (Build.VERSION.SDK_INT >= 23) {
             boolean camera = checkSelfPermission(Manifest.permission.CAMERA)
@@ -341,6 +613,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (recebedor != null) recebedor.parar();
         if (web != null) {
             web.destroy();
             web = null;
