@@ -40,16 +40,20 @@ conecta o fone e usa os toques para ligar e desligar a casa. Quem executa é a �
   <h3>Lâmpada Steck</h3>
   <div class="estado" id="estadoLampada">—</div>
   <button data-dev="lampada">Alternar lâmpada</button>
-  <input id="urlLampada" placeholder="URL de comando da lâmpada (opcional): http://192.168.0.10/comando?estado={onoff}">
+  <input id="urlLampada" placeholder="URL única da ponte da lâmpada: https://ponte/lampada?estado={onoff}&chave=...">
+  <input id="urlLampadaOn" placeholder="Ou URL só para LIGAR a lâmpada (ex.: botão da Alexa)">
+  <input id="urlLampadaOff" placeholder="Ou URL só para DESLIGAR a lâmpada">
   <h3>Plug: TV Sala</h3>
   <div class="estado" id="estadoPlugue">—</div>
   <button data-dev="plugue">Alternar plugue</button>
-  <input id="urlPlugue" placeholder="URL de comando do plugue (opcional): http://192.168.0.11/comando?estado={onoff}">
+  <input id="urlPlugue" placeholder="URL única da ponte do plugue: https://ponte/plugue?estado={onoff}&chave=...">
+  <input id="urlPlugueOn" placeholder="Ou URL só para LIGAR o plugue (ex.: botão da Alexa)">
+  <input id="urlPlugueOff" placeholder="Ou URL só para DESLIGAR o plugue">
   <button id="ambos" class="amarelo">Alternar os dois juntos</button>
   <button id="salvarUrls" class="azul">Salvar URLs</button>
   <p class="aviso">Sem a ponte Steck/Tuya ou sem URL de comando, a página muda o estado
   aqui e registra o comando, mas a lâmpada/plugue ainda não obedecem de verdade.
-  Com a URL da ponte, ela chama a URL a cada toque. Dá para usar {onoff}, {estado} e {dispositivo}.</p>
+  Com a URL da ponte, ela chama a URL a cada toque. Dá para usar {onoff}, {estado} e {dispositivo}, ou colar URL separada de ligar e desligar (botões da Alexa). A ponte está explicada na pasta ponte/ do repositório.</p>
 </div>
 
 <div class="card">
@@ -71,6 +75,10 @@ const $=id=>document.getElementById(id);
 const estado={lampada:localStorage.getItem('fc_lampada')==='1',plugue:localStorage.getItem('fc_plugue')==='1'};
 $('urlLampada').value=localStorage.getItem('fc_url_lampada')||'';
 $('urlPlugue').value=localStorage.getItem('fc_url_plugue')||'';
+$('urlLampadaOn').value=localStorage.getItem('fc_url_lampada_on')||'';
+$('urlLampadaOff').value=localStorage.getItem('fc_url_lampada_off')||'';
+$('urlPlugueOn').value=localStorage.getItem('fc_url_plugue_on')||'';
+$('urlPlugueOff').value=localStorage.getItem('fc_url_plugue_off')||'';
 const foneSalvo=localStorage.getItem('fc_fone')||'';
 if(foneSalvo)$('foneStatus').textContent='Fone escolhido: '+foneSalvo;
 function log(msg){const el=$('log');el.textContent=new Date().toLocaleTimeString()+'  '+msg+'\n'+el.textContent;}
@@ -80,7 +88,9 @@ function mostrar(){
 }
 mostrar();
 async function chamarUrl(dev){
-  const url=(dev==='lampada'?$('urlLampada').value:$('urlPlugue').value).trim();
+  const separada=(dev==='lampada'?(estado[dev]?$('urlLampadaOn').value:$('urlLampadaOff').value)
+                                  :(estado[dev]?$('urlPlugueOn').value:$('urlPlugueOff').value)).trim();
+  const url=separada||(dev==='lampada'?$('urlLampada').value:$('urlPlugue').value).trim();
   const nome=dev==='lampada'?'Lâmpada Steck':'Plug: TV Sala';
   if(!url){log('Ômega registrou: '+nome+' '+(estado[dev]?'ligada(o)':'desligada(o)')+' — falta a ponte/URL para obedecer de verdade.');return;}
   const final=url.replaceAll('{onoff}',estado[dev]?'on':'off')
@@ -99,7 +109,12 @@ document.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>alternar(b.data
 document.querySelectorAll('[data-toque]').forEach(b=>b.onclick=()=>toque(+b.dataset.toque,'teste na tela'));
 $('ambos').onclick=()=>toque(3,'tela');
 $('salvarUrls').onclick=()=>{localStorage.setItem('fc_url_lampada',$('urlLampada').value.trim());
-  localStorage.setItem('fc_url_plugue',$('urlPlugue').value.trim());log('URLs salvas neste navegador.');};
+  localStorage.setItem('fc_url_plugue',$('urlPlugue').value.trim());
+  localStorage.setItem('fc_url_lampada_on',$('urlLampadaOn').value.trim());
+  localStorage.setItem('fc_url_lampada_off',$('urlLampadaOff').value.trim());
+  localStorage.setItem('fc_url_plugue_on',$('urlPlugueOn').value.trim());
+  localStorage.setItem('fc_url_plugue_off',$('urlPlugueOff').value.trim());
+  log('URLs salvas neste navegador.');};
 $('conectarFone').onclick=async()=>{
   if(!navigator.bluetooth){$('foneStatus').textContent='Este navegador não conecta Bluetooth na página. Usa o Chrome no Android/computador e pareia o fone no Bluetooth do aparelho.';return;}
   try{
