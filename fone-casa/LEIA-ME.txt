@@ -1,0 +1,86 @@
+KORVIL FONE CASA — PRIMEIRO PROGRAMA DOS FONES
+===============================================
+
+O que é:
+Um fone Bluetooth dedicado a ligar e desligar os dispositivos
+inteligentes da casa: a Lâmpada Steck e o Plug: TV Sala.
+Só funções básicas, sem IA pesada, sem câmera e sem voz por enquanto.
+
+QUEM CUIDA DESSA FUNÇÃO (divisão das IAs KORVIL)
+------------------------------------------------
+- Ômega: é quem EXECUTA ligar/desligar os dispositivos.
+  Ela refina, organiza e executa. No registro do programa aparece
+  "Ômega executou: Lâmpada Steck ligada".
+- S.O.K.: é o sistema que conecta tudo (fone, programa, casa).
+- Kai (K-A.I): depois vai decidir as regras (horários, cenas, quando ligar).
+- K-ONVERSA: depois vai confirmar por voz ("lâmpada ligada").
+- K-B.D: depois vai guardar estado e histórico.
+Nesta primeira versão básica, só a Ômega executa, ligada pela S.O.K.
+
+COMO INSTALAR
+-------------
+No celular ou na TV Box, é o mesmo caminho:
+1. Copie o arquivo KORVIL-Fone-Casa.apk para o pendrive
+   (ou baixe direto no celular).
+2. Abra o gerenciador de arquivos, toque no arquivo e instale.
+   Se pedir, permita "instalar aplicativos desconhecidos".
+3. Abra o KORVIL Fone Casa uma vez e permita o Bluetooth
+   (e as notificações, se pedir).
+
+COMO PAREAR E ESCOLHER O FONE
+-----------------------------
+1. Ligue o fone e pareie ele nas configurações Bluetooth
+   do celular ou da TV Box, como qualquer fone.
+2. Abra o KORVIL Fone Casa. Na parte "Fone da casa (Bluetooth)"
+   aparece a lista de aparelhos pareados.
+3. Toque no fone que vai ser o "fone da casa". A escolha fica salva.
+4. A lista mostra se ele está conectado ou desconectado.
+
+O QUE CADA TOQUE FAZ
+--------------------
+- 1 toque no fone (play/pause): alterna a Lâmpada Steck.
+- 2 toques (próximo, na maioria dos fones): alterna o Plug: TV Sala.
+- 3 toques (anterior, na maioria dos fones): alterna os dois juntos.
+Na tela, em "O que cada toque faz", você pode trocar a ação de cada
+toque (lâmpada, plugue, os dois ou nada). Fica salvo para sempre.
+Também dá para alternar pelos botões grandes da tela e testar cada
+toque sem o fone, nos botões de teste.
+
+COMO TESTAR OS TOQUES
+---------------------
+1. Com o programa aberto e o fone conectado, toque no fone.
+2. Olhe na tela: "Último botão do fone" mostra o que chegou
+   (play/pause, próximo ou anterior) e o estado do dispositivo muda,
+   com um bip e uma vibração curta.
+3. Se nada chegar: confirme que o fone está conectado, que o
+   "Serviço do fone" está ligado na tela do programa e que nenhum
+   outro aplicativo de música está pegando os toques do fone.
+   Alguns fones mandam botões diferentes; o teste mostra o que o
+   seu fone realmente envia.
+
+LIMITE IMPORTANTE: A PONTE PARA A LÂMPADA E O PLUGUE
+----------------------------------------------------
+A Lâmpada Steck e o Plug: TV Sala são do ecossistema Tuya/SmartLife
+e ainda NÃO têm ponte de controle integrada neste programa.
+Sem ponte, o toque muda o estado na tela e registra a intenção,
+mas o aparelho ainda não obedece de verdade. O programa avisa isso.
+
+Se você tiver uma ponte local (webhook) que controla o aparelho,
+cole o endereço dela no campo "URL de comando" de cada dispositivo
+e toque em SALVAR URL. Ao alternar, o programa chama essa URL
+(GET ou POST, você escolhe) e mostra se deu certo ou falhou.
+Na URL dá para usar {estado} (ligado/desligado), {onoff} (on/off)
+e {dispositivo} (lampada/plugue). Exemplo:
+  http://192.168.0.10/comando?dispositivo={dispositivo}&estado={onoff}
+
+O estado, as URLs, o fone escolhido e o mapeamento dos toques
+ficam salvos no aparelho, mesmo fechando o programa ou reiniciando.
+
+ATUALIZAÇÃO PELO GITHUB (v1.1 em diante)
+---------------------------------------
+- Repositório: github.com/korvil-app/omega, pasta fone-casa/
+- Ao abrir, o app consulta sozinho se tem versão nova. Se tiver,
+  aparece "Atualizar agora": toca, baixa e o Android pede para
+  confirmar a instalação. Sem pendrive.
+- A v1.0 não tinha atualizador: instala a v1.1 uma vez pelo pendrive
+  ou pelo celular; depois disso, atualiza pelo GitHub.

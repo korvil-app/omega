@@ -1,0 +1,7 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1",
+  "apkUrl": "https://raw.githubusercontent.com/korvil-app/omega/main/fone-casa/apk/KORVIL-Fone-Casa.apk.b64",
+  "sha256": "e9cc823652f59ee04ac39a3157e9363155ee1767436c037fa1f0a25cfff6ee55",
+  "notes": "Fone Bluetooth dedicado a ligar/desligar a Lampada Steck e o Plug: TV Sala pelos toques, com a Omega executando e atualizacao pelo GitHub."
+}
