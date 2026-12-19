@@ -1,0 +1,11 @@
+{
+  "funcao": "KORVIL Áudio Virtual",
+  "dona": "K-ONVERSA",
+  "microfone": "automatico",
+  "saidaAudio": "automatico",
+  "fonesReconhecidos": ["Redmi", "Xiaomi", "Buds", "H'Maston", "AirPods", "TWS"],
+  "procurarBluetoothOculto": true,
+  "procurarWifiOculto": true,
+  "conectarAutomatico": true,
+  "guardarEscolha": true
+}

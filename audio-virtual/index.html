@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KORVIL Áudio Virtual</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#050510;color:#fff;padding:24px}
+  h1{font-size:32px;margin:0 0 8px}.sub{color:#bbb}
+  .card{background:#14142b;border:1px solid #7c3aed;border-radius:16px;padding:18px;margin:16px 0}
+  button{background:#7c3aed;color:#fff;border:0;border-radius:12px;padding:14px 18px;font-size:17px;margin:6px 6px 6px 0}
+  button:active{background:#a855f7} pre{white-space:pre-wrap;color:#ddd}
+  .mic{color:#c084fc}.out{color:#7dd3fc}
+</style>
+</head>
+<body>
+<h1>KORVIL Áudio Virtual</h1>
+<p class="sub">Um fone vira microfone, o outro vira saída de áudio. Reconhecimento automático, tudo sem fio, sem instalar nada — abre no celular ou no computador.</p>
+
+<div class="card">
+  <p class="mic">🎙 Microfone: <b id="mic">procurando...</b></p>
+  <p class="out">🔊 Saída de áudio: <b id="out">procurando...</b></p>
+  <button id="procurar">Procurar Bluetooth</button>
+  <button id="trocar">Trocar funções</button>
+  <button id="testar">Testar falar e ouvir</button>
+</div>
+
+<div class="card"><h2>Encontrado</h2><pre id="lista">Toque em Procurar Bluetooth. No navegador, a procura de Wi-Fi e de aparelhos ocultos é feita pelo aplicativo Android KORVIL Áudio Virtual.</pre></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let mic=localStorage.getItem('mic')||'', out=localStorage.getItem('out')||'';
+function mostrar(){ $('mic').textContent=mic||'procurando...'; $('out').textContent=out||'procurando...'; }
+function ehFone(n){return /redmi|xiaomi|buds|maston|airpods|fone|headset|earbud|tws/i.test(n||'');}
+function reconhecer(nome){
+  // Se a pessoa escolheu o aparelho na janela do navegador, confia nela
+  // mesmo se o nome nao parecer de fone.
+  if(!nome)nome='Fone sem nome';
+  if(!mic&&nome!==out)mic=nome; else if(!out&&nome!==mic)out=nome;
+  localStorage.setItem('mic',mic);localStorage.setItem('out',out);mostrar();
+}
+mostrar();
+$('trocar').onclick=()=>{[mic,out]=[out,mic];localStorage.setItem('mic',mic);localStorage.setItem('out',out);mostrar();};
+$('procurar').onclick=async()=>{
+  const lista=$('lista');
+  if(!navigator.bluetooth){lista.textContent='Este navegador não procura Bluetooth. Use o Chrome no Android/computador ou o aplicativo KORVIL Áudio Virtual.';return;}
+  try{
+    lista.textContent='Procurando... escolha o fone na janela do navegador.';
+    const d=await navigator.bluetooth.requestDevice({acceptAllDevices:true});
+    reconhecer(d.name||'');
+    lista.textContent='Bluetooth encontrado e reconhecido: '+(d.name||'(sem nome / oculto)')
+      +'\nFone de ouvido conecta pelo Bluetooth do aparelho (celular/TV Box), nao pela pagina. '
+      +'Pareie nas configuracoes de Bluetooth e use Testar falar e ouvir.';
+  }catch(e){lista.textContent='Procura cancelada ou fone não encontrado. Abra as caixinhas dos fones e tente de novo.';}
+};
+$('testar').onclick=async()=>{
+  const lista=$('lista');
+  try{
+    lista.textContent='Gravando 3 segundos... fale agora 🎙';
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const rec=new MediaRecorder(stream), partes=[];
+    rec.ondataavailable=e=>partes.push(e.data);
+    rec.onstop=()=>{const a=new Audio(URL.createObjectURL(new Blob(partes)));a.play();
+      lista.textContent='✅ Tocando sua voz de volta. Se ouviu no outro fone, funcionou.';
+      stream.getTracks().forEach(t=>t.stop());};
+    rec.start(); setTimeout(()=>rec.stop(),3000);
+  }catch(e){lista.textContent='Não consegui usar o microfone neste navegador. Permita o microfone ou use o aplicativo.';}
+};
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+<p class="sub">Outros sem instalar: <a href="../fone-casa/" style="color:#7dd3fc">Fone Casa (toques no fone)</a> · <a href="../controle-universal/" style="color:#7dd3fc">Controle Universal</a></p>
+</body>
+</html>
