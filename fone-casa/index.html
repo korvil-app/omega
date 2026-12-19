@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KORVIL Fone Casa — sem instalar</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:#0b1026;color:#f2f5ff;padding:18px}
+  h1{font-size:30px;margin:0 0 6px} .sub{color:#b9c4e8;line-height:1.45}
+  .card{background:#16204a;border:1px solid #2b3a7a;border-radius:16px;padding:16px;margin:14px 0}
+  button{background:#22e6a1;color:#06121f;border:0;border-radius:12px;padding:15px 16px;font-size:17px;font-weight:700;margin:6px 6px 6px 0;cursor:pointer}
+  button.azul{background:#4cc9ff} button.amarelo{background:#ffd166} button:active{filter:brightness(1.2)}
+  input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #2b3a7a;background:#0b1026;color:#fff;font-size:15px;margin:6px 0}
+  .estado{font-size:26px;font-weight:800;text-align:center;color:#22e6a1;margin:8px 0}
+  pre{white-space:pre-wrap;color:#dbe4ff;line-height:1.45} .aviso{color:#ffd166}
+  a{color:#4cc9ff}
+</style>
+</head>
+<body>
+<h1>KORVIL Fone Casa</h1>
+<p class="sub">Sem instalar nada e sem TV Box: abre esta página no celular ou computador,
+conecta o fone e usa os toques para ligar e desligar a casa. Quem executa é a Ômega.
+<br><b>1 toque</b> = Lâmpada Steck · <b>2 toques</b> = Plug: TV Sala · <b>3 toques</b> = os dois.</p>
+
+<div class="card">
+  <h2>1. Conectar o fone</h2>
+  <p id="foneStatus">Fone ainda não escolhido nesta página.</p>
+  <button id="conectarFone">Conectar fone Bluetooth</button>
+  <button id="ativarToques" class="azul">Ativar toques do fone</button>
+  <p class="sub">Primeiro pareia o fone no Bluetooth do celular/computador. Depois toca em
+  “Ativar toques do fone” e deixa esta página aberta: play/pause vira 1 toque,
+  próximo vira 2 toques e anterior vira 3 toques. No Chrome do Android e do computador
+  funciona melhor; o Safari do iPhone não tem Bluetooth na página.</p>
+</div>
+
+<div class="card">
+  <h2>2. Dispositivos da casa</h2>
+  <h3>Lâmpada Steck</h3>
+  <div class="estado" id="estadoLampada">—</div>
+  <button data-dev="lampada">Alternar lâmpada</button>
+  <input id="urlLampada" placeholder="URL de comando da lâmpada (opcional): http://192.168.0.10/comando?estado={onoff}">
+  <h3>Plug: TV Sala</h3>
+  <div class="estado" id="estadoPlugue">—</div>
+  <button data-dev="plugue">Alternar plugue</button>
+  <input id="urlPlugue" placeholder="URL de comando do plugue (opcional): http://192.168.0.11/comando?estado={onoff}">
+  <button id="ambos" class="amarelo">Alternar os dois juntos</button>
+  <button id="salvarUrls" class="azul">Salvar URLs</button>
+  <p class="aviso">Sem a ponte Steck/Tuya ou sem URL de comando, a página muda o estado
+  aqui e registra o comando, mas a lâmpada/plugue ainda não obedecem de verdade.
+  Com a URL da ponte, ela chama a URL a cada toque. Dá para usar {onoff}, {estado} e {dispositivo}.</p>
+</div>
+
+<div class="card">
+  <h2>Testar sem fone</h2>
+  <button data-toque="1">1 toque</button>
+  <button data-toque="2">2 toques</button>
+  <button data-toque="3">3 toques</button>
+  <p class="sub">Último botão recebido: <b id="ultimoBotao">nenhum ainda</b></p>
+</div>
+
+<div class="card"><h2>Registro</h2><pre id="log"></pre></div>
+
+<p class="sub">Outros sem instalar:
+<a href="../controle-universal/">Controle Universal</a> ·
+<a href="https://korvil-app.github.io/konversa/audio-virtual/">Áudio Virtual (reconhecer/testar fones)</a></p>
+
+<script>
+const $=id=>document.getElementById(id);
+const estado={lampada:localStorage.getItem('fc_lampada')==='1',plugue:localStorage.getItem('fc_plugue')==='1'};
+$('urlLampada').value=localStorage.getItem('fc_url_lampada')||'';
+$('urlPlugue').value=localStorage.getItem('fc_url_plugue')||'';
+const foneSalvo=localStorage.getItem('fc_fone')||'';
+if(foneSalvo)$('foneStatus').textContent='Fone escolhido: '+foneSalvo;
+function log(msg){const el=$('log');el.textContent=new Date().toLocaleTimeString()+'  '+msg+'\n'+el.textContent;}
+function mostrar(){
+  $('estadoLampada').textContent=estado.lampada?'LIGADA':'DESLIGADA';
+  $('estadoPlugue').textContent=estado.plugue?'LIGADO':'DESLIGADO';
+}
+mostrar();
+async function chamarUrl(dev){
+  const url=(dev==='lampada'?$('urlLampada').value:$('urlPlugue').value).trim();
+  const nome=dev==='lampada'?'Lâmpada Steck':'Plug: TV Sala';
+  if(!url){log('Ômega registrou: '+nome+' '+(estado[dev]?'ligada(o)':'desligada(o)')+' — falta a ponte/URL para obedecer de verdade.');return;}
+  const final=url.replaceAll('{onoff}',estado[dev]?'on':'off')
+                 .replaceAll('{estado}',estado[dev]?'ligado':'desligado')
+                 .replaceAll('{dispositivo}',dev);
+  try{await fetch(final,{mode:'no-cors'});log('Ômega executou: '+nome+' '+(estado[dev]?'ligada(o)':'desligada(o)')+' (URL chamada; a página não lê a resposta).');}
+  catch(e){log('Falhou chamar a URL de '+nome+': '+e.message);}
+}
+function alternar(dev){estado[dev]=!estado[dev];localStorage.setItem('fc_'+dev,estado[dev]?'1':'0');mostrar();chamarUrl(dev);if(navigator.vibrate)navigator.vibrate(60);}
+function toque(n,origem){
+  $('ultimoBotao').textContent=n+' toque(s) ('+origem+')';
+  if(n===1)alternar('lampada'); else if(n===2)alternar('plugue');
+  else{alternar('lampada');alternar('plugue');}
+}
+document.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>alternar(b.dataset.dev));
+document.querySelectorAll('[data-toque]').forEach(b=>b.onclick=()=>toque(+b.dataset.toque,'teste na tela'));
+$('ambos').onclick=()=>toque(3,'tela');
+$('salvarUrls').onclick=()=>{localStorage.setItem('fc_url_lampada',$('urlLampada').value.trim());
+  localStorage.setItem('fc_url_plugue',$('urlPlugue').value.trim());log('URLs salvas neste navegador.');};
+$('conectarFone').onclick=async()=>{
+  if(!navigator.bluetooth){$('foneStatus').textContent='Este navegador não conecta Bluetooth na página. Usa o Chrome no Android/computador e pareia o fone no Bluetooth do aparelho.';return;}
+  try{
+    const d=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['battery_service','device_information']});
+    const nome=d.name||'(fone sem nome)';
+    localStorage.setItem('fc_fone',nome);
+    $('foneStatus').textContent='Fone escolhido: '+nome+'. Agora toca em “Ativar toques do fone”.';
+    log('Fone conectado/escolhido: '+nome);
+    d.addEventListener('gattserverdisconnected',()=>log('Fone desconectou: '+nome));
+    if(d.gatt){try{await d.gatt.connect();log('Bluetooth do fone conectado nesta página.');}catch(e){log('Fone de ouvido conecta pelo Bluetooth do aparelho; os toques chegam ao ativar abaixo.');}}
+  }catch(e){log('Conexão do fone cancelada ou não encontrada. Abre a caixinha do fone e tenta de novo.');}
+};
+let audioCtx=null;
+$('ativarToques').onclick=async()=>{
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    gain.gain.value=0.0001;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();
+    if('mediaSession' in navigator){
+      navigator.mediaSession.metadata=new MediaMetadata({title:'KORVIL Fone Casa',artist:'Ômega'});
+      navigator.mediaSession.playbackState='playing';
+      navigator.mediaSession.setActionHandler('play',()=>toque(1,'fone'));
+      navigator.mediaSession.setActionHandler('pause',()=>toque(1,'fone'));
+      navigator.mediaSession.setActionHandler('nexttrack',()=>toque(2,'fone'));
+      navigator.mediaSession.setActionHandler('previoustrack',()=>toque(3,'fone'));
+    }
+    log('Toques do fone ativados. Deixa esta página aberta e toca no fone.');
+  }catch(e){log('Não consegui ativar os toques neste navegador: '+e.message);}
+};
+document.addEventListener('keydown',e=>{
+  if(e.code==='MediaPlayPause')toque(1,'fone');
+  if(e.code==='MediaTrackNext')toque(2,'fone');
+  if(e.code==='MediaTrackPrevious')toque(3,'fone');
+});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+log('Página aberta sem instalar nada. Conecta o fone e ativa os toques.');
+</script>
+</body>
+</html>

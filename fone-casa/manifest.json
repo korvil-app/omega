@@ -1,0 +1,16 @@
+{
+  "name": "KORVIL Fone Casa",
+  "short_name": "Fone Casa",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0b1026",
+  "theme_color": "#22e6a1",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KORVIL Controle Universal — sem instalar</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:#07111f;color:#ebf5ff;padding:18px}
+  h1{font-size:30px;margin:0 0 6px;color:#00e5ff} .sub{color:#a0bed7;line-height:1.45}
+  .card{background:#0d2036;border:1px solid #17456e;border-radius:16px;padding:16px;margin:14px 0}
+  button{background:#0b3e69;color:#fff;border:0;border-radius:12px;padding:15px 14px;font-size:16px;font-weight:700;margin:5px;cursor:pointer;min-width:31%}
+  button:active{background:#00a8c8} input{width:100%;padding:12px;border-radius:10px;border:1px solid #17456e;background:#07111f;color:#fff;font-size:15px;margin:6px 0}
+  video{width:100%;max-height:320px;background:#000;border-radius:12px}
+  #pad{background:#0d2036;border:1px dashed #00e5ff;border-radius:16px;padding:34px 12px;text-align:center;font-size:18px;touch-action:none}
+  pre{white-space:pre-wrap;color:#d7ecff;line-height:1.45}.aviso{color:#ffd166}a{color:#4cc9ff}
+  .grade{display:flex;flex-wrap:wrap}.grade button{flex:1}
+</style>
+</head>
+<body>
+<h1>KORVIL Controle Universal</h1>
+<p class="sub">Sem instalar nada e sem TV Box: abre esta página no celular ou computador
+e conecta os dispositivos por aqui — Bluetooth, câmera com gestos de mão, toque e voz.</p>
+
+<div class="card">
+  <h2>Conectar dispositivo</h2>
+  <p id="dispStatus">Nenhum dispositivo escolhido nesta página.</p>
+  <button id="conectarBt">Conectar Bluetooth</button>
+  <button id="adicionarManual">Adicionar por IP/URL</button>
+  <input id="manualNome" placeholder="Nome do aparelho (ex.: TV da sala, lâmpada, caixa de som)">
+  <input id="manualUrl" placeholder="URL de comando com {cmd} ou painel: http://192.168.0.50/controle?acao={cmd}">
+  <p class="sub">A página conecta Bluetooth pelo Chrome (Android/computador) e manda comando
+  web para a URL do aparelho/ponte. O navegador não varre Wi-Fi nem a rede da casa igual
+  ao aplicativo; por isso aparelho de rede entra pelo IP/URL dele ou da ponte.</p>
+  <pre id="lista"></pre>
+</div>
+
+<div class="card">
+  <h2>Controle por toque</h2>
+  <div id="pad">Desliza: setas e volume<br>Toca: OK · Toque duplo: Play/Pausa</div>
+  <div class="grade" id="botoes"></div>
+  <button id="voz">Falar comando</button>
+  <button id="abrirPainel">Abrir painel do aparelho</button>
+</div>
+
+<div class="card">
+  <h2>Gestos de mão na câmera</h2>
+  <video id="video" autoplay playsinline muted></video>
+  <p id="gestoStatus">Câmera desligada.</p>
+  <button id="ligarCamera">Ligar câmera</button>
+  <button id="desligarCamera">Desligar câmera</button>
+  <p class="sub">Mão para tua direita = seta direita · esquerda = seta esquerda ·
+  cima = volume + · baixo = volume - · acenar = voltar · mão bem perto = play/pausa.
+  Ele segue o movimento da mão; ainda não reconhece dedos.</p>
+</div>
+
+<div class="card"><h2>Registro</h2><pre id="log"></pre></div>
+<p class="sub">Outros sem instalar:
+<a href="../fone-casa/">Fone Casa (toques no fone)</a> ·
+<a href="https://korvil-app.github.io/konversa/audio-virtual/">Áudio Virtual (reconhecer/testar fones)</a></p>
+
+<script>
+const $=id=>document.getElementById(id);
+let dispositivos=JSON.parse(localStorage.getItem('cu_dispositivos')||'[]');
+let escolhido=localStorage.getItem('cu_escolhido')||'';
+function log(m){const el=$('log');el.textContent=new Date().toLocaleTimeString()+'  '+m+'\n'+el.textContent;}
+function mostrar(){
+  $('dispStatus').textContent=escolhido?('Controlando: '+escolhido):'Nenhum dispositivo escolhido nesta página.';
+  $('lista').textContent=dispositivos.length?dispositivos.map((d,i)=>(i+1)+'. '+d.nome+(d.url?' — '+d.url:'')).join('\n'):'Nenhum dispositivo salvo ainda.';
+}
+function salvar(){localStorage.setItem('cu_dispositivos',JSON.stringify(dispositivos));localStorage.setItem('cu_escolhido',escolhido);mostrar();}
+mostrar();
+const COMANDOS=[['POWER','Ligar/desligar'],['MUTE','Mudo'],['MENU','Menu'],['VOL_UP','Vol +'],['UP','▲'],['CH_UP','Canal +'],
+['LEFT','◀'],['OK','OK'],['RIGHT','▶'],['VOL_DOWN','Vol -'],['DOWN','▼'],['CH_DOWN','Canal -'],
+['BACK','Voltar'],['HOME','Home'],['PLAY_PAUSE','Play/Pausa'],['STOP','Parar']];
+COMANDOS.forEach(([cmd,rotulo])=>{const b=document.createElement('button');b.textContent=rotulo;b.onclick=()=>enviar(cmd,'toque');$('botoes').appendChild(b);});
+async function enviar(cmd,origem){
+  if(navigator.vibrate)navigator.vibrate(40);
+  const d=dispositivos.find(x=>x.nome===escolhido);
+  if(!d){log(cmd+' ('+origem+'): escolhe/conecta um dispositivo primeiro.');return;}
+  if(!d.url){log(cmd+' ('+origem+') para '+d.nome+': conectado/reconhecido, mas sem URL de comando. Aparelho fechado pede a ponte dele.');return;}
+  const url=d.url.replaceAll('{cmd}',cmd.toLowerCase()).replaceAll('{CMD}',cmd);
+  try{await fetch(url,{mode:'no-cors'});log(cmd+' ('+origem+') enviado para '+d.nome+' pela URL (a página não lê a resposta).');}
+  catch(e){log('Falhou enviar '+cmd+' para '+d.nome+': '+e.message+' — confere se está no mesmo Wi-Fi e se a URL aceita.');}
+}
+$('conectarBt').onclick=async()=>{
+  if(!navigator.bluetooth){log('Este navegador não conecta Bluetooth na página. Usa o Chrome no Android/computador.');return;}
+  try{
+    const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['battery_service','device_information']});
+    const nome=dev.name||'(Bluetooth sem nome)';
+    if(!dispositivos.some(d=>d.nome===nome))dispositivos.push({nome,url:''});
+    escolhido=nome;salvar();log('Bluetooth conectado/escolhido: '+nome);
+    dev.addEventListener('gattserverdisconnected',()=>log('Bluetooth desconectou: '+nome));
+    if(dev.gatt){try{const s=await dev.gatt.connect();const servicos=await s.getPrimaryServices();
+      log('Serviços Bluetooth de '+nome+': '+servicos.map(x=>x.uuid).join(', '));}
+      catch(e){log('Aparelho escolhido; comando depende do protocolo dele ou da URL da ponte.');}}
+  }catch(e){log('Conexão Bluetooth cancelada ou aparelho não encontrado. Liga o aparelho e tenta de novo.');}
+};
+$('adicionarManual').onclick=()=>{
+  const nome=$('manualNome').value.trim()||'Aparelho da casa',url=$('manualUrl').value.trim();
+  const existente=dispositivos.find(d=>d.nome===nome);
+  if(existente)existente.url=url;else dispositivos.push({nome,url});
+  escolhido=nome;salvar();log('Dispositivo salvo e escolhido: '+nome+(url?' com URL de comando.':' sem URL.'));
+};
+$('abrirPainel').onclick=()=>{
+  const d=dispositivos.find(x=>x.nome===escolhido);
+  if(!d||!d.url){log('Escolhe um dispositivo com URL para abrir o painel.');return;}
+  window.open(d.url.replaceAll('{cmd}','').replaceAll('{CMD}',''),'_blank');
+};
+// Area de toque
+let downX=0,downY=0,ultimoToque=0;
+const pad=$('pad');
+pad.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY;});
+pad.addEventListener('pointerup',e=>{
+  const dx=e.clientX-downX,dy=e.clientY-downY,agora=Date.now();
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy))enviar(dx>0?'RIGHT':'LEFT','deslizar');
+  else if(Math.abs(dy)>48)enviar(dy>0?'VOL_DOWN':'VOL_UP','deslizar');
+  else if(agora-ultimoToque<380){enviar('PLAY_PAUSE','toque duplo');ultimoToque=0;}
+  else{ultimoToque=agora;setTimeout(()=>{if(ultimoToque===agora)enviar('OK','toque');},400);}
+});
+// Voz
+$('voz').onclick=()=>{
+  const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Rec){log('Este navegador não reconhece voz na página. Usa o Chrome.');return;}
+  const r=new Rec();r.lang='pt-BR';r.onresult=e=>{
+    const t=e.results[0][0].transcript.toLowerCase();log('Ouvi: '+t);
+    let cmd=null;
+    if(t.includes('volume')&&t.includes('mais'))cmd='VOL_UP';
+    else if(t.includes('volume')&&t.includes('menos'))cmd='VOL_DOWN';
+    else if(t.includes('mudo'))cmd='MUTE';
+    else if(t.includes('canal')&&t.includes('mais'))cmd='CH_UP';
+    else if(t.includes('canal')&&t.includes('menos'))cmd='CH_DOWN';
+    else if(t.includes('play')||t.includes('pausa'))cmd='PLAY_PAUSE';
+    else if(t.includes('voltar'))cmd='BACK';
+    else if(t.includes('menu'))cmd='MENU';
+    else if(t.includes('ligar')||t.includes('desligar'))cmd='POWER';
+    if(cmd)enviar(cmd,'voz');else log('Não casei a frase com um botão do controle.');
+  };r.start();log('Ouvindo... fala o comando.');
+};
+// Camera e gestos por movimento
+let stream=null,anterior=null,trajetoria=[],ultimoGesto=0,analisando=false;
+const canvas=document.createElement('canvas');canvas.width=64;canvas.height=48;
+$('ligarCamera').onclick=async()=>{
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+    $('video').srcObject=stream;$('gestoStatus').textContent='Câmera ativa. Move a mão na frente dela.';
+    analisando=true;requestAnimationFrame(analisar);
+  }catch(e){$('gestoStatus').textContent='Não consegui abrir a câmera: '+e.message;}
+};
+$('desligarCamera').onclick=()=>{analisando=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null;$('gestoStatus').textContent='Câmera desligada.';};
+function analisar(){
+  if(!analisando)return;
+  const v=$('video');
+  if(v.readyState>=2){
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    ctx.drawImage(v,0,0,64,48);
+    const px=ctx.getImageData(0,0,64,48).data,gray=new Uint8Array(64*48);
+    for(let i=0;i<gray.length;i++)gray[i]=(px[i*4]*30+px[i*4+1]*59+px[i*4+2]*11)/100;
+    if(anterior){
+      let mudados=0,sx=0,sy=0;
+      for(let y=0;y<48;y++)for(let x=0;x<64;x++){const i=y*64+x;
+        if(Math.abs(gray[i]-anterior[i])>28){mudados++;sx+=x;sy+=y;}}
+      const nivel=mudados/gray.length,agora=Date.now();
+      if(mudados>=12){
+        const cx=sx/mudados/64,cy=sy/mudados/48;
+        trajetoria.push([cx,cy,agora]);
+        trajetoria=trajetoria.filter(p=>agora-p[2]<1600);
+        $('gestoStatus').textContent='Câmera ativa. Movimento: '+Math.round(nivel*100)+'%';
+        if(agora-ultimoGesto>1800){
+          let cmd=null;
+          if(nivel>0.35)cmd='PLAY_PAUSE';
+          else if(trajetoria.length>=6){
+            const a=trajetoria[0],b=trajetoria[trajetoria.length-1],dx=b[0]-a[0],dy=b[1]-a[1];
+            let reversoes=0,ultimoSinal=0,minX=1,maxX=0;
+            for(let i=1;i<trajetoria.length;i++){const passo=trajetoria[i][0]-trajetoria[i-1][0];
+              minX=Math.min(minX,trajetoria[i][0]);maxX=Math.max(maxX,trajetoria[i][0]);
+              if(Math.abs(passo)>0.015){const s=Math.sign(passo);if(ultimoSinal&&s!==ultimoSinal)reversoes++;ultimoSinal=s;}}
+            if(reversoes>=2&&maxX-minX>0.18)cmd='BACK';
+            // Camera de frente: imagem e o espelho do usuario.
+            else if(Math.abs(dx)>0.22&&Math.abs(dx)>Math.abs(dy)*1.4)cmd=dx>0?'LEFT':'RIGHT';
+            else if(Math.abs(dy)>0.22&&Math.abs(dy)>Math.abs(dx)*1.4)cmd=dy>0?'VOL_DOWN':'VOL_UP';
+          }
+          if(cmd){ultimoGesto=agora;trajetoria=[];enviar(cmd,'gesto');}
+        }
+      }else trajetoria=trajetoria.filter(p=>agora-p[2]<1600);
+    }
+    anterior=gray;
+  }
+  setTimeout(()=>requestAnimationFrame(analisar),130);
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+log('Página aberta sem instalar nada. Conecta um dispositivo para controlar.');
+</script>
+</body>
+</html>
