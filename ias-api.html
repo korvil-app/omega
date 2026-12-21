@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omega — IAs API KORVIL</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#050a14;color:#e6f2ff;padding:20px}h1{color:#35c4ff}button{background:#0a1c33;color:#bfe3ff;border:1px solid #1e4d7a;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;margin-right:8px}</style>
+</head><body>
+<h1>omega · IAs API</h1>
+<p>Menu das IAs API do KORVIL nesta tela: usar, falar, ativar, criar e executar, tudo interligado pelo konector. Toque no botão K- IAs API no canto inferior direito, digite seu código de acesso e escolha a IA. Comando kod em qualquer caixa: K- genesis konector kai kbd kor K-</p>
+<button type="button" id="baixar">Baixar arquivo completo</button>
+<button type="button" id="copiar">Copiar todo o código</button>
+<script>window.KORVIL_IA="omega";</script>
+<script src="https://korvil-app.github.io/kod/konector/cloudflare/k-command.js"></script>
+<script src="https://korvil-app.github.io/kod/konector/menu-ias-api.js"></script>
+<script>
+function codigoCompleto(){return "<!DOCTYPE html>\n"+document.documentElement.outerHTML;}
+document.getElementById("baixar").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([codigoCompleto()],{type:"text/html;charset=utf-8"}));a.download="ias-api.html";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);};
+document.getElementById("copiar").onclick=async function(ev){try{await navigator.clipboard.writeText(codigoCompleto());ev.target.textContent="Código copiado";}catch(e){ev.target.textContent="Não consegui copiar";}setTimeout(function(){ev.target.textContent="Copiar todo o código";},2500);};
+</script>
+</body></html>
