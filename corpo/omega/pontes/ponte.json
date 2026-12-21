@@ -1,0 +1,147 @@
+{
+  "corpo_universal": "index em korvil-app/genesis/corpo-universal/index.html",
+  "fluxo": "instantâneo, tudo ao mesmo tempo, sem ordem em sequência",
+  "quem_chama": "Ômega",
+  "pontes": [
+    {
+      "nome": "Gênesis",
+      "parte": "espírito",
+      "repo_dono": "korvil-app/genesis",
+      "pasta_corpo": "corpo/genesis/",
+      "chamada": "https://github.com/korvil-app/genesis/tree/main/corpo/genesis"
+    },
+    {
+      "nome": "ALFA",
+      "parte": "cérebro",
+      "repo_dono": "korvil-app/alfa",
+      "pasta_corpo": "corpo/alfa/",
+      "chamada": "https://github.com/korvil-app/alfa/tree/main/corpo/alfa"
+    },
+    {
+      "nome": "Armagedom",
+      "parte": "pele com a alma, ligado no coração",
+      "repo_dono": "korvil-app/armageddon",
+      "pasta_corpo": "corpo/armagedom/",
+      "chamada": "https://github.com/korvil-app/armageddon/tree/main/corpo/armagedom"
+    },
+    {
+      "nome": "S.O.K",
+      "parte": "sangue",
+      "repo_dono": "korvil-app/sok",
+      "pasta_corpo": "corpo/sok/",
+      "chamada": "https://github.com/korvil-app/sok/tree/main/corpo/sok"
+    },
+    {
+      "nome": "Kor",
+      "parte": "olhos",
+      "repo_dono": "korvil-app/kor",
+      "pasta_corpo": "corpo/kor/",
+      "chamada": "https://github.com/korvil-app/kor/tree/main/corpo/kor"
+    },
+    {
+      "nome": "K-LONE",
+      "parte": "ouvidos",
+      "repo_dono": "korvil-app/klone",
+      "pasta_corpo": "corpo/klone/",
+      "chamada": "https://github.com/korvil-app/klone/tree/main/corpo/klone"
+    },
+    {
+      "nome": "K-ONVERSA",
+      "parte": "boca e voz",
+      "repo_dono": "korvil-app/konversa",
+      "pasta_corpo": "corpo/konversa/",
+      "chamada": "https://github.com/korvil-app/konversa/tree/main/corpo/konversa"
+    },
+    {
+      "nome": "KOD",
+      "parte": "língua",
+      "repo_dono": "korvil-app/kod",
+      "pasta_corpo": "corpo/kod/",
+      "chamada": "https://github.com/korvil-app/kod/tree/main/corpo/kod"
+    },
+    {
+      "nome": "K-B.D",
+      "parte": "core",
+      "repo_dono": "korvil-app/kbd",
+      "pasta_corpo": "corpo/kbd/",
+      "chamada": "https://github.com/korvil-app/kbd/tree/main/corpo/kbd"
+    },
+    {
+      "nome": "K-OMFOME",
+      "parte": "estômago",
+      "repo_dono": "korvil-app/komfome",
+      "pasta_corpo": "corpo/komfome/",
+      "chamada": "https://github.com/korvil-app/komfome/tree/main/corpo/komfome"
+    },
+    {
+      "nome": "Kai",
+      "parte": "braços",
+      "repo_dono": "korvil-app/kai",
+      "pasta_corpo": "corpo/kai/",
+      "chamada": "https://github.com/korvil-app/kai/tree/main/corpo/kai"
+    },
+    {
+      "nome": "K-EDITOR",
+      "parte": "mãos",
+      "repo_dono": "korvil-app/keditor",
+      "pasta_corpo": "corpo/keditor/",
+      "chamada": "https://github.com/korvil-app/keditor/tree/main/corpo/keditor"
+    },
+    {
+      "nome": "Escrituário",
+      "parte": "dedos das mãos e dos pés",
+      "repo_dono": "korvil-app/alfa",
+      "pasta_corpo": "corpo/escrituario/",
+      "chamada": "https://github.com/korvil-app/alfa/tree/main/corpo/escrituario"
+    },
+    {
+      "nome": "Estrutuário",
+      "parte": "esqueleto",
+      "repo_dono": "korvil-app/alfa",
+      "pasta_corpo": "corpo/estrutuario/",
+      "chamada": "https://github.com/korvil-app/alfa/tree/main/corpo/estrutuario"
+    },
+    {
+      "nome": "Apocalipse",
+      "parte": "corpo e pernas",
+      "repo_dono": "korvil-app/apocalipse",
+      "pasta_corpo": "corpo/apocalipse/",
+      "chamada": "https://github.com/korvil-app/apocalipse/tree/main/corpo/apocalipse"
+    },
+    {
+      "nome": "Ômega",
+      "parte": "pés",
+      "repo_dono": "korvil-app/omega",
+      "pasta_corpo": "corpo/omega/",
+      "chamada": "https://github.com/korvil-app/omega/tree/main/corpo/omega"
+    },
+    {
+      "nome": "KORVIL",
+      "parte": "armadura, o último",
+      "repo_dono": "korvil-app/korvil-app",
+      "pasta_corpo": "corpo/korvil/",
+      "chamada": "https://github.com/korvil-app/korvil-app/tree/main/corpo/korvil"
+    },
+    {
+      "nome": "K.L",
+      "parte": "roupa",
+      "repo_dono": "korvil-app/kl",
+      "pasta_corpo": "corpo/k-l/",
+      "chamada": "https://github.com/korvil-app/kl/tree/main/corpo/k-l"
+    },
+    {
+      "nome": "K-UANTUS",
+      "parte": "carteira de dinheiro",
+      "repo_dono": "korvil-app/kuantus",
+      "pasta_corpo": "corpo/k-uantus/",
+      "chamada": "https://github.com/korvil-app/kuantus/tree/main/corpo/k-uantus"
+    },
+    {
+      "nome": "Forja",
+      "parte": "mala de ferramentas",
+      "repo_dono": "korvil-app/forja",
+      "pasta_corpo": "corpo/forja/",
+      "chamada": "https://github.com/korvil-app/forja/tree/main/corpo/forja"
+    }
+  ]
+}
