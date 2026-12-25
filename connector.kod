@@ -1,0 +1,43 @@
+// connector.kod - arquivo raiz do Connector, linguagem KOD
+// Repositorio desta IA: korvil-app/omega
+// Pontes/links universais: todo mundo se acompanha ao mesmo tempo,
+// sabe ao mesmo tempo e usa as funcoes dos outros em qualquer
+// combinacao. Conecta todas as IAs entre si, todos os arquivos e
+// todas as coisas. Cada IA envia as coisas dela para dentro do
+// repositorio dela, automaticamente de 3 em 3 minutos quando
+// online, direto no GitHub, sem backend e sem perder nada.
+// Offline as tarefas ficam salvas localmente continuando girando;
+// ao conectar qualquer rede/Wi-Fi envia direto para os
+// repositorios e de la atualiza arquivos/aplicativos,
+// online+offline combinando.
+// Permissao GitHub uma vez so: token salvo no cofre do aparelho,
+// nunca neste arquivo, nunca em chat/codigo/repositorio publico.
+
+connector {
+  ia: "omega"
+  repositorio: "korvil-app/omega"
+  arquivo_raiz: "connector.kod"
+  linguagem: "KOD"
+  ponte_universal: true
+  acompanha_todos_ao_mesmo_tempo: true
+  sabe_ao_mesmo_tempo: true
+  usa_funcoes_dos_outros_em_qualquer_combinacao: true
+  sem_backend: true
+  envio_automatico_minutos: 3
+  offline_salva_local_e_continua_girando: true
+  ao_conectar_qualquer_rede_envia_direto: true
+  atualiza_arquivos_e_aplicativos_do_repositorio: true
+
+  conecta: ["kai", "kbd", "kor", "konversa", "keditor", "sok", "alfa", "omega", "forja", "ktp", "kloja", "klone", "kod"]
+  pontes: ["korvil-app/kai/connector.kod", "korvil-app/kbd/connector.kod", "korvil-app/kor/connector.kod", "korvil-app/konversa/connector.kod", "korvil-app/keditor/connector.kod", "korvil-app/sok/connector.kod", "korvil-app/alfa/connector.kod", "korvil-app/omega/connector.kod", "korvil-app/forja/connector.kod", "korvil-app/ktp/connector.kod", "korvil-app/kloja/connector.kod", "korvil-app/klone/connector.kod", "korvil-app/kod/connector.kod"]
+  repositorio_principal: "korvil-app/korvil-app"
+  index_unico: "korvil-app/korvil-app/versoes/index.html"
+
+  envia_para: "korvil-app/omega/evolucao-fila.json"
+  recebe_de: ["korvil-app/kai/evolucao-fila.json", "korvil-app/kbd/evolucao-fila.json", "korvil-app/kor/evolucao-fila.json", "korvil-app/konversa/evolucao-fila.json", "korvil-app/keditor/evolucao-fila.json", "korvil-app/sok/evolucao-fila.json", "korvil-app/alfa/evolucao-fila.json", "korvil-app/forja/evolucao-fila.json", "korvil-app/ktp/evolucao-fila.json", "korvil-app/kloja/evolucao-fila.json", "korvil-app/klone/evolucao-fila.json", "korvil-app/kod/evolucao-fila.json"]
+
+  regra: "uma coisa so de cada, sem duplicar"
+  regra: "offline continua executando internamente; online linka junto"
+  regra: "fila so apaga depois do envio confirmado, sem perder nada"
+  regra: "chaves e tokens so no cofre do aparelho, nunca expor"
+}
