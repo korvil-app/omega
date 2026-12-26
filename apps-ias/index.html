@@ -310,7 +310,7 @@ msgChat('Ômega','Central pronta. Fale ou escreva chamando uma IA pelo nome, sem
 
 <!-- Mouse virtual KORVIL: setas movem o cursor grande, Enter/Espaco clica onde ele esta. -->
 <style id="korvil-mouse-virtual-css">
-#korvilCursor{position:fixed;left:50%;top:40%;width:42px;height:42px;margin:-4px 0 0 -4px;z-index:2147483647;pointer-events:none;filter:drop-shadow(0 0 8px #00e5ff)}
+#korvilCursor{display:block;position:fixed;left:50%;top:40%;width:42px;height:42px;margin:-4px 0 0 -4px;z-index:2147483647;pointer-events:none;filter:drop-shadow(0 0 8px #00e5ff)}
 #korvilCursor:before{content:"";position:absolute;inset:0;background:#00e5ff;clip-path:polygon(0 0,0 78%,24% 58%,38% 96%,54% 88%,40% 52%,72% 52%)}
 #korvilCursor:after{content:"";position:absolute;left:3px;top:3px;width:30px;height:30px;background:#062a3a;clip-path:polygon(0 0,0 78%,24% 58%,38% 96%,54% 88%,40% 52%,72% 52%)}
 #korvilCursorDica{position:fixed;left:10px;bottom:10px;z-index:2147483646;background:rgba(4,20,32,.92);color:#bffcff;border:1px solid #00e5ff;border-radius:999px;padding:7px 12px;font:700 13px system-ui,sans-serif;pointer-events:none}
@@ -323,14 +323,15 @@ a:focus,button:focus,input:focus,select:focus,textarea:focus,[tabindex]:focus{ou
  var c=document.getElementById('korvilCursor'), dica=document.getElementById('korvilCursorDica'); if(!c) return;
  var x=Math.round(innerWidth/2), y=Math.round(innerHeight*0.4), modo='teclado';
  function desenha(){c.style.left=x+'px';c.style.top=y+'px';}
- function mostra(m){modo=m;c.style.display='block';if(dica){dica.style.display='block';dica.textContent=m==='mouse'?'Mouse reconhecido · clique direto':'Mouse KORVIL: setas movem · Enter clica';}desenha();}
- function esconde(m){modo=m;c.style.display='none';if(dica)dica.style.display='none';}
- // Reconhecimento automatico: touch no celular, mouse no computador, setas/teclado na Box.
+ function mostra(m){modo=m;c.style.display='block';if(dica){dica.style.display='block';dica.textContent=m==='mouse'?'Mouse reconhecido · clique direto':(m==='touch'?'Mouse KORVIL ativo · toque move':'Mouse KORVIL: setas movem · Enter clica');}desenha();}
+ // Mouse ja visivel e ativo ao abrir, sem escolher botao. Reconhecimento automatico:
+ // touch no celular, mouse no computador, setas/teclado na Box.
  var toque=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
  var mouseFino=window.matchMedia&&matchMedia('(pointer:fine) and (hover:hover)').matches;
- if(toque&&!mouseFino)esconde('touch'); else if(mouseFino)mostra('mouse'); else mostra('teclado');
- addEventListener('pointerdown',function(e){if(e.pointerType==='touch')esconde('touch');else if(e.pointerType==='mouse'){x=e.clientX;y=e.clientY;mostra('mouse');}},true);
- addEventListener('mousemove',function(e){if(modo==='touch')return;x=e.clientX;y=e.clientY;if(modo!=='mouse')mostra('mouse');desenha();},true);
+ if(toque&&!mouseFino)mostra('touch'); else if(mouseFino)mostra('mouse'); else mostra('teclado');
+ addEventListener('pointerdown',function(e){x=e.clientX;y=e.clientY;mostra(e.pointerType==='touch'?'touch':'mouse');},true);
+ addEventListener('pointermove',function(e){if(e.pointerType!=='touch')return;x=e.clientX;y=e.clientY;mostra('touch');},true);
+ addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;if(modo!=='mouse')mostra('mouse');desenha();},true);
  function digitando(e){var t=e.target;return t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);}
  addEventListener('keydown',function(e){
   if(digitando(e)) return;
