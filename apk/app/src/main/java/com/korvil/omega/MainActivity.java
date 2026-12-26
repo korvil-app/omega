@@ -100,6 +100,8 @@ public class MainActivity extends Activity {
             }
         });
 
+        pedirMouseNativoUmaVez();
+
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -111,7 +113,7 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        s.setUserAgentString(s.getUserAgentString() + " KORVIL-OMEGA/1.2");
+        s.setUserAgentString(s.getUserAgentString() + " KORVIL-OMEGA/1.3");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -587,6 +589,36 @@ public class MainActivity extends Activity {
             fileCallback.onReceiveValue(result);
             fileCallback = null;
         }
+    }
+
+
+    /** Mouse nativo na Box inteira: pede a ativação uma vez só. */
+    private void pedirMouseNativoUmaVez() {
+        try {
+            String ativos = android.provider.Settings.Secure.getString(
+                    getContentResolver(),
+                    android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+            if (ativos != null && ativos.contains(getPackageName() + "/")) return;
+            android.content.SharedPreferences prefs =
+                    getSharedPreferences("omega", MODE_PRIVATE);
+            if (prefs.getBoolean("mouse_nativo_pedido", false)) return;
+            prefs.edit().putBoolean("mouse_nativo_pedido", true).apply();
+            new AlertDialog.Builder(this)
+                    .setTitle("Mouse nativo do Ômega")
+                    .setMessage("Para o cursor azul funcionar na TV Box inteira, "
+                            + "ative uma vez só: Acessibilidade, Mouse nativo do Ômega, Ativar. "
+                            + "Depois as setas movem e Enter clica em qualquer tela.")
+                    .setPositiveButton("Ativar agora", new DialogInterface.OnClickListener() {
+                        @Override public void onClick(DialogInterface d, int w) {
+                            try {
+                                startActivity(new Intent(
+                                        android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS));
+                            } catch (Exception ignored) {}
+                        }
+                    })
+                    .setNegativeButton("Depois", null)
+                    .show();
+        } catch (Exception ignored) {}
     }
 
     @Override
