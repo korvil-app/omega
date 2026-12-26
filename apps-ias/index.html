@@ -241,4 +241,67 @@ document.addEventListener('pointermove',function(e){
  c.style.transform='perspective(700px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-2px)';});
 msgChat('Ômega','Central pronta. Fale ou escreva chamando uma IA pelo nome, sem pontuação.',false);
 
-</script></body></html>
+</script>
+<!-- OMEGA-ESPELHO-BOX v1 2026-12-26: espelho da tela + webcam da TV Box.
+     Limite real: a pagina so captura tela/camera que o aparelho e o navegador
+     oferecerem, com permissao dele uma vez por funcao. Controle nativo do
+     sistema da Box nao e feito pela pagina. -->
+<section id="omega-espelho" style="max-width:860px;margin:14px auto;background:rgba(13,13,34,.92);border:1px solid #00e5ff;border-radius:18px;padding:14px">
+<h2 style="margin:2px 0 6px;text-align:center">TV Box — Espelho e Webcam</h2>
+<p id="omega-controlador" style="text-align:center;color:#c9c2f2;margin:0 0 10px;font-size:13.5px"></p>
+<div class="bar">
+<button id="omega-btn-espelho" type="button">Espelhar tela da Box</button>
+<button id="omega-btn-webcam" type="button">Ativar webcam</button>
+<button id="omega-btn-parar" class="ghost" type="button">Parar</button>
+</div>
+<video id="omega-video-espelho" autoplay playsinline muted style="display:none;width:100%;max-height:60vh;background:#000;border-radius:14px;border:2px solid #00e5ff;margin-top:12px"></video>
+<video id="omega-video-webcam" autoplay playsinline muted style="display:none;width:100%;max-height:60vh;background:#000;border-radius:14px;border:2px solid #00c853;margin-top:12px"></video>
+<div id="omega-estado" style="text-align:center;color:#9d97cc;font-size:13.5px;padding-top:10px">Pronto. Toque num botao para ativar.</div>
+<div id="omega-registro" style="color:#a9a4d8;font-size:12.5px;margin-top:8px;max-height:120px;overflow:auto"></div>
+</section>
+<script>
+(function(){
+ var estado=document.getElementById('omega-estado'),reg=document.getElementById('omega-registro');
+ var vEsp=document.getElementById('omega-video-espelho'),vCam=document.getElementById('omega-video-webcam');
+ var sEsp=null,sCam=null;
+ function log(t){var d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+' — '+t;reg.prepend(d);
+  try{var h=JSON.parse(localStorage.getItem('omega-espelho-registro')||'[]');h.unshift(d.textContent);localStorage.setItem('omega-espelho-registro',JSON.stringify(h.slice(0,30)));}catch(e){}}
+ function dizer(t){estado.textContent=t;log(t);}
+ var ua=navigator.userAgent||'';
+ var tipo=/Android/i.test(ua)&&/TV|Box|AFT|BRAVIA/i.test(ua)?'TV Box':(/Mobi|Android|iPhone/i.test(ua)?'celular':'computador');
+ document.getElementById('omega-controlador').textContent='Controlador: '+tipo+' · '+(navigator.onLine?'online':'offline')+' · tela '+screen.width+'x'+screen.height;
+ window.addEventListener('online',function(){log('Internet voltou.');});
+ window.addEventListener('offline',function(){log('Sem internet: continua local.');});
+ function pararUm(s,v,nome){if(s){s.getTracks().forEach(function(t){t.stop();});log(nome+' parado.');}v.srcObject=null;v.style.display='none';return null;}
+ document.getElementById('omega-btn-parar').onclick=function(){sEsp=pararUm(sEsp,vEsp,'Espelho');sCam=pararUm(sCam,vCam,'Webcam');dizer('Espelho e webcam parados.');};
+ document.getElementById('omega-btn-espelho').onclick=function(){
+  if(sEsp){sEsp=pararUm(sEsp,vEsp,'Espelho');dizer('Espelho desligado.');return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){dizer('Este aparelho nao oferece captura de tela na pagina. Sem fingir: aqui o espelho nao abre.');return;}
+  dizer('Pedindo permissao de espelhar a tela (uma vez)...');
+  navigator.mediaDevices.getDisplayMedia({video:true,audio:false}).then(function(stream){
+   sEsp=stream;vEsp.srcObject=stream;vEsp.style.display='block';
+   try{localStorage.setItem('omega-espelho-permissao','1');}catch(e){}
+   dizer('Espelhando a tela original agora, em tempo real.');
+   stream.getVideoTracks()[0].addEventListener('ended',function(){sEsp=pararUm(sEsp,vEsp,'Espelho');dizer('Espelho encerrado pelo aparelho.');});
+  }).catch(function(e){dizer('Espelho nao ativou: '+(e&&e.name?e.name:'permissao negada')+'. Toque de novo e aceite, se aparecer o pedido.');});
+ };
+ document.getElementById('omega-btn-webcam').onclick=function(){
+  if(sCam){sCam=pararUm(sCam,vCam,'Webcam');dizer('Webcam desligada.');return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){dizer('Camera nao disponivel neste aparelho/navegador.');return;}
+  dizer('Pedindo permissao da webcam (uma vez)...');
+  navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(stream){
+   sCam=stream;vCam.srcObject=stream;vCam.style.display='block';
+   try{localStorage.setItem('omega-webcam-permissao','1');}catch(e){}
+   var vt=stream.getVideoTracks()[0];
+   dizer('Webcam ativa: '+(vt&&vt.label?vt.label:'camera')+' — olhos do K-O.R olhando pra voce.');
+   if(vt)vt.addEventListener('ended',function(){sCam=pararUm(sCam,vCam,'Webcam');dizer('Webcam encerrada pelo aparelho.');});
+  }).catch(function(e){
+   if(e&&(e.name==='NotFoundError'||e.name==='OverconstrainedError')){dizer('Nenhuma webcam encontrada. Confira o cabo USB na Box.');}
+   else if(e&&e.name==='NotAllowedError'){dizer('Webcam bloqueada: permissao negada. Toque de novo e aceite.');}
+   else{dizer('Webcam nao ativou: '+(e&&e.name?e.name:'erro')+'.');}
+  });
+ };
+ log('Area TV Box pronta neste '+tipo+'.');
+})();
+</script>
+</body></html>
