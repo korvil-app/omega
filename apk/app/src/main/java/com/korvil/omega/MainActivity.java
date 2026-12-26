@@ -101,6 +101,25 @@ public class MainActivity extends Activity {
         });
 
         pedirMouseNativoUmaVez();
+        ConexaoBox.ligar(this);
+        aplicarTelaLigada();
+
+        Button botaoConexao = new Button(this);
+        botaoConexao.setText("Conexão Box");
+        botaoConexao.setTextColor(0xFFFFFFFF);
+        botaoConexao.setBackgroundColor(0xCC0E7490);
+        FrameLayout.LayoutParams conexaoParams = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        conexaoParams.gravity = Gravity.TOP | Gravity.END;
+        conexaoParams.setMargins(16, 16, 16, 16);
+        root.addView(botaoConexao, conexaoParams);
+        botaoConexao.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mostrarConexaoBox();
+            }
+        });
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -113,7 +132,7 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        s.setUserAgentString(s.getUserAgentString() + " KORVIL-OMEGA/1.3");
+        s.setUserAgentString(s.getUserAgentString() + " KORVIL-OMEGA/1.4");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -619,6 +638,148 @@ public class MainActivity extends Activity {
                     .setNegativeButton("Depois", null)
                     .show();
         } catch (Exception ignored) {}
+    }
+
+
+    private void aplicarTelaLigada() {
+        boolean tela = getSharedPreferences("omega", MODE_PRIVATE)
+                .getBoolean("tela_ligada", false);
+        if (tela) {
+            getWindow().addFlags(
+                    android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        } else {
+            getWindow().clearFlags(
+                    android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        }
+    }
+
+    /** Painel nativo da Box: conexão, fila, espelho e as configurações
+     *  do sistema (celular + computador) funcionando de verdade nela. */
+    private void mostrarConexaoBox() {
+        ConexaoBox.ligar(this);
+        final android.content.SharedPreferences prefs =
+                getSharedPreferences("omega", MODE_PRIVATE);
+        String ip = ReceberArquivos.enderecoLocal();
+        String endereco = ip == null ? "sem endereço — confira o Wi-Fi"
+                : "http://" + ip + ":" + ConexaoBox.PORTA;
+        FilaBox fila = new FilaBox(this);
+        String estado = (ConexaoBox.online ? "Online" : "Offline — continua ligada")
+                + "\nFila na Box: " + fila.quantidade() + " item(ns), "
+                + fila.bytes() + " bytes"
+                + "\nNo celular/computador, mesmo Wi-Fi, abra:\n" + endereco
+                + "\nCódigo da ponte: " + ConexaoBox.codigo(this)
+                + "\nSempre ligada: "
+                + (prefs.getBoolean("manter_ligado", true) ? "sim" : "não")
+                + " · Tela sempre ligada: "
+                + (prefs.getBoolean("tela_ligada", false) ? "sim" : "não");
+        final String[] opcoes = {
+                "Ativar espelho da tela (celular vê a Box)",
+                "Sempre ligada: ligar/desligar",
+                "Tela sempre ligada: ligar/desligar",
+                "Mouse nativo (acessibilidade)",
+                "Wi-Fi e rede",
+                "Bluetooth",
+                "Som",
+                "Tela e brilho",
+                "Teclado e entrada",
+                "Aplicativos",
+                "Armazenamento",
+                "Data e hora",
+                "Configurações do sistema"};
+        new AlertDialog.Builder(this)
+                .setTitle("Conexão Box")
+                .setMessage(estado)
+                .setItems(opcoes, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface d, int qual) {
+                        switch (qual) {
+                            case 0:
+                                startActivity(new Intent(MainActivity.this,
+                                        EspelhoActivity.class));
+                                break;
+                            case 1:
+                                prefs.edit().putBoolean("manter_ligado",
+                                        !prefs.getBoolean("manter_ligado", true))
+                                        .apply();
+                                ConexaoBox.ligar(MainActivity.this);
+                                mostrarConexaoBox();
+                                break;
+                            case 2:
+                                prefs.edit().putBoolean("tela_ligada",
+                                        !prefs.getBoolean("tela_ligada", false))
+                                        .apply();
+                                aplicarTelaLigada();
+                                mostrarConexaoBox();
+                                break;
+                            case 3:
+                                abrirConfiguracao(
+                                        android.provider.Settings
+                                                .ACTION_ACCESSIBILITY_SETTINGS);
+                                break;
+                            case 4:
+                                abrirConfiguracao(
+                                        android.provider.Settings
+                                                .ACTION_WIFI_SETTINGS);
+                                break;
+                            case 5:
+                                abrirConfiguracao(
+                                        android.provider.Settings
+                                                .ACTION_BLUETOOTH_SETTINGS);
+                                break;
+                            case 6:
+                                abrirConfiguracao(
+                                        android.provider.Settings
+                                                .ACTION_SOUND_SETTINGS);
+                                break;
+                            case 7:
+                                abrirConfiguracao(
+                                        android.provider.Settings
+                                                .ACTION_DISPLAY_SETTINGS);
+                                break;
+                            case 8:
+                                abrirConfiguracao(
+                                        android.provider.Settings
+                                                .ACTION_INPUT_METHOD_SETTINGS);
+                                break;
+                            case 9:
+                                abrirConfiguracao(
+                                        android.provider.Settings
+                                                .ACTION_APPLICATION_SETTINGS);
+                                break;
+                            case 10:
+                                abrirConfiguracao(
+                                        android.provider.Settings
+                                                .ACTION_INTERNAL_STORAGE_SETTINGS);
+                                break;
+                            case 11:
+                                abrirConfiguracao(
+                                        android.provider.Settings
+                                                .ACTION_DATE_SETTINGS);
+                                break;
+                            default:
+                                abrirConfiguracao(
+                                        android.provider.Settings
+                                                .ACTION_SETTINGS);
+                                break;
+                        }
+                    }
+                })
+                .setNegativeButton("Fechar", null)
+                .show();
+    }
+
+    private void abrirConfiguracao(String acao) {
+        try {
+            startActivity(new Intent(acao));
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(
+                        android.provider.Settings.ACTION_SETTINGS));
+            } catch (Exception ignored) {
+                Toast.makeText(this, "Esta Box não abriu essa configuração.",
+                        Toast.LENGTH_LONG).show();
+            }
+        }
     }
 
     @Override
