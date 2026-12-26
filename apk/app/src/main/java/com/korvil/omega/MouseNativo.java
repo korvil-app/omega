@@ -31,10 +31,12 @@ public class MouseNativo extends AccessibilityService {
     private WindowManager.LayoutParams params;
     private int x, y, larguraTela, alturaTela;
     private static final int TAMANHO = 72;
+    public static volatile MouseNativo instancia;
 
     @Override
     protected void onServiceConnected() {
         super.onServiceConnected();
+        instancia = this;
         wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
         Point tela = new Point();
         Display d = wm.getDefaultDisplay();
@@ -108,6 +110,40 @@ public class MouseNativo extends AccessibilityService {
         dispatchGesture(gesto, null, null);
     }
 
+    /** Toque vindo do celular pela rede: fração 0..1 da tela. */
+    public boolean tocarRemoto(float fx, float fy) {
+        if (Build.VERSION.SDK_INT < 24) return false;
+        x = (int) (fx * larguraTela);
+        y = (int) (fy * alturaTela);
+        mover(0, 0);
+        Path toque = new Path();
+        toque.moveTo(x, y);
+        return dispatchGesture(new GestureDescription.Builder()
+                .addStroke(new GestureDescription.StrokeDescription(toque, 0, 70))
+                .build(), null, null);
+    }
+
+    public boolean arrastarRemoto(float fx1, float fy1, float fx2, float fy2) {
+        if (Build.VERSION.SDK_INT < 24) return false;
+        Path caminho = new Path();
+        caminho.moveTo(fx1 * larguraTela, fy1 * alturaTela);
+        caminho.lineTo(fx2 * larguraTela, fy2 * alturaTela);
+        x = (int) (fx2 * larguraTela);
+        y = (int) (fy2 * alturaTela);
+        mover(0, 0);
+        return dispatchGesture(new GestureDescription.Builder()
+                .addStroke(new GestureDescription.StrokeDescription(caminho, 0, 350))
+                .build(), null, null);
+    }
+
+    public boolean acaoRemota(String nome) {
+        if ("voltar".equals(nome)) return performGlobalAction(GLOBAL_ACTION_BACK);
+        if ("inicio".equals(nome)) return performGlobalAction(GLOBAL_ACTION_HOME);
+        if ("recentes".equals(nome)) return performGlobalAction(GLOBAL_ACTION_RECENTS);
+        if ("notificacoes".equals(nome)) return performGlobalAction(GLOBAL_ACTION_NOTIFICATIONS);
+        return false;
+    }
+
     @Override
     protected boolean onKeyEvent(KeyEvent event) {
         if (event.getAction() != KeyEvent.ACTION_DOWN) return false;
@@ -136,6 +172,7 @@ public class MouseNativo extends AccessibilityService {
 
     @Override
     public void onDestroy() {
+        if (instancia == this) instancia = null;
         if (wm != null && cursor != null) {
             try { wm.removeView(cursor); } catch (Exception ignored) {}
         }

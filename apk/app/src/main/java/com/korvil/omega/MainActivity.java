@@ -132,7 +132,7 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        s.setUserAgentString(s.getUserAgentString() + " KORVIL-OMEGA/1.4");
+        s.setUserAgentString(s.getUserAgentString() + " KORVIL-OMEGA/1.5");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -673,7 +673,8 @@ public class MainActivity extends Activity {
                 + " · Tela sempre ligada: "
                 + (prefs.getBoolean("tela_ligada", false) ? "sim" : "não");
         final String[] opcoes = {
-                "Ativar espelho da tela (celular vê a Box)",
+                "Ativar espelho da tela (celular vê e toca na Box)",
+                "Hotspot reserva: ligar/desligar",
                 "Sempre ligada: ligar/desligar",
                 "Tela sempre ligada: ligar/desligar",
                 "Mouse nativo (acessibilidade)",
@@ -698,60 +699,83 @@ public class MainActivity extends Activity {
                                         EspelhoActivity.class));
                                 break;
                             case 1:
+                                boolean reserva = !prefs.getBoolean(
+                                        "hotspot_reserva", false);
+                                prefs.edit().putBoolean("hotspot_reserva",
+                                        reserva).apply();
+                                if (reserva && Build.VERSION.SDK_INT >= 23
+                                        && checkSelfPermission(
+                                                Manifest.permission
+                                                        .ACCESS_FINE_LOCATION)
+                                                != PackageManager
+                                                        .PERMISSION_GRANTED) {
+                                    requestPermissions(new String[]{
+                                            Manifest.permission
+                                                    .ACCESS_FINE_LOCATION},
+                                            REQ_PERMISSIONS);
+                                    Toast.makeText(MainActivity.this,
+                                            "Permita a localização uma vez "
+                                                    + "para o hotspot reserva.",
+                                            Toast.LENGTH_LONG).show();
+                                }
+                                ConexaoBox.ligar(MainActivity.this);
+                                mostrarConexaoBox();
+                                break;
+                            case 2:
                                 prefs.edit().putBoolean("manter_ligado",
                                         !prefs.getBoolean("manter_ligado", true))
                                         .apply();
                                 ConexaoBox.ligar(MainActivity.this);
                                 mostrarConexaoBox();
                                 break;
-                            case 2:
+                            case 3:
                                 prefs.edit().putBoolean("tela_ligada",
                                         !prefs.getBoolean("tela_ligada", false))
                                         .apply();
                                 aplicarTelaLigada();
                                 mostrarConexaoBox();
                                 break;
-                            case 3:
+                            case 4:
                                 abrirConfiguracao(
                                         android.provider.Settings
                                                 .ACTION_ACCESSIBILITY_SETTINGS);
                                 break;
-                            case 4:
+                            case 5:
                                 abrirConfiguracao(
                                         android.provider.Settings
                                                 .ACTION_WIFI_SETTINGS);
                                 break;
-                            case 5:
+                            case 6:
                                 abrirConfiguracao(
                                         android.provider.Settings
                                                 .ACTION_BLUETOOTH_SETTINGS);
                                 break;
-                            case 6:
+                            case 7:
                                 abrirConfiguracao(
                                         android.provider.Settings
                                                 .ACTION_SOUND_SETTINGS);
                                 break;
-                            case 7:
+                            case 8:
                                 abrirConfiguracao(
                                         android.provider.Settings
                                                 .ACTION_DISPLAY_SETTINGS);
                                 break;
-                            case 8:
+                            case 9:
                                 abrirConfiguracao(
                                         android.provider.Settings
                                                 .ACTION_INPUT_METHOD_SETTINGS);
                                 break;
-                            case 9:
+                            case 10:
                                 abrirConfiguracao(
                                         android.provider.Settings
                                                 .ACTION_APPLICATION_SETTINGS);
                                 break;
-                            case 10:
+                            case 11:
                                 abrirConfiguracao(
                                         android.provider.Settings
                                                 .ACTION_INTERNAL_STORAGE_SETTINGS);
                                 break;
-                            case 11:
+                            case 12:
                                 abrirConfiguracao(
                                         android.provider.Settings
                                                 .ACTION_DATE_SETTINGS);

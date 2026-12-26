@@ -62,6 +62,9 @@ public class ConexaoBox extends Service {
     private PowerManager.WakeLock wakeLock;
     private WifiManager.WifiLock wifiLock;
     private ConnectivityManager.NetworkCallback callbackRede;
+    private volatile boolean hotspotAtivo = false;
+    private volatile String hotspotNome = null;
+    private WifiManager.LocalOnlyHotspotReservation reservaHotspot;
     private NsdManager gerenteAnuncio;
     private NsdManager.RegistrationListener ouvinteAnuncio;
 
@@ -104,6 +107,7 @@ public class ConexaoBox extends Service {
         iniciarServidor();
         anunciarNaRede();
         responderDescoberta();
+        cuidarHotspotReserva();
     }
 
     @Override
@@ -213,11 +217,13 @@ public class ConexaoBox extends Service {
                 public void onAvailable(Network network) {
                     atualizarOnline();
                     conferirInternet();
+                    cuidarHotspotReserva();
                 }
 
                 @Override
                 public void onLost(Network network) {
                     atualizarOnline();
+                    cuidarHotspotReserva();
                 }
             };
             cm.registerDefaultNetworkCallback(callbackRede);
@@ -357,6 +363,74 @@ public class ConexaoBox extends Service {
         fio.start();
     }
 
+
+    /**
+     * Hotspot reserva direta: só sobe quando o Wi-Fi de casa some,
+     * para o celular continuar achando a Box; quando o Wi-Fi volta,
+     * ele desce sozinho e a conexão principal manda de novo.
+     * Nunca derruba a conexão principal para ligar a reserva.
+     */
+    private synchronized void cuidarHotspotReserva() {
+        boolean quer = prefs(this).getBoolean("hotspot_reserva", false);
+        boolean temWifiCasa = false;
+        try {
+            ConnectivityManager cm = (ConnectivityManager)
+                    getSystemService(CONNECTIVITY_SERVICE);
+            Network rede = cm == null ? null : cm.getActiveNetwork();
+            NetworkCapabilities cap = rede == null ? null
+                    : cm.getNetworkCapabilities(rede);
+            temWifiCasa = cap != null && cap.hasTransport(
+                    NetworkCapabilities.TRANSPORT_WIFI);
+        } catch (Exception ignored) {
+        }
+        if ((!quer || temWifiCasa) && reservaHotspot != null) {
+            try {
+                reservaHotspot.close();
+            } catch (Exception ignored) {
+            }
+            reservaHotspot = null;
+            hotspotAtivo = false;
+            hotspotNome = null;
+            return;
+        }
+        if (!quer || temWifiCasa || reservaHotspot != null
+                || Build.VERSION.SDK_INT < 26) return;
+        try {
+            WifiManager wm = (WifiManager) getApplicationContext()
+                    .getSystemService(WIFI_SERVICE);
+            if (wm == null) return;
+            wm.startLocalOnlyHotspot(
+                    new WifiManager.LocalOnlyHotspotCallback() {
+                        @Override
+                        public void onStarted(
+                                WifiManager.LocalOnlyHotspotReservation r) {
+                            reservaHotspot = r;
+                            hotspotAtivo = true;
+                            try {
+                                hotspotNome = r.getWifiConfiguration().SSID;
+                            } catch (Exception ignored) {
+                            }
+                        }
+
+                        @Override
+                        public void onStopped() {
+                            reservaHotspot = null;
+                            hotspotAtivo = false;
+                            hotspotNome = null;
+                        }
+
+                        @Override
+                        public void onFailed(int reason) {
+                            reservaHotspot = null;
+                            hotspotAtivo = false;
+                        }
+                    }, null);
+        } catch (Exception ignored) {
+            // Sem permissão de localização o Android recusa; o painel
+            // pede uma vez e o estado mostra hotspotAtivo=false.
+        }
+    }
+
     private void atender(Socket socket) {
         try {
             socket.setSoTimeout(15000);
@@ -443,6 +517,29 @@ public class ConexaoBox extends Service {
                     r.put("fila", fila.quantidade());
                     responder(out, "application/json; charset=utf-8",
                             r.toString().getBytes("UTF-8"));
+                } else if ("/toque".equals(rota)) {
+                    MouseNativo mouse = MouseNativo.instancia;
+                    boolean ok = mouse != null && mouse.tocarRemoto(
+                            numero(query.get("x")), numero(query.get("y")));
+                    responderTexto(out, ok ? 200 : 409, ok
+                            ? "Toque feito na Box."
+                            : "Mouse nativo desligado: ative uma vez em "
+                                    + "Acessibilidade, Mouse nativo do Ômega.");
+                } else if ("/arrastar".equals(rota)) {
+                    MouseNativo mouse = MouseNativo.instancia;
+                    boolean ok = mouse != null && mouse.arrastarRemoto(
+                            numero(query.get("x1")), numero(query.get("y1")),
+                            numero(query.get("x2")), numero(query.get("y2")));
+                    responderTexto(out, ok ? 200 : 409, ok
+                            ? "Arrasto feito na Box."
+                            : "Mouse nativo desligado na Box.");
+                } else if ("/tecla".equals(rota)) {
+                    MouseNativo mouse = MouseNativo.instancia;
+                    boolean ok = mouse != null
+                            && mouse.acaoRemota(query.get("nome"));
+                    responderTexto(out, ok ? 200 : 409, ok
+                            ? "Feito na Box."
+                            : "Mouse nativo desligado na Box.");
                 } else if ("/config".equals(rota)) {
                     aplicarConfig(query);
                     responder(out, "application/json; charset=utf-8",
@@ -469,11 +566,25 @@ public class ConexaoBox extends Service {
             e.putBoolean("manter_ligado",
                     "1".equals(query.get("manter_ligado")));
         }
+        if (query.containsKey("hotspot_reserva")) {
+            e.putBoolean("hotspot_reserva",
+                    "1".equals(query.get("hotspot_reserva")));
+        }
         if (query.containsKey("tela_ligada")) {
             e.putBoolean("tela_ligada", "1".equals(query.get("tela_ligada")));
         }
         e.apply();
         segurarLigado();
+        cuidarHotspotReserva();
+    }
+
+    private float numero(String valor) {
+        try {
+            float n = Float.parseFloat(valor);
+            return Math.max(0f, Math.min(1f, n));
+        } catch (Exception e) {
+            return 0.5f;
+        }
     }
 
     private JSONObject estado() throws Exception {
@@ -492,6 +603,10 @@ public class ConexaoBox extends Service {
         j.put("telaLigada", p.getBoolean("tela_ligada", false));
         j.put("espelhoAtivo", quadroEspelho != null
                 && System.currentTimeMillis() - quadroEspelhoEm < 5000);
+        j.put("mouseNativo", MouseNativo.instancia != null);
+        j.put("hotspotReserva", p.getBoolean("hotspot_reserva", false));
+        j.put("hotspotAtivo", hotspotAtivo);
+        if (hotspotNome != null) j.put("hotspotNome", hotspotNome);
         j.put("endereco", ReceberArquivos.enderecoLocal());
         j.put("porta", PORTA);
         File dados = getFilesDir();
@@ -555,9 +670,35 @@ public class ConexaoBox extends Service {
         return "<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'>"
                 + "<meta name='viewport' content='width=device-width,initial-scale=1'>"
                 + "<title>Espelho da Box</title><style>body{background:#000;margin:0}"
-                + "img{width:100vw;height:100vh;object-fit:contain}"
+                + "img{width:100vw;height:92vh;object-fit:contain;touch-action:none}"
+                + "button{font-size:18px;padding:10px 18px;margin:4px;border-radius:10px;"
+                + "border:1px solid #00e5ff;background:#101028;color:#fff}"
                 + "p{color:#fff;font-family:sans-serif;padding:16px}</style></head><body>"
-                + "<img id='tela' alt='Tela da Box'><p id='aviso'></p><script>"
+                + "<img id='tela' alt='Tela da Box'><div>"
+                + "<button onclick='tecla(\"voltar\")'>Voltar</button>"
+                + "<button onclick='tecla(\"inicio\")'>Início</button>"
+                + "<button onclick='tecla(\"recentes\")'>Recentes</button></div>"
+                + "<p id='aviso'></p><script>"
+                + "var codigo=localStorage.getItem('codigoPonte')||'';"
+                + "if(!codigo){codigo=prompt('Código da ponte (na tela da Box, Conexão Box)')||'';"
+                + "localStorage.setItem('codigoPonte',codigo);}"
+                + "function manda(rota){fetch(rota+(rota.indexOf('?')>=0?'&':'?')"
+                + "+'codigo='+encodeURIComponent(codigo),{method:'POST'})"
+                + ".then(r=>r.text()).then(t=>{if(t.indexOf('desligado')>=0)"
+                + "document.getElementById('aviso').textContent=t;});}"
+                + "function tecla(n){manda('/tecla?nome='+n);}"
+                + "var img=document.getElementById('tela'),ini=null;"
+                + "function pos(e){var r=img.getBoundingClientRect();"
+                + "var t=e.touches?e.touches[0]:e;"
+                + "return {x:(t.clientX-r.left)/r.width,y:(t.clientY-r.top)/r.height};}"
+                + "img.addEventListener('touchstart',function(e){ini=pos(e);e.preventDefault();});"
+                + "img.addEventListener('touchend',function(e){var f=pos(e.changedTouches[0]"
+                + "?{touches:e.changedTouches}:e);"
+                + "if(ini&&Math.abs(f.x-ini.x)+Math.abs(f.y-ini.y)>0.04)"
+                + "manda('/arrastar?x1='+ini.x+'&y1='+ini.y+'&x2='+f.x+'&y2='+f.y);"
+                + "else manda('/toque?x='+f.x+'&y='+f.y);ini=null;e.preventDefault();});"
+                + "img.addEventListener('click',function(e){var f=pos(e);"
+                + "manda('/toque?x='+f.x+'&y='+f.y);});"
                 + "function atualiza(){var i=document.getElementById('tela');"
                 + "i.onload=function(){document.getElementById('aviso').textContent='';};"
                 + "i.onerror=function(){document.getElementById('aviso').textContent="
