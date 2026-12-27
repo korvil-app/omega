@@ -357,8 +357,8 @@ a:focus,button:focus,input:focus,select:focus,textarea:focus,[tabindex]:focus{ou
 #abrirKorvil169{background:#00e5ff;color:#001018;box-shadow:0 0 24px #00e5ff}
 #baixarKorvil171{background:#762ed0;color:#fff;box-shadow:0 0 24px #762ed0}
 #korvilBox171 button:focus,#korvilBox171 a:focus{outline:4px solid #fff}</style>
-<div id="korvilBox171"><button id="abrirKorvil169" autofocus>▶ Abrir KORVIL no navegador</button><a id="baixarKorvil171" href="https://korvil-app.github.io/korvil-app/versoes/setup/?instalar=1&amp;box=174">⬇ Baixar / instalar por cima</a></div>
-<script>(function(){var U='https://korvil-app.github.io/korvil-app/versoes/index.html?box=174';var b=document.getElementById('abrirKorvil169');
+<div id="korvilBox171"><button id="abrirKorvil169" autofocus>▶ Abrir KORVIL</button><a id="baixarKorvil171" href="https://korvil-app.github.io/korvil-app/versoes/setup/?instalar=1&amp;box=175">⬇ Baixar / instalar por cima</a></div>
+<script>(function(){var U='https://korvil-app.github.io/korvil-app/versoes/index.html?box=175';var b=document.getElementById('abrirKorvil169');
 function ler(){try{return JSON.parse(localStorage.getItem('korvil:ativacao:v1')||'{}')}catch(e){return{}}}
 function gravar(v){try{localStorage.setItem('korvil:ativacao:v1',JSON.stringify(v))}catch(e){}}
 function estado(id,st){var v=ler();v[id]={estado:st,quando:new Date().toISOString()};gravar(v);}
@@ -426,18 +426,15 @@ setTimeout(function(){try{b.focus()}catch(e){}},300);})();</script>
  document.addEventListener('visibilitychange',function(){if(document.hidden)return;pintar();var p=caixa.dataset.proximo;if(p){var bs=caixa.querySelectorAll('button');if(bs[0])bs[0].focus();}});
 })();
 </script>
-<!-- KORVIL v174 MOUSE PRIMEIRO: botao grande ja focado ao abrir, cursor visivel na hora, setas do teclado movem, Enter/Espaco clica. Sem ativar nada antes, sem app novo, sem conflito com Play Store. -->
-<button id="korvilMousePrimeiro174" type="button" autofocus style="position:fixed;left:12px;top:12px;z-index:2147483647;font:800 22px system-ui,sans-serif;color:#001018;background:#00e5ff;border:4px solid #fff;border-radius:16px;padding:16px 22px;cursor:pointer;box-shadow:0 0 24px #00e5ff">🖱 MOUSE ATIVO — setas movem · Enter/Espaço clica</button>
-<div id="korvilMascara174" style="position:fixed;left:12px;top:86px;z-index:2147483646;display:flex;gap:8px;flex-wrap:wrap">
-<a href="https://korvil-app.github.io/korvil-app/versoes/index.html?box=174" style="font:800 18px system-ui,sans-serif;color:#fff;background:#063a5c;border:2px solid #00e5ff;border-radius:14px;padding:13px 16px;text-decoration:none">▶ Abrir no navegador da Box</a>
-<a href="https://korvil-app.github.io/korvil-app/versoes/setup/?instalar=1&box=174" style="font:800 18px system-ui,sans-serif;color:#001018;background:#22d3ee;border:2px solid #fff;border-radius:14px;padding:13px 16px;text-decoration:none">⬇ Baixar prontinho (três pontinhos)</a>
-</div>
-<script id="korvil-mouse-v174-js">
+<!-- KORVIL v175 MOUSE PRIMEIRO: botao grande ja focado ao abrir, cursor visivel na hora, setas do teclado movem, Enter/Espaco clica. Sem ativar nada antes, sem app novo, sem conflito com Play Store. -->
+<button id="korvilMousePrimeiro175" type="button" autofocus style="position:fixed;left:12px;top:12px;z-index:2147483647;font:800 22px system-ui,sans-serif;color:#001018;background:#00e5ff;border:4px solid #fff;border-radius:16px;padding:16px 22px;cursor:pointer;box-shadow:0 0 24px #00e5ff">🖱 MOUSE ATIVO — setas movem · Enter/Espaço clica</button>
+<div id="korvilMascara175" style="position:fixed;left:12px;top:86px;z-index:2147483646;font:800 18px system-ui,sans-serif;color:#fff;background:#063a5c;border:2px solid #00e5ff;border-radius:14px;padding:13px 16px">KORVIL v175 · máscara interna · <span id="korvilMascaraStatus175">v175 · interno</span></div>
+<script id="korvil-mouse-v175-js">
 (function(){
- if(window.__korvilMouse174)return;window.__korvilMouse174=1;
- var btn=document.getElementById('korvilMousePrimeiro174');
+ if(window.__korvilMouse175)return;window.__korvilMouse175=1;
+ var btn=document.getElementById('korvilMousePrimeiro175');
  var c=document.getElementById('korvilCursor');
- if(!c){c=document.createElement('div');c.id='korvilCursor174';c.textContent='➤';c.style.cssText='position:fixed;left:50%;top:40%;z-index:2147483647;font-size:44px;color:#00e5ff;text-shadow:0 0 12px #00e5ff;pointer-events:none;transform:rotate(90deg)';document.body.appendChild(c);}
+ if(!c){c=document.createElement('div');c.id='korvilCursor175';c.textContent='➤';c.style.cssText='position:fixed;left:50%;top:40%;z-index:2147483647;font-size:44px;color:#00e5ff;text-shadow:0 0 12px #00e5ff;pointer-events:none;transform:rotate(90deg)';document.body.appendChild(c);}
  var x=Math.round(innerWidth/2),y=Math.round(innerHeight*0.4);
  function desenha(){c.style.left=x+'px';c.style.top=y+'px';c.style.display='block';}
  function clicavel(el){while(el&&el!==document.body){if(el.matches&&el.matches('a,button,input,select,textarea,[tabindex],[onclick],[role="button"]'))return el;el=el.parentElement;}return null;}
@@ -458,16 +455,42 @@ setTimeout(function(){try{b.focus()}catch(e){}},300);})();</script>
    var alvo=sob()||clicavel(document.activeElement)||btn;
    if(alvo){e.preventDefault();e.stopImmediatePropagation();foca(alvo);alvo.click();}}
  },true);
- /* Forca pagina nova: limpa caches/SW velhos e recarrega uma vez com v174. */
+ /* Forca pagina nova: limpa caches/SW velhos e recarrega uma vez com v175. */
  try{
-  if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v174')<0)caches.delete(k);});});
+  if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v175')<0)caches.delete(k);});});
   if('serviceWorker' in navigator){
    navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});
    var recarregou=false;
-   navigator.serviceWorker.addEventListener('controllerchange',function(){if(recarregou)return;recarregou=true;if(!/[?&]v=174/.test(location.search))location.replace(location.pathname+location.search+(location.search?'&':'?')+'v=174');});
+   navigator.serviceWorker.addEventListener('controllerchange',function(){if(recarregou)return;recarregou=true;if(!/[?&]v=175/.test(location.search))location.replace(location.pathname+location.search+(location.search?'&':'?')+'v=175');});
   }
  }catch(e){}
  desenha();
+})();
+</script>
+
+<script id="korvil-mascara-v175-js">
+(function(){
+ if(window.__korvilMascara175)return;window.__korvilMascara175=1;
+ var V=175,MAN='https://korvil-app.github.io/korvil-app/versoes/atualizacao.json';
+ var st=document.getElementById('korvilMascaraStatus175');
+ function diz(t){if(st)st.textContent=t;}
+ function conferir(){
+  if(document.hidden)return;
+  fetch(MAN+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+   var nova=0;JSON.stringify(j).replace(/"conteudo_versionCode":\s*(\d+)/g,function(_,n){nova=Math.max(nova,+n);return _;});
+   if(nova>V){
+    var ja='';try{ja=sessionStorage.getItem('korvil:recarregou')||'';}catch(e){}
+    if(ja===String(nova)){diz('v'+V+' · nova v'+nova+' a caminho');return;}
+    try{sessionStorage.setItem('korvil:recarregou',String(nova));}catch(e){}
+    diz('Atualizando para v'+nova+'…');
+    var u=new URL(location.href);u.searchParams.set('v',nova);location.replace(u.toString());
+   }else diz('v'+V+' · atualizado');
+  }).catch(function(){diz('v'+V+' · interno');});
+ }
+ try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v175')<0)caches.delete(k);});});
+ if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});}catch(e){}
+ conferir();setInterval(conferir,60000);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)conferir();});
 })();
 </script>
 </body></html>
