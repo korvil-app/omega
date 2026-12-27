@@ -357,8 +357,8 @@ a:focus,button:focus,input:focus,select:focus,textarea:focus,[tabindex]:focus{ou
 #abrirKorvil169{background:#00e5ff;color:#001018;box-shadow:0 0 24px #00e5ff}
 #baixarKorvil171{background:#762ed0;color:#fff;box-shadow:0 0 24px #762ed0}
 #korvilBox171 button:focus,#korvilBox171 a:focus{outline:4px solid #fff}</style>
-<div id="korvilBox171"><button id="abrirKorvil169" autofocus>▶ Abrir KORVIL</button><a id="baixarKorvil171" href="https://korvil-app.github.io/korvil-app/versoes/setup/?instalar=1&amp;box=175">⬇ Baixar / instalar por cima</a></div>
-<script>(function(){var U='https://korvil-app.github.io/korvil-app/versoes/index.html?box=175';var b=document.getElementById('abrirKorvil169');
+<div id="korvilBox171"><button id="abrirKorvil169">▶ Abrir KORVIL</button><a id="baixarKorvil171" href="https://korvil-app.github.io/korvil-app/versoes/setup/?instalar=1&amp;box=176">⬇ Baixar / instalar por cima</a></div>
+<script>(function(){var U='https://korvil-app.github.io/korvil-app/versoes/index.html?box=176';var b=document.getElementById('abrirKorvil169');
 function ler(){try{return JSON.parse(localStorage.getItem('korvil:ativacao:v1')||'{}')}catch(e){return{}}}
 function gravar(v){try{localStorage.setItem('korvil:ativacao:v1',JSON.stringify(v))}catch(e){}}
 function estado(id,st){var v=ler();v[id]={estado:st,quando:new Date().toISOString()};gravar(v);}
@@ -377,7 +377,7 @@ if(navigator.permissions&&navigator.permissions.query){['microphone','camera'].f
 var abrindo=false;
 function abrir(){if(abrindo)return;abrindo=true;cascata().then(function(){location.href=U;},function(){location.href=U;});}
 b.addEventListener('click',abrir);
-setTimeout(function(){try{b.focus()}catch(e){}},300);})();</script>
+setTimeout(function(){try{var t=document.getElementById('korvilAtivarTudo176');if(t)t.focus();}catch(e){}},300);})();</script>
 
 <script>
 /* v173: permissoes nativas da Box em cascata + tirar Play/YouTube/Pluto/Spotify da pagina inicial + KORVIL como tela inicial. A pagina abre a tela nativa de cada app; Desativar/Desinstalar quem confirma e ele, uma vez so (app de sistema so desativa). Um OK abre direto a tela nativa; o que ja foi aberto fica salvo e nao pede de novo. */
@@ -401,7 +401,7 @@ setTimeout(function(){try{b.focus()}catch(e){}},300);})();</script>
  ];
  var caixa=document.createElement('div');
  caixa.id='korvilPermNativas';
- caixa.style.cssText='position:fixed;left:12px;bottom:92px;z-index:99999;display:flex;flex-direction:column;gap:8px;max-width:min(92vw,430px);max-height:86vh;overflow-y:auto;padding-right:4px';
+ caixa.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;display:flex;flex-direction:column;gap:8px;max-width:min(92vw,430px);max-height:72vh;overflow-y:auto;padding-right:4px';
  function pintar(){
   var v=ler();caixa.innerHTML='';
   var prox=null;
@@ -416,32 +416,32 @@ setTimeout(function(){try{b.focus()}catch(e){}},300);})();</script>
   });
   var tudo=document.createElement('button');tudo.type='button';
   tudo.textContent=prox?'⚙ Ativar tudo em cascata (um após o outro)':'✓ Permissões e página inicial da Box já abertas';
-  tudo.style.cssText='font:800 18px system-ui,sans-serif;color:#001018;background:#22d3ee;border:0;border-radius:14px;padding:15px 16px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.55)';
+  tudo.id='korvilAtivarTudo176';tudo.autofocus=true;tudo.style.cssText='font:900 26px system-ui,sans-serif;color:#001018;background:#22d3ee;border:4px solid #fff;border-radius:16px;padding:22px 24px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.55)';
   tudo.onclick=function(){if(!prox)return;var it=itens.filter(function(x){return x.id===prox})[0];var vv=ler();vv[it.id]={estado:'aberto',quando:new Date().toISOString()};gravar(vv);pintar();location.href=it.intent;};
   caixa.insertBefore(tudo,caixa.firstChild);
   caixa.dataset.proximo=prox||'';
  }
- pintar();document.body.appendChild(caixa);
+ pintar();document.body.appendChild(caixa);function focarCascata(){var t=document.getElementById('korvilAtivarTudo176');if(t&&caixa.dataset.proximo)try{t.focus({preventScroll:true});}catch(e){t.focus();}}focarCascata();setTimeout(focarCascata,300);setTimeout(focarCascata,900);setTimeout(focarCascata,1800);
  /* Voltou da tela nativa: ja foca o proximo da cascata, sem pedir de novo o que foi aberto. */
  document.addEventListener('visibilitychange',function(){if(document.hidden)return;pintar();var p=caixa.dataset.proximo;if(p){var bs=caixa.querySelectorAll('button');if(bs[0])bs[0].focus();}});
 })();
 </script>
-<!-- KORVIL v175 MOUSE PRIMEIRO: botao grande ja focado ao abrir, cursor visivel na hora, setas do teclado movem, Enter/Espaco clica. Sem ativar nada antes, sem app novo, sem conflito com Play Store. -->
-<button id="korvilMousePrimeiro175" type="button" autofocus style="position:fixed;left:12px;top:12px;z-index:2147483647;font:800 22px system-ui,sans-serif;color:#001018;background:#00e5ff;border:4px solid #fff;border-radius:16px;padding:16px 22px;cursor:pointer;box-shadow:0 0 24px #00e5ff">🖱 MOUSE ATIVO — setas movem · Enter/Espaço clica</button>
-<div id="korvilMascara175" style="position:fixed;left:12px;top:86px;z-index:2147483646;font:800 18px system-ui,sans-serif;color:#fff;background:#063a5c;border:2px solid #00e5ff;border-radius:14px;padding:13px 16px">KORVIL v175 · máscara interna · <span id="korvilMascaraStatus175">v175 · interno</span></div>
-<script id="korvil-mouse-v175-js">
+<!-- KORVIL v176 CASCATA PRIMEIRO + MOUSE JUNTO: botao grande ja focado ao abrir, cursor visivel na hora, setas do teclado movem, Enter/Espaco clica. Sem ativar nada antes, sem app novo, sem conflito com Play Store. -->
+<button id="korvilMousePrimeiro176" type="button" style="position:fixed;right:12px;top:12px;z-index:2147483647;font:800 22px system-ui,sans-serif;color:#001018;background:#00e5ff;border:4px solid #fff;border-radius:16px;padding:16px 22px;cursor:pointer;box-shadow:0 0 24px #00e5ff">🖱 MOUSE ATIVO — setas movem · Enter/Espaço clica</button>
+<div id="korvilMascara176" style="position:fixed;right:12px;top:86px;z-index:2147483646;font:800 18px system-ui,sans-serif;color:#fff;background:#063a5c;border:2px solid #00e5ff;border-radius:14px;padding:13px 16px">KORVIL v176 · máscara interna · <span id="korvilMascaraStatus176">v176 · interno</span></div>
+<script id="korvil-mouse-v176-js">
 (function(){
- if(window.__korvilMouse175)return;window.__korvilMouse175=1;
- var btn=document.getElementById('korvilMousePrimeiro175');
+ if(window.__korvilMouse176)return;window.__korvilMouse176=1;
+ var btn=document.getElementById('korvilMousePrimeiro176');
  var c=document.getElementById('korvilCursor');
- if(!c){c=document.createElement('div');c.id='korvilCursor175';c.textContent='➤';c.style.cssText='position:fixed;left:50%;top:40%;z-index:2147483647;font-size:44px;color:#00e5ff;text-shadow:0 0 12px #00e5ff;pointer-events:none;transform:rotate(90deg)';document.body.appendChild(c);}
+ if(!c){c=document.createElement('div');c.id='korvilCursor176';c.textContent='➤';c.style.cssText='position:fixed;left:50%;top:40%;z-index:2147483647;font-size:44px;color:#00e5ff;text-shadow:0 0 12px #00e5ff;pointer-events:none;transform:rotate(90deg)';document.body.appendChild(c);}
  var x=Math.round(innerWidth/2),y=Math.round(innerHeight*0.4);
  function desenha(){c.style.left=x+'px';c.style.top=y+'px';c.style.display='block';}
  function clicavel(el){while(el&&el!==document.body){if(el.matches&&el.matches('a,button,input,select,textarea,[tabindex],[onclick],[role="button"]'))return el;el=el.parentElement;}return null;}
  function sob(){return clicavel(document.elementFromPoint(x,y));}
  function foca(el){if(el&&el.focus)try{el.focus({preventScroll:true});}catch(e){el.focus();}}
  if(btn){btn.onclick=function(){btn.textContent='🖱 MOUSE ATIVO — setas movem · Enter/Espaço clica';desenha();foca(btn);};}
- function focarPrimeiro(){if(btn&&document.activeElement!==btn)foca(btn);desenha();}
+ function focarPrimeiro(){desenha();}
  focarPrimeiro();setTimeout(focarPrimeiro,300);setTimeout(focarPrimeiro,900);
  addEventListener('keydown',function(e){
   var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||''))return;
@@ -455,24 +455,24 @@ setTimeout(function(){try{b.focus()}catch(e){}},300);})();</script>
    var alvo=sob()||clicavel(document.activeElement)||btn;
    if(alvo){e.preventDefault();e.stopImmediatePropagation();foca(alvo);alvo.click();}}
  },true);
- /* Forca pagina nova: limpa caches/SW velhos e recarrega uma vez com v175. */
+ /* Forca pagina nova: limpa caches/SW velhos e recarrega uma vez com v176. */
  try{
-  if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v175')<0)caches.delete(k);});});
+  if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v176')<0)caches.delete(k);});});
   if('serviceWorker' in navigator){
    navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});
    var recarregou=false;
-   navigator.serviceWorker.addEventListener('controllerchange',function(){if(recarregou)return;recarregou=true;if(!/[?&]v=175/.test(location.search))location.replace(location.pathname+location.search+(location.search?'&':'?')+'v=175');});
+   navigator.serviceWorker.addEventListener('controllerchange',function(){if(recarregou)return;recarregou=true;if(!/[?&]v=176/.test(location.search))location.replace(location.pathname+location.search+(location.search?'&':'?')+'v=176');});
   }
  }catch(e){}
  desenha();
 })();
 </script>
 
-<script id="korvil-mascara-v175-js">
+<script id="korvil-mascara-v176-js">
 (function(){
- if(window.__korvilMascara175)return;window.__korvilMascara175=1;
- var V=175,MAN='https://korvil-app.github.io/korvil-app/versoes/atualizacao.json';
- var st=document.getElementById('korvilMascaraStatus175');
+ if(window.__korvilMascara176)return;window.__korvilMascara176=1;
+ var V=176,MAN='https://korvil-app.github.io/korvil-app/versoes/atualizacao.json';
+ var st=document.getElementById('korvilMascaraStatus176');
  function diz(t){if(st)st.textContent=t;}
  function conferir(){
   if(document.hidden)return;
@@ -487,7 +487,7 @@ setTimeout(function(){try{b.focus()}catch(e){}},300);})();</script>
    }else diz('v'+V+' · atualizado');
   }).catch(function(){diz('v'+V+' · interno');});
  }
- try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v175')<0)caches.delete(k);});});
+ try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v176')<0)caches.delete(k);});});
  if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});}catch(e){}
  conferir();setInterval(conferir,60000);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)conferir();});
