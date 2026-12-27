@@ -308,8 +308,8 @@ msgChat('Ômega','Central pronta. Fale ou escreva chamando uma IA pelo nome, sem
 })();
 </script>
 
-<!-- Mouse virtual KORVIL: setas movem o cursor grande, Enter/Espaco clica onde ele esta. -->
-<style id="korvil-mouse-virtual-css">
+<!-- Mouse KORVIL v170: visivel/ativo ao abrir; setas do controle/teclado movem; OK/Enter clica. -->
+<style id="korvil-mouse-v170-css">
 #korvilCursor{display:block;position:fixed;left:50%;top:40%;width:42px;height:42px;margin:-4px 0 0 -4px;z-index:2147483647;pointer-events:none;filter:drop-shadow(0 0 8px #00e5ff)}
 #korvilCursor:before{content:"";position:absolute;inset:0;background:#00e5ff;clip-path:polygon(0 0,0 78%,24% 58%,38% 96%,54% 88%,40% 52%,72% 52%)}
 #korvilCursor:after{content:"";position:absolute;left:3px;top:3px;width:30px;height:30px;background:#062a3a;clip-path:polygon(0 0,0 78%,24% 58%,38% 96%,54% 88%,40% 52%,72% 52%)}
@@ -317,41 +317,35 @@ msgChat('Ômega','Central pronta. Fale ou escreva chamando uma IA pelo nome, sem
 a:focus,button:focus,input:focus,select:focus,textarea:focus,[tabindex]:focus{outline:4px solid #00e5ff!important;outline-offset:3px!important;box-shadow:0 0 18px #00e5ff!important}
 </style>
 <div id="korvilCursor" aria-hidden="true"></div>
-<div id="korvilCursorDica">Mouse KORVIL: setas movem · Enter clica</div>
-<script id="korvil-mouse-virtual-js">
+<div id="korvilCursorDica">Mouse KORVIL: setas movem · OK clica</div>
+<script id="korvil-mouse-v170-js">
 (function(){
- var c=document.getElementById('korvilCursor'), dica=document.getElementById('korvilCursorDica'); if(!c) return;
- var x=Math.round(innerWidth/2), y=Math.round(innerHeight*0.4), modo='teclado';
- function desenha(){c.style.left=x+'px';c.style.top=y+'px';}
- function mostra(m){modo=m;c.style.display='block';if(dica){dica.style.display='block';dica.textContent=m==='mouse'?'Mouse reconhecido · clique direto':(m==='touch'?'Mouse KORVIL ativo · toque move':'Mouse KORVIL: setas movem · Enter clica');}desenha();}
- // Mouse ja visivel e ativo ao abrir, sem escolher botao. Reconhecimento automatico:
- // touch no celular, mouse no computador, setas/teclado na Box.
- var toque=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
- var mouseFino=window.matchMedia&&matchMedia('(pointer:fine) and (hover:hover)').matches;
- if(toque&&!mouseFino)mostra('touch'); else if(mouseFino)mostra('mouse'); else mostra('teclado');
- addEventListener('pointerdown',function(e){x=e.clientX;y=e.clientY;mostra(e.pointerType==='touch'?'touch':'mouse');},true);
- addEventListener('pointermove',function(e){if(e.pointerType!=='touch')return;x=e.clientX;y=e.clientY;mostra('touch');},true);
- addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;if(modo!=='mouse')mostra('mouse');desenha();},true);
+ if(window.__korvilMouse170)return; window.__korvilMouse170=1;
+ var c=document.getElementById('korvilCursor'),dica=document.getElementById('korvilCursorDica'); if(!c)return;
+ var x=Math.round(innerWidth/2),y=Math.round(innerHeight*0.4),moveu=false;
+ function desenha(){c.style.left=x+'px';c.style.top=y+'px';c.style.display='block';if(dica)dica.style.display='block';}
+ function clicavel(el){while(el&&el!==document.body&&el!==document.documentElement){if(el.matches&&el.matches('a,button,input,select,textarea,[tabindex],[onclick],[role="button"]'))return el;el=el.parentElement;}return null;}
+ function sobCursor(){return clicavel(document.elementFromPoint(x,y));}
+ function foca(el){if(el&&el.focus){try{el.focus({preventScroll:true});}catch(e){try{el.focus();}catch(_){}}}}
+ addEventListener('pointerdown',function(e){x=e.clientX;y=e.clientY;moveu=true;desenha();},true);
+ addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;desenha();},true);
  function digitando(e){var t=e.target;return t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);}
  addEventListener('keydown',function(e){
-  if(digitando(e)) return;
-  var passo=e.shiftKey?90:38, k=e.key;
-  if(k==='ArrowLeft'||k==='ArrowRight'||k==='ArrowUp'||k==='ArrowDown'){
-   e.preventDefault(); if(modo!=='teclado')mostra('teclado');
-   if(k==='ArrowLeft')x-=passo; if(k==='ArrowRight')x+=passo;
-   if(k==='ArrowUp')y-=passo; if(k==='ArrowDown')y+=passo;
-   x=Math.max(0,Math.min(innerWidth-8,x)); y=Math.max(0,Math.min(innerHeight-8,y));
-   if(y<70)scrollBy(0,-120); if(y>innerHeight-80)scrollBy(0,120);
-   desenha();
-   var el=document.elementFromPoint(x,y);
-   if(el&&el.focus&&(el.tagName==='A'||el.tagName==='BUTTON'||el.tagName==='INPUT'||el.tagName==='SELECT'||el.tagName==='TEXTAREA')){try{el.focus({preventScroll:true});}catch(_){}}
-  }else if((k==='Enter'||k===' ')&&modo==='teclado'){
-   var alvo=document.elementFromPoint(x,y);
-   if(alvo&&alvo!==document.body&&alvo!==document.documentElement){
-    e.preventDefault();
-    if(alvo.focus){try{alvo.focus({preventScroll:true});}catch(_){}}
-    alvo.click();
-   }
+  if(digitando(e))return;
+  var k=e.key||'',kc=e.keyCode||e.which||0;
+  var dir=(k==='ArrowLeft'||kc===37||kc===21)?'L':(k==='ArrowRight'||kc===39||kc===22)?'R':(k==='ArrowUp'||kc===38||kc===19)?'U':(k==='ArrowDown'||kc===40||kc===20)?'D':null;
+  if(dir){
+   e.preventDefault();e.stopPropagation();
+   var passo=e.repeat?96:(e.shiftKey?90:48);
+   if(dir==='L')x-=passo;if(dir==='R')x+=passo;if(dir==='U')y-=passo;if(dir==='D')y+=passo;
+   x=Math.max(0,Math.min(innerWidth-8,x));y=Math.max(0,Math.min(innerHeight-8,y));moveu=true;
+   if(y<70)scrollBy(0,-140);if(y>innerHeight-80)scrollBy(0,140);
+   desenha();foca(sobCursor());return;
+  }
+  if(k==='Enter'||k==='NumpadEnter'||kc===13||kc===23||kc===66){
+   var focado=clicavel(document.activeElement);
+   var alvo=moveu?(sobCursor()||focado):(focado||sobCursor());
+   if(alvo){e.preventDefault();e.stopPropagation();foca(alvo);alvo.click();}
   }
  },true);
  addEventListener('resize',function(){x=Math.min(x,innerWidth-8);y=Math.min(y,innerHeight-8);desenha();});
@@ -360,9 +354,24 @@ a:focus,button:focus,input:focus,select:focus,textarea:focus,[tabindex]:focus{ou
 </script>
 <style>#abrirKorvil169{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483647;background:#00e5ff;color:#001018;font:700 28px system-ui;padding:22px 44px;border:0;border-radius:18px;box-shadow:0 0 24px #00e5ff;cursor:pointer}#abrirKorvil169:focus{outline:4px solid #fff}</style>
 <button id="abrirKorvil169" autofocus>▶ Abrir KORVIL</button>
-<script>(function(){var U='https://korvil-app.github.io/korvil-app/versoes/index.html?box=169';var b=document.getElementById('abrirKorvil169');
-try{if(!localStorage.getItem('korvil:ativacao:v1')){localStorage.setItem('korvil:ativacao:v1',JSON.stringify({tudo:true,quando:Date.now()}));}}catch(e){}
-function abrir(){location.href=U}b.addEventListener('click',abrir);
-document.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.keyCode===13||e.keyCode===23||e.keyCode===66){if(document.activeElement===b||!document.activeElement||document.activeElement===document.body){e.preventDefault();abrir();}}});
+<script>(function(){var U='https://korvil-app.github.io/korvil-app/versoes/index.html?box=170';var b=document.getElementById('abrirKorvil169');
+function ler(){try{return JSON.parse(localStorage.getItem('korvil:ativacao:v1')||'{}')}catch(e){return{}}}
+function gravar(v){try{localStorage.setItem('korvil:ativacao:v1',JSON.stringify(v))}catch(e){}}
+function estado(id,st){var v=ler();v[id]={estado:st,quando:new Date().toISOString()};gravar(v);}
+function jaTentou(id){var v=ler();return !!(v[id]&&v[id].estado);}
+function pedir(id,fn){if(jaTentou(id))return Promise.resolve();return fn().then(function(){estado(id,'concedido')}).catch(function(){estado(id,'negado')});}
+function midia(tipo){return function(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return Promise.reject(new Error('sem'));var o={};o[tipo]=true;return navigator.mediaDevices.getUserMedia(o).then(function(st){st.getTracks().forEach(function(t){t.stop()});});};}
+var ativando=null;
+function cascata(){if(ativando)return ativando;
+ ativando=pedir('microfone',midia('audio'))
+  .then(function(){return pedir('camera',midia('video'));})
+  .then(function(){return pedir('notificacoes',function(){if(!('Notification' in window))return Promise.reject(new Error('sem'));if(Notification.permission==='granted')return Promise.resolve();if(Notification.permission==='denied')return Promise.reject(new Error('negado'));return Notification.requestPermission().then(function(p){if(p!=='granted')throw new Error(p);});});})
+  .then(function(){var v=ler();v.tudo=true;v.quando=Date.now();gravar(v);});
+ return ativando;}
+// Ja concedido antes: registra sem pedir de novo. Faltando: pede em cascata no primeiro OK/clique (gesto que o aparelho exige), uma vez so.
+if(navigator.permissions&&navigator.permissions.query){['microphone','camera'].forEach(function(n){try{navigator.permissions.query({name:n}).then(function(p){if(p.state==='granted')estado(n==='microphone'?'microfone':'camera','concedido');}).catch(function(){});}catch(e){}});}
+var abrindo=false;
+function abrir(){if(abrindo)return;abrindo=true;cascata().then(function(){location.href=U;},function(){location.href=U;});}
+b.addEventListener('click',abrir);
 setTimeout(function(){try{b.focus()}catch(e){}},300);})();</script>
 </body></html>
