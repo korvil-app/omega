@@ -357,8 +357,8 @@ a:focus,button:focus,input:focus,select:focus,textarea:focus,[tabindex]:focus{ou
 #abrirKorvil169{background:#00e5ff;color:#001018;box-shadow:0 0 24px #00e5ff}
 #baixarKorvil171{background:#762ed0;color:#fff;box-shadow:0 0 24px #762ed0}
 #korvilBox171 button:focus,#korvilBox171 a:focus{outline:4px solid #fff}</style>
-<div id="korvilBox171"><button id="abrirKorvil169" autofocus>▶ Abrir KORVIL no navegador</button><a id="baixarKorvil171" href="https://korvil-app.github.io/korvil-app/versoes/setup/?instalar=1&amp;box=171">⬇ Baixar / instalar por cima</a></div>
-<script>(function(){var U='https://korvil-app.github.io/korvil-app/versoes/index.html?box=171';var b=document.getElementById('abrirKorvil169');
+<div id="korvilBox171"><button id="abrirKorvil169" autofocus>▶ Abrir KORVIL no navegador</button><a id="baixarKorvil171" href="https://korvil-app.github.io/korvil-app/versoes/setup/?instalar=1&amp;box=172">⬇ Baixar / instalar por cima</a></div>
+<script>(function(){var U='https://korvil-app.github.io/korvil-app/versoes/index.html?box=172';var b=document.getElementById('abrirKorvil169');
 function ler(){try{return JSON.parse(localStorage.getItem('korvil:ativacao:v1')||'{}')}catch(e){return{}}}
 function gravar(v){try{localStorage.setItem('korvil:ativacao:v1',JSON.stringify(v))}catch(e){}}
 function estado(id,st){var v=ler();v[id]={estado:st,quando:new Date().toISOString()};gravar(v);}
@@ -378,4 +378,46 @@ var abrindo=false;
 function abrir(){if(abrindo)return;abrindo=true;cascata().then(function(){location.href=U;},function(){location.href=U;});}
 b.addEventListener('click',abrir);
 setTimeout(function(){try{b.focus()}catch(e){}},300);})();</script>
+
+<script>
+/* v172: permissoes nativas da Box em cascata. Um OK abre direto a tela nativa; o que ja foi aberto fica salvo e nao pede de novo. */
+(function(){
+ if(window.__korvilPermNativas)return;window.__korvilPermNativas=true;
+ var naBox=/[?&]box=/.test(location.search)||/apps-ias/.test(location.pathname);
+ if(!naBox)return;
+ var CH='korvil:ativacao-nativa:v1';
+ function ler(){try{return JSON.parse(localStorage.getItem(CH)||'{}')}catch(e){return{}}}
+ function gravar(v){try{localStorage.setItem(CH,JSON.stringify(v))}catch(e){}}
+ var itens=[
+  {id:'acessibilidade',rotulo:'♿ 1 · Acessibilidade — ativar o mouse',intent:'intent://settings#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end'},
+  {id:'sobrepor',rotulo:'🪟 2 · Aparecer sobre outros apps',intent:'intent://settings#Intent;action=android.settings.action.MANAGE_OVERLAY_PERMISSION;end'},
+  {id:'instalar',rotulo:'⬇ 3 · Instalar aplicativos desconhecidos',intent:'intent://settings#Intent;action=android.settings.MANAGE_UNKNOWN_APP_SOURCES;end'}
+ ];
+ var caixa=document.createElement('div');
+ caixa.id='korvilPermNativas';
+ caixa.style.cssText='position:fixed;left:12px;bottom:92px;z-index:99999;display:flex;flex-direction:column;gap:8px;max-width:min(92vw,430px)';
+ function pintar(){
+  var v=ler();caixa.innerHTML='';
+  var prox=null;
+  itens.forEach(function(it){
+   var feito=!!(v[it.id]&&v[it.id].estado);
+   if(!feito&&!prox)prox=it.id;
+   var b=document.createElement('button');b.type='button';
+   b.textContent=feito?('✓ '+it.rotulo+' — já aberto'):it.rotulo;
+   b.style.cssText='font:700 17px system-ui,sans-serif;color:#fff;background:'+(feito?'#123524':'#063a5c')+';border:2px solid '+(feito?'#2e7d52':'#22d3ee')+';border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.55)';
+   b.onclick=function(){var vv=ler();vv[it.id]={estado:'aberto',quando:new Date().toISOString()};gravar(vv);pintar();location.href=it.intent;};
+   caixa.appendChild(b);
+  });
+  var tudo=document.createElement('button');tudo.type='button';
+  tudo.textContent=prox?'⚙ Ativar tudo em cascata (um após o outro)':'✓ Permissões da Box já abertas';
+  tudo.style.cssText='font:800 18px system-ui,sans-serif;color:#001018;background:#22d3ee;border:0;border-radius:14px;padding:15px 16px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.55)';
+  tudo.onclick=function(){if(!prox)return;var it=itens.filter(function(x){return x.id===prox})[0];var vv=ler();vv[it.id]={estado:'aberto',quando:new Date().toISOString()};gravar(vv);pintar();location.href=it.intent;};
+  caixa.insertBefore(tudo,caixa.firstChild);
+  caixa.dataset.proximo=prox||'';
+ }
+ pintar();document.body.appendChild(caixa);
+ /* Voltou da tela nativa: ja foca o proximo da cascata, sem pedir de novo o que foi aberto. */
+ document.addEventListener('visibilitychange',function(){if(document.hidden)return;pintar();var p=caixa.dataset.proximo;if(p){var bs=caixa.querySelectorAll('button');if(bs[0])bs[0].focus();}});
+})();
+</script>
 </body></html>
