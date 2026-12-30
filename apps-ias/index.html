@@ -493,24 +493,4 @@ setTimeout(function(){try{var t=document.getElementById('korvilAtivarTudo176');i
  document.addEventListener('visibilitychange',function(){if(!document.hidden)conferir();});
 })();
 </script>
-<script>
-/* Escrituário (TV Box): Configurações especiais — Vozes das IAs.
-   A função mora só na K-ONVERSA; aqui fica só a entrada, que abre a
-   telinha dela dentro desta tela ao abrir o app já instalado, sem
-   pendrive, sem baixar/instalar nada e sem APK novo. */
-(function(){
-  if(window.__korvilVozesTvBox)return; window.__korvilVozesTvBox=true;
-  var b=document.createElement('button'); b.type='button'; b.id='korvilVozesTvBox';
-  b.textContent='Escrituário — Vozes das IAs · modelo de voz';
-  b.style.cssText='position:fixed;right:12px;top:12px;z-index:99998;border:2px solid #00e5ff;background:#02182e;color:#eef4ff;border-radius:999px;padding:12px 18px;font:700 16px system-ui;cursor:pointer';
-  b.onclick=function(){
-    var t=document.createElement('div');
-    t.style.cssText='position:fixed;inset:0;z-index:99999;background:#050b14;display:flex;flex-direction:column';
-    t.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:2px solid #00e5ff;color:#eef4ff;font:700 16px system-ui"><button type="button" id="korvilVozesTvBoxVoltar" style="border:1px solid #00e5ff;background:#02182e;color:#eef4ff;border-radius:999px;padding:10px 16px;font:700 15px system-ui">Voltar</button><span>Escrituário — Configurações especiais · Vozes das IAs</span></div><iframe title="Vozes das IAs — K-ONVERSA" src="https://korvil-app.github.io/konversa/vozes/vozes-das-ias/?v=194" style="flex:1;width:100%;border:0;background:#050b14"></iframe>';
-    document.body.appendChild(t);
-    t.querySelector('#korvilVozesTvBoxVoltar').onclick=function(){t.remove();};
-  };
-  document.body.appendChild(b);
-})();
-</script>
 </body></html>
