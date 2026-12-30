@@ -1,0 +1,53 @@
+{
+  "celular": {
+    "nome": "Qwen3-0.6B",
+    "id": "Qwen/Qwen3-0.6B",
+    "url": "https://huggingface.co/Qwen/Qwen3-0.6B",
+    "licenca": "Apache-2.0",
+    "uso": "cerebro leve no aparelho, quantizado Q4, adaptador do Alfa por cima"
+  },
+  "pc": {
+    "nome": "Qwen3-4B",
+    "id": "Qwen/Qwen3-4B",
+    "url": "https://huggingface.co/Qwen/Qwen3-4B",
+    "licenca": "Apache-2.0",
+    "uso": "cerebro maior no PC e treino LoRA/QLoRA do adaptador"
+  },
+  "motor": [
+    {
+      "nome": "llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "licenca": "MIT"
+    },
+    {
+      "nome": "WebLLM",
+      "url": "https://github.com/mlc-ai/web-llm",
+      "licenca": "Apache-2.0"
+    },
+    {
+      "nome": "Transformers.js",
+      "url": "https://github.com/huggingface/transformers.js",
+      "licenca": "Apache-2.0"
+    }
+  ],
+  "treino": [
+    {
+      "nome": "Unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "licenca": "Apache-2.0"
+    },
+    {
+      "nome": "PEFT",
+      "url": "https://github.com/huggingface/peft",
+      "licenca": "Apache-2.0"
+    },
+    {
+      "nome": "TRL",
+      "url": "https://github.com/huggingface/trl",
+      "licenca": "Apache-2.0"
+    }
+  ],
+  "ativacaoAutomatica": "baixar os pesos base uma vez no aparelho/PC, conferir o hash do arquivo baixado, guardar no cofre do aparelho e carregar sozinho ao abrir, com o adaptador de pesos do Alfa por cima; nenhum codigo de ativacao para digitar",
+  "hashPesosBase": null,
+  "notaHash": "hash se confere do arquivo baixado no aparelho; nao inventar hash aqui"
+}

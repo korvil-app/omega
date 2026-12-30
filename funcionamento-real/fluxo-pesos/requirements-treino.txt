@@ -1,0 +1,11 @@
+# Treino neural do cerebro do Alfa (PC/Actions com GPU ou CPU forte).
+# No celular nao instala isto: la roda o aprendizado leve do fluxo.
+torch
+transformers
+peft
+trl
+datasets
+accelerate
+bitsandbytes; sys_platform == "linux"
+# Opcional, acelera muito em GPU NVIDIA:
+# unsloth

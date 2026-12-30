@@ -1,0 +1,1501 @@
+{
+  "versao": "2026-12-30.1",
+  "geradoEm": "2026-12-30T18:17:04.219690+00:00",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "mentalidade": [
+    "um dono por funcao, sem duplicar funcao, todas funcionando ao mesmo tempo combinadas",
+    "nunca apagar nem substituir versoes antigas; versao nova entra como arquivo novo",
+    "baixar arquivo completo e copiar codigo completo sempre visiveis, nunca travado",
+    "auto-save de tudo, sem botao de salvar",
+    "chaves e tokens so no cofre do aparelho, nunca em codigo, repo, download ou copia",
+    "nao mudar nada que KORVIL nao mandou mudar",
+    "so chamar de real o que foi testado; teste no aparelho dele e a prova",
+    "aprender com cada uso, ideia nova e correcao, atualizando indice, treino e pesos",
+    "nomes falados sem ponto nem traco: Kai, KBD, KOR, Sok, Kod"
+  ],
+  "repos": {
+    "alfa": {
+      "ia": "ALFA",
+      "funcao": "cerebro, memoria, fonte, backup e laboratorio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "laboratorio/renderizador.html",
+        "prompt-master/",
+        "cerebro/",
+        "funcionamento-real/"
+      ]
+    },
+    "kai": {
+      "ia": "K-A.I",
+      "funcao": "pensamento, ideias e prompts, zero voz",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "prompt-master/index.html",
+        "funcionamento-real/"
+      ]
+    },
+    "kbd": {
+      "ia": "K-B.D",
+      "funcao": "logica, dados e codigo em todas as linguagens, incluindo K-O.D",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/logica/",
+        "funcionamento-real/"
+      ]
+    },
+    "kor": {
+      "ia": "K-O.R",
+      "funcao": "cameras, imagens, visual e construcao",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "konversa": {
+      "ia": "K-ONVERSA",
+      "funcao": "toda voz, conversa, mensagens e pronuncia",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "index.html (dicionario de pronuncia)",
+        "funcionamento-real/"
+      ]
+    },
+    "keditor": {
+      "ia": "K-EDITOR",
+      "funcao": "imagem e video",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sok": {
+      "ia": "S.O.K",
+      "funcao": "sistema operacional, controla tudo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "forja": {
+      "ia": "FORJA",
+      "funcao": "gera, cria, constroi e instala",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "k-onvertor/",
+        "funcionamento-real/"
+      ]
+    },
+    "omega": {
+      "ia": "OMEGA",
+      "funcao": "executa e conclui",
+      "arquivos": 103,
+      "bytes": 96907,
+      "pastas": {
+        "funcionamento-real": 103
+      },
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sistemak": {
+      "ia": "SISTEMA K",
+      "funcao": "documentos e servicos",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "ktp": {
+      "ia": "K-TP",
+      "funcao": "treinamento personalizado e treina as IAs",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/treinamento/",
+        "funcionamento-real/"
+      ]
+    },
+    "kafortunado": {
+      "ia": "K-AFORTUNADO",
+      "funcao": "financas e empreendedorismo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kalma": {
+      "ia": "K-ALMA",
+      "funcao": "saude e beleza",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kloja": {
+      "ia": "K.L",
+      "funcao": "so vende, a loja",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "komfome": {
+      "ia": "K-OMFOME",
+      "funcao": "so comida",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "klone": {
+      "ia": "K-LONE",
+      "funcao": "clona e recria personalizado, sem plagio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kod": {
+      "ia": "K-O.D",
+      "funcao": "linguagem propria KORVIL",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "linguagem/",
+        "funcionamento-real/"
+      ]
+    }
+  },
+  "arquivos": [
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/README.md",
+      "tamanho": 286,
+      "sha": "6fd826596307836233980fb1c42a1bf3095de96b",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/buscador-importador.js",
+      "tamanho": 246,
+      "sha": "623de4046ab63e968c5a826f664c0232631e21a6",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/buscador-importador.py",
+      "tamanho": 787,
+      "sha": "be783a6a77a7325e9a3f4f73a5c2c5e689d5ecc6",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/compactacao.js",
+      "tamanho": 237,
+      "sha": "26e9c058fb61a097287f6cc7376ad23758b883bd",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/corretor-identificador.js",
+      "tamanho": 309,
+      "sha": "3455f69b1eda437fc5993fc07e3b5ea066878988",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/index.html",
+      "tamanho": 3694,
+      "sha": "088ea923c0b1ece45b02ef34e7629c4ddb397b25",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/konector.js",
+      "tamanho": 201,
+      "sha": "c7c5f04ad104e18b23043a93fa21559a02c86893",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/manifesto.json",
+      "tamanho": 1461,
+      "sha": "afce1033a02e4a107316be3507933a04302640a6",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/nucleo.js",
+      "tamanho": 2493,
+      "sha": "062922e2975e8f71d764b2da73f7327e1cab81f6",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/confirmar-acao-sensivel.js",
+      "tamanho": 689,
+      "sha": "33129a7f45fca976336982a0ad7c692921a3d762",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/confirmar-acao-sensivel.py",
+      "tamanho": 426,
+      "sha": "8e3da4e02610f964e60bfa51a222669debf55388",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/confirmar-acao-sensivel.schema.json",
+      "tamanho": 193,
+      "sha": "dc1e42f526361e713100c22a17ab03d7a7480d5b",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/executar-passos.js",
+      "tamanho": 649,
+      "sha": "bb9603e48d2a7f03642969bd6fc3ecf9a071e7e9",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/executar-passos.py",
+      "tamanho": 402,
+      "sha": "d92cff3e558ad83cda1a88ae2bed797cabac964a",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/executar-passos.schema.json",
+      "tamanho": 185,
+      "sha": "5f123f2f9f8fd6e20090439a71ee52308a6a3fec",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/executar-tarefa.js",
+      "tamanho": 649,
+      "sha": "393b3049e3c033d313c82d03c25966f92f2b69e1",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/executar-tarefa.py",
+      "tamanho": 402,
+      "sha": "e75aa5e22a43402a581b3b6b1f40b2ec6b4d7237",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/executar-tarefa.schema.json",
+      "tamanho": 185,
+      "sha": "7db9dee2322c37d2afdec81fcd8b92b81471c90c",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/parar-execucao.js",
+      "tamanho": 644,
+      "sha": "4397112e5632df4e59111532dc206691f736fe37",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/parar-execucao.py",
+      "tamanho": 399,
+      "sha": "727e24b2539d69c74dcbf4c9c9f2e29b194847ba",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/parar-execucao.schema.json",
+      "tamanho": 184,
+      "sha": "484a952326afc700c98ee577807ee6c6ef668c91",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/retomar-execucao.js",
+      "tamanho": 654,
+      "sha": "c44865ac7034b2a37b4b7a0cac07767fbd0e1f45",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/retomar-execucao.py",
+      "tamanho": 405,
+      "sha": "1dbaa4b187a1ad4322964c2066473d60a426119d",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/executar/retomar-execucao.schema.json",
+      "tamanho": 186,
+      "sha": "bc0b54b836fab7a8f8291dec5fb1117e23a24241",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/avisar-korvil.js",
+      "tamanho": 639,
+      "sha": "153d8dce02feabfeb84cebf54e498ebb68bd26a3",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/avisar-korvil.py",
+      "tamanho": 396,
+      "sha": "3d6f16d388d2f05a421ed9669179aa3844076b58",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/avisar-korvil.schema.json",
+      "tamanho": 183,
+      "sha": "5b7d7b2fb5dbd26aa93afa6071a144973fbf594a",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/concluir-tarefa.js",
+      "tamanho": 649,
+      "sha": "7a4025ef3b1e7987366af667a6848806ad649e02",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/concluir-tarefa.py",
+      "tamanho": 402,
+      "sha": "b87d2a05e3d9085ecd027f9a38f9a15c68dc3261",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/concluir-tarefa.schema.json",
+      "tamanho": 185,
+      "sha": "3ca4c06aff073f9b3b6400a5edea67de027aaf6b",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/entregar-resultado.js",
+      "tamanho": 664,
+      "sha": "bf86b5e71772e45dd2aff448c4518c578199556d",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/entregar-resultado.py",
+      "tamanho": 411,
+      "sha": "f01166ff1d94811f914976e84c3096af39280ec5",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/entregar-resultado.schema.json",
+      "tamanho": 188,
+      "sha": "d8d67e00774472131032d345004eb716a42a4448",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/guardar-no-alfa.js",
+      "tamanho": 649,
+      "sha": "335c98f6a767f4e631bff7c5ce84e4766b312fd6",
+      "dona": "alfa",
+      "combinadas": [
+        "omega"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/guardar-no-alfa.py",
+      "tamanho": 402,
+      "sha": "71b850a91204f970637eab541c13d18f74a2a4c7",
+      "dona": "alfa",
+      "combinadas": [
+        "omega"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/guardar-no-alfa.schema.json",
+      "tamanho": 185,
+      "sha": "eb7e8e8dae6b999a35d528433d491cfde536a07a",
+      "dona": "alfa",
+      "combinadas": [
+        "omega"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/liberar-clientes.js",
+      "tamanho": 654,
+      "sha": "e71e2d467f007484f0ef7e95627260757e6f398d",
+      "dona": "omega",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/liberar-clientes.py",
+      "tamanho": 405,
+      "sha": "85210e9a457acb68949dee23c6ea6d23f6652cce",
+      "dona": "omega",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/concluir/liberar-clientes.schema.json",
+      "tamanho": 186,
+      "sha": "9a0ff07a3537bcb20464cddf31e272327106cd63",
+      "dona": "omega",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/agendar-rotina.js",
+      "tamanho": 648,
+      "sha": "f8a46effe09802b33be36c702d765957d4b165b5",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/agendar-rotina.py",
+      "tamanho": 401,
+      "sha": "af0450652c624d56f9b59314ecc51304b4d6aba3",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/agendar-rotina.schema.json",
+      "tamanho": 185,
+      "sha": "e2d757549fa93c413fd7044f6f2e6dbecb4f5401",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/automatizar-android.js",
+      "tamanho": 673,
+      "sha": "ae64d0038217b89d21663fca5dfd160292fa6734",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/automatizar-android.py",
+      "tamanho": 416,
+      "sha": "245e32cc88402fe6395f3ffea0395e71d698392d",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/automatizar-android.schema.json",
+      "tamanho": 190,
+      "sha": "950e0c9ec139f86ed021081b4d8efc34b224c4ed",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/automatizar-navegador.js",
+      "tamanho": 683,
+      "sha": "9cc045b3fa5bfdbaa542a014c3de626465b2831e",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/automatizar-navegador.py",
+      "tamanho": 422,
+      "sha": "f5625772824da5db869e74d52c317f6dcf8f0300",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/automatizar-navegador.schema.json",
+      "tamanho": 192,
+      "sha": "a9b10d8688523ace175dbdb9e6f10ae02b58191f",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/automatizar-pc.js",
+      "tamanho": 648,
+      "sha": "09a5f7b9ec2dcbbabd2a194500d76f2dce0e3649",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/automatizar-pc.py",
+      "tamanho": 401,
+      "sha": "9aff061ad0da9ede35d1703a8dda166c7b65ede5",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/automatizar-pc.schema.json",
+      "tamanho": 185,
+      "sha": "c4c1d336a478625c541c5d67271823c49ac7afcc",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/vigiar-evento.js",
+      "tamanho": 643,
+      "sha": "fad2f2b769e557ddc8eabb63a4fdcd2ebe91854b",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/vigiar-evento.py",
+      "tamanho": 398,
+      "sha": "18c0a63ef48de5373cca1d4085befe31110247cb",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/automacao/vigiar-evento.schema.json",
+      "tamanho": 184,
+      "sha": "c2ecd64d878fca7841a7bf6c3b8c1ff91f27ab1e",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/desfazer.js",
+      "tamanho": 618,
+      "sha": "fefc47a2cbfbe0316ca07fbca08291e07f026d75",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/desfazer.py",
+      "tamanho": 383,
+      "sha": "069ea8743de6af38bba3c80b5d0074c3b2a19a88",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/desfazer.schema.json",
+      "tamanho": 179,
+      "sha": "90d234779cba31fb7fb9561a904e8c454d20bd24",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/limite-passos.js",
+      "tamanho": 643,
+      "sha": "a67db394e925fd96a00ecd6a168abc2d52a20b3a",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/limite-passos.py",
+      "tamanho": 398,
+      "sha": "54f229e58340a39d25352f2e051f9b1a1eb30f18",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/limite-passos.schema.json",
+      "tamanho": 184,
+      "sha": "78188ef047e4293a40e2ff3cea816ff36c2d271c",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/pedir-confirmacao.js",
+      "tamanho": 663,
+      "sha": "759f2443c0c6122859c5084a75f625f0d863b18e",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/pedir-confirmacao.py",
+      "tamanho": 410,
+      "sha": "d99760a597e72d9813b30941f96d630aa7ec59a6",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/pedir-confirmacao.schema.json",
+      "tamanho": 188,
+      "sha": "ad187c12e946a347dcaba5f2514263fb163c617e",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/proteger-segredos.js",
+      "tamanho": 663,
+      "sha": "9f9c20a1b4001fe008706c4acf1a1d24e721626e",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/proteger-segredos.py",
+      "tamanho": 410,
+      "sha": "363de5d425795017801edb8e4cf7f0fae31b9718",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/proteger-segredos.schema.json",
+      "tamanho": 188,
+      "sha": "3f4d66a116dd517a361153e643d9c2790666699f",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/registro-execucao.js",
+      "tamanho": 663,
+      "sha": "c99f744777d73336e76951c95d229b66689fda62",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/registro-execucao.py",
+      "tamanho": 410,
+      "sha": "b4928cae6648c35ca04ee8ab73d8a23017abfc93",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/modulos/seguranca/registro-execucao.schema.json",
+      "tamanho": 188,
+      "sha": "692bf69729622520b7327dd535518c85bf605a1a",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/automacao-agendar-rotina.md",
+      "tamanho": 163,
+      "sha": "baadbf143c09579e47bd8dd7f9218f636bb30e4b",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/automacao-automatizar-android.md",
+      "tamanho": 173,
+      "sha": "46a5b65046021fcea402ed7b3dd7e272f8e68500",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/automacao-automatizar-navegador.md",
+      "tamanho": 177,
+      "sha": "97e118a3bc5795ff26cd980256e89c9ff5c44576",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/automacao-automatizar-pc.md",
+      "tamanho": 163,
+      "sha": "bdc9ef28788d817a4f97a869df81966eef8b7821",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/automacao-vigiar-evento.md",
+      "tamanho": 161,
+      "sha": "e536bfddf3f817817ff2e36a0d16bc6928f69d6c",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/concluir-avisar-korvil.md",
+      "tamanho": 161,
+      "sha": "23156a14c24a4347bbea49ef31d0e52e665df901",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/concluir-concluir-tarefa.md",
+      "tamanho": 165,
+      "sha": "023080e4ea8494ab79a0fa9cf8339a9f405cc603",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/concluir-entregar-resultado.md",
+      "tamanho": 171,
+      "sha": "a40282c6016b0585d83c8b98ce3033e3682b6265",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/concluir-guardar-no-alfa.md",
+      "tamanho": 165,
+      "sha": "5bbb301c10fd2b9431cbb83ce29460224c56d2fd",
+      "dona": "alfa",
+      "combinadas": [
+        "omega"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/concluir-liberar-clientes.md",
+      "tamanho": 167,
+      "sha": "d20915e6d09d718f4079dc24c9090c8cbe47d524",
+      "dona": "omega",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/executar-confirmar-acao-sensivel.md",
+      "tamanho": 181,
+      "sha": "2c000bdea648857568972c9616707b952855fe17",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/executar-executar-passos.md",
+      "tamanho": 165,
+      "sha": "ba6f6c47f4fe66c66fa5962d410a6d01e236d5d2",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/executar-executar-tarefa.md",
+      "tamanho": 165,
+      "sha": "dde45fd568f0e5cf00abf8d3e25bcbaa2dc1e90e",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/executar-parar-execucao.md",
+      "tamanho": 163,
+      "sha": "c2731e5b338d36582e5929febbd8377a3114540d",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/executar-retomar-execucao.md",
+      "tamanho": 167,
+      "sha": "5404672dd039e263690d12c05d1a09c9bbd5610d",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/seguranca-desfazer.md",
+      "tamanho": 151,
+      "sha": "52a1c6c9e7c9fc8cbafd4d3de547f467614dd967",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/seguranca-limite-passos.md",
+      "tamanho": 161,
+      "sha": "9ca91bcf34c404bb20ecacaeff794fad9bbac0ed",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/seguranca-pedir-confirmacao.md",
+      "tamanho": 169,
+      "sha": "38a2ce87a7af0b17248abc4c6cd5cb8dbd21c8bc",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/seguranca-proteger-segredos.md",
+      "tamanho": 169,
+      "sha": "ff1dfd0e766d2727d293664d79c0c33c2eb81d57",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/testes/seguranca-registro-execucao.md",
+      "tamanho": 169,
+      "sha": "4cf5fe6f6b2f394f73326e14b67998df69a88857",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/README.md",
+      "tamanho": 833,
+      "sha": "0b98ee74d8a501283ab32873678db23c7aebc143",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.js",
+      "tamanho": 1503,
+      "sha": "d8872329be8f417d48420ac08ae3e45d090de627",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.py",
+      "tamanho": 934,
+      "sha": "f4020ad7a6a91c4adf7f46bde01719dbae5350ee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.js",
+      "tamanho": 1212,
+      "sha": "51bb1e1e50281fc4ef37bde36dc9f1ce2ebd0386",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.py",
+      "tamanho": 1078,
+      "sha": "eab2cae7d43f0273fc9a8974208535e4c3b7a6d5",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/index.html",
+      "tamanho": 12920,
+      "sha": "de4570a5f1fcedadcca2245f383b3f09b043bab8",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/indice-criacoes.json",
+      "tamanho": 3618,
+      "sha": "a74e6c3bc06791ff8a68b6487985b00339db4db0",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/kod-konector-tempo-real.js",
+      "tamanho": 1843,
+      "sha": "8f178bf4f87b2cb549715c3bbb5a67d0396cf1ec",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-aprendizado.json",
+      "tamanho": 4812,
+      "sha": "b5b79fb5b9035680548fe9b2d7a7f16283833f9a",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-reconhecimento.json",
+      "tamanho": 2420,
+      "sha": "6ad717f3c0f5ecaa6416b1d8fd96e858d1b2137e",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.js",
+      "tamanho": 12644,
+      "sha": "960c82799a115a70aefd55c7166808e98478bc3a",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.json",
+      "tamanho": 12624,
+      "sha": "7104adf49a6c86d5290b95fa6ea72bc943692f30",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/teste-reconhecimento.mjs",
+      "tamanho": 570,
+      "sha": "2d146d226b6619bd897ab5c36cddc15fe2fc9cc8",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "mjs",
+      "conteudoLido": false
+    },
+    {
+      "repo": "omega",
+      "caminho": "funcionamento-real/reconhecimento-geral/treinamento-da-ia.json",
+      "tamanho": 1949,
+      "sha": "ac3ba5804ed56ffba4106a0342db844f68839c2d",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    }
+  ],
+  "funcoes": [],
+  "criacoes": [
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "laboratorio/renderizador.html"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "prompt-master/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "cerebro/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "prompt-master/index.html"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "versoes/interna/logica/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kor",
+      "dona": "kor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "index.html (dicionario de pronuncia)"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "keditor",
+      "dona": "keditor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sok",
+      "dona": "sok",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "k-onvertor/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "omega",
+      "dona": "omega",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sistemak",
+      "dona": "sistemak",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "versoes/interna/treinamento/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kafortunado",
+      "dona": "kafortunado",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kalma",
+      "dona": "kalma",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kloja",
+      "dona": "kloja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "komfome",
+      "dona": "komfome",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "klone",
+      "dona": "klone",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "linguagem/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "funcionamento-real/"
+    }
+  ],
+  "resumo": {
+    "repositorios": 17,
+    "arquivos": 103,
+    "funcoes": 0,
+    "criacoes": 26,
+    "conteudosLidos": 0
+  },
+  "nota": "Indice inicial gerado do que ja e conhecido deste repositorio e das criacoes das 17 IAs. Ao abrir a pagina, o indexador le a arvore real dos 17 repositorios e atualiza este entendimento automaticamente."
+}

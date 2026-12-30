@@ -1,0 +1,52 @@
+# Exemplo pronto: copie para .github/workflows/fluxo-pesos.yml no repo alfa ou ktp
+# para ativar. Ele indexa os 17 repos, gera treino e pesos de memoria sozinho e,
+# quando KORVIL mandar (workflow_dispatch com treinar=true), roda o LoRA/QLoRA.
+name: KORVIL fluxo dos pesos
+on:
+  workflow_dispatch:
+    inputs:
+      treinar:
+        description: "Rodar treino neural LoRA/QLoRA (pesado)"
+        type: boolean
+        default: false
+      aparelho:
+        description: "celular (Qwen3-0.6B) ou pc (Qwen3-4B)"
+        type: choice
+        options: [celular, pc]
+        default: celular
+  schedule:
+    - cron: "0 6 * * 1"
+permissions:
+  contents: read
+jobs:
+  fluxo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Indexar os 17, gerar treino e pesos de memoria
+        working-directory: funcionamento-real/fluxo-pesos
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 indexador-repositorios.py --saida indice-korvil.json
+          python3 gerador-treino.py --indice indice-korvil.json --saida treino-korvil.jsonl
+          python3 pesos-memoria.py --indice indice-korvil.json --saida pesos-memoria-alfa.json
+          python3 treino-lora.py --dry-run --dados treino-korvil.jsonl --aparelho ${{ inputs.aparelho || 'celular' }}
+      - name: Treino neural LoRA/QLoRA (so quando mandar)
+        if: ${{ inputs.treinar }}
+        working-directory: funcionamento-real/fluxo-pesos
+        run: |
+          pip install -r requirements-treino.txt
+          python3 treino-lora.py --dados treino-korvil.jsonl --aparelho ${{ inputs.aparelho }} --saida adaptador-alfa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: korvil-fluxo-pesos
+          path: |
+            funcionamento-real/fluxo-pesos/indice-korvil.json
+            funcionamento-real/fluxo-pesos/treino-korvil.jsonl
+            funcionamento-real/fluxo-pesos/pesos-memoria-alfa.json
+            funcionamento-real/fluxo-pesos/adaptador-alfa
+          if-no-files-found: ignore

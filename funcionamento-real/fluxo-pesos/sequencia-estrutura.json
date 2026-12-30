@@ -1,0 +1,106 @@
+{
+  "sequenciaEstrutura": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "controle": "S.O.K controla e distribui tudo, sempre",
+  "voz": "K-ONVERSA e a voz de todas",
+  "treinador": "K-TP treina todas, incluindo o cerebro do Alfa",
+  "ligacao": "K-O.D com konector ligando os 17 em tempo real",
+  "simultaneo": "a sequencia e a ordem do fluxo, mas todas funcionam ao mesmo tempo combinadas",
+  "combinacoesPossiveisPorIdeia": 65536,
+  "ias": [
+    {
+      "id": "alfa",
+      "nome": "ALFA",
+      "funcao": "cerebro, memoria, fonte, backup e laboratorio"
+    },
+    {
+      "id": "kai",
+      "nome": "K-A.I",
+      "funcao": "pensamento, ideias e prompts, zero voz"
+    },
+    {
+      "id": "kbd",
+      "nome": "K-B.D",
+      "funcao": "logica, dados e codigo em todas as linguagens, incluindo K-O.D"
+    },
+    {
+      "id": "kor",
+      "nome": "K-O.R",
+      "funcao": "cameras, imagens, visual e construcao"
+    },
+    {
+      "id": "konversa",
+      "nome": "K-ONVERSA",
+      "funcao": "toda voz, conversa, mensagens e pronuncia"
+    },
+    {
+      "id": "keditor",
+      "nome": "K-EDITOR",
+      "funcao": "imagem e video"
+    },
+    {
+      "id": "sok",
+      "nome": "S.O.K",
+      "funcao": "sistema operacional, controla tudo"
+    },
+    {
+      "id": "forja",
+      "nome": "FORJA",
+      "funcao": "gera, cria, constroi e instala"
+    },
+    {
+      "id": "omega",
+      "nome": "OMEGA",
+      "funcao": "executa e conclui"
+    },
+    {
+      "id": "sistemak",
+      "nome": "SISTEMA K",
+      "funcao": "documentos e servicos"
+    },
+    {
+      "id": "ktp",
+      "nome": "K-TP",
+      "funcao": "treinamento personalizado e treina as IAs"
+    },
+    {
+      "id": "kafortunado",
+      "nome": "K-AFORTUNADO",
+      "funcao": "financas e empreendedorismo"
+    },
+    {
+      "id": "kalma",
+      "nome": "K-ALMA",
+      "funcao": "saude e beleza"
+    },
+    {
+      "id": "kloja",
+      "nome": "K.L",
+      "funcao": "so vende, a loja"
+    },
+    {
+      "id": "komfome",
+      "nome": "K-OMFOME",
+      "funcao": "so comida"
+    },
+    {
+      "id": "klone",
+      "nome": "K-LONE",
+      "funcao": "clona e recria personalizado, sem plagio"
+    },
+    {
+      "id": "kod",
+      "nome": "K-O.D",
+      "funcao": "linguagem propria KORVIL"
+    }
+  ]
+}
