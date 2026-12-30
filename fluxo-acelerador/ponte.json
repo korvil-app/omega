@@ -1,0 +1,8 @@
+{
+ "ponte": "fluxo-acelerador",
+ "dona_do_fluxo": "korvil-app/apocalipse/fluxo-acelerador/",
+ "conector": "K-ONECTOR/KOD Conector",
+ "funcao_desta_ia": "Refinar/organizar/executar: retry, rollback por reversao de commit, avisar so quando terminar.",
+ "sem_duplicar": true,
+ "sem_segredo_no_repo": true
+}
