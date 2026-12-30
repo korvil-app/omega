@@ -1,0 +1,206 @@
+{
+ "versao": "copia-total-v1-2026-12-30",
+ "comando_k_onector": "K-ONECTOR:copia-total:sincronizar",
+ "regra": "Mesma cópia replicada em todos os lugares, interligada, sem conflito: mexeu em uma, mexe em todas, sempre iguais, última versão atual.",
+ "donos": {
+  "copia": "K-LONE cria (clones)",
+  "atualizacao": "ESCRITUARIO atualiza/envia em cascata",
+  "cofre_desbloqueio_confere": "ARMAGEDOM",
+  "teste": "K-TP testa",
+  "motor_teste": "K-OSMOS",
+  "prompts": "GENESIS (só nele)",
+  "codigo": "K-O.D",
+  "comando": "K-ONECTOR"
+ },
+ "repositorios": [
+  "korvil-app",
+  "kalma",
+  "kafortunado",
+  "ktp",
+  "sistemak",
+  "genesis",
+  "kod",
+  "kuantus",
+  "sok",
+  "alfa",
+  "klone",
+  "kor",
+  "kbd",
+  "konversa",
+  "armageddon",
+  "forja",
+  "komfome",
+  "kai",
+  "keditor",
+  "apocalipse",
+  "omega",
+  "kloja",
+  "kl"
+ ],
+ "itens": [
+  {
+   "nome": "KORVIL",
+   "corpo": "DNA",
+   "funcao": "Todas juntas",
+   "cor": "#a855f7"
+  },
+  {
+   "nome": "K-ALMA",
+   "corpo": "T",
+   "funcao": "Saúde & Bem-estar Holístico",
+   "cor": "#ffffff"
+  },
+  {
+   "nome": "K-AFORTUNADO",
+   "corpo": "G",
+   "funcao": "Empreendedorismo & Finanças",
+   "cor": "#808080"
+  },
+  {
+   "nome": "K-TP",
+   "corpo": "A",
+   "funcao": "Treinamento de tudo",
+   "cor": "#3b82f6"
+  },
+  {
+   "nome": "SISTEMA K",
+   "corpo": "C",
+   "funcao": "Serviços Gerais & Profissionais",
+   "cor": "#00ffff"
+  },
+  {
+   "nome": "GENESIS",
+   "corpo": "Espírito",
+   "funcao": "Criação",
+   "cor": "#facc15"
+  },
+  {
+   "nome": "K-O.D",
+   "corpo": "Língua",
+   "funcao": "Linguagem",
+   "cor": "#22c55e"
+  },
+  {
+   "nome": "K-ONECTOR",
+   "corpo": "Conexões",
+   "funcao": "Todas com todas",
+   "cor": "#06b6d4"
+  },
+  {
+   "nome": "ESTRUTUARIO",
+   "corpo": "Esqueleto",
+   "funcao": "Ambiente e estrutura",
+   "cor": "#e2e8f0"
+  },
+  {
+   "nome": "K-UANTUS",
+   "corpo": "Sangue",
+   "funcao": "Fluxo",
+   "cor": "#ef4444"
+  },
+  {
+   "nome": "S.O.K",
+   "corpo": "Corpo completo",
+   "funcao": "Sistema operacional",
+   "cor": "#8b5cf6"
+  },
+  {
+   "nome": "ALFA",
+   "corpo": "Cabeça",
+   "funcao": "Cérebro e memória",
+   "cor": "#f97316"
+  },
+  {
+   "nome": "K-LONE",
+   "corpo": "Ouvidos",
+   "funcao": "Clonar tudo",
+   "cor": "#e5e7eb"
+  },
+  {
+   "nome": "K-O.R",
+   "corpo": "Olhos",
+   "funcao": "Visão",
+   "cor": "#38bdf8"
+  },
+  {
+   "nome": "K-B.D",
+   "corpo": "Nariz",
+   "funcao": "Engenheiro",
+   "cor": "#84cc16"
+  },
+  {
+   "nome": "K-ONVERSA",
+   "corpo": "Boca e voz",
+   "funcao": "Voz e conversa",
+   "cor": "#ec4899"
+  },
+  {
+   "nome": "ARMAGEDOM",
+   "corpo": "Coração",
+   "funcao": "Vigia e alertas",
+   "cor": "#dc2626"
+  },
+  {
+   "nome": "FORJA",
+   "corpo": "Núcleo",
+   "funcao": "Máquina geradora",
+   "cor": "#f97316"
+  },
+  {
+   "nome": "K-OMFOME",
+   "corpo": "Estômago",
+   "funcao": "Comida e nutrição",
+   "cor": "#eab308"
+  },
+  {
+   "nome": "K-A.I",
+   "corpo": "Braços",
+   "funcao": "Arquiteto",
+   "cor": "#a855f7"
+  },
+  {
+   "nome": "K-EDITOR",
+   "corpo": "Mãos",
+   "funcao": "Edição visual e escrita",
+   "cor": "#14b8a6"
+  },
+  {
+   "nome": "ESCRITUARIO",
+   "corpo": "Dedos",
+   "funcao": "Livro A-Z, histórico e calendário",
+   "cor": "#f59e0b"
+  },
+  {
+   "nome": "APOCALIPSE",
+   "corpo": "Pernas",
+   "funcao": "Movimentar e acelerar",
+   "cor": "#991b1b"
+  },
+  {
+   "nome": "OMEGA",
+   "corpo": "Pés",
+   "funcao": "Finalizar",
+   "cor": "#6366f1"
+  },
+  {
+   "nome": "K.L",
+   "corpo": "Armadura",
+   "funcao": "Loja e vendas",
+   "cor": "#762ed0"
+  },
+  {
+   "nome": "K-ARA",
+   "corpo": "Corpo com armadura",
+   "funcao": "Armadura interna",
+   "cor": "#111827"
+  },
+  {
+   "nome": "K-OSMOS",
+   "corpo": "Servidor híbrido",
+   "funcao": "Navegador + servidor, motor",
+   "cor": "#0ea5e9"
+  }
+ ],
+ "biblioteca": "ESCRITUARIO livro A-Z (sem duplicar)",
+ "pendrive": "depois, não agora"
+}
