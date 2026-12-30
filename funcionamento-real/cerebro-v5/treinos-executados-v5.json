@@ -1,0 +1,29 @@
+{
+ "versao": "alfa-cerebro-v5",
+ "base": "loop-mestre-v4: 13312 arquivos, 14473 exemplos, heldout 0.7571, fala-executa 9/10 (camera errou)",
+ "unicos_apos_dedupe": 12416,
+ "ambiguos_descartados": 133,
+ "treino": 10744,
+ "teste": 1848,
+ "heldout_limpo_v5": 0.928,
+ "heldout_ok": "1715/1848",
+ "heldout_por_fonte": {
+  "conceitos-260": "34/36=0.9444",
+  "conteudo-repo": "1674/1801=0.9295",
+  "v2-anterior": "7/11=0.6364"
+ },
+ "ciclos_5_splits_retreinando": [
+  0.928,
+  0.9253,
+  0.9237,
+  0.9221,
+  0.928
+ ],
+ "fala_executa": "10/10",
+ "camera_corrigida_k_or": true,
+ "tempo_s": 23.42,
+ "metodo": "Complement Naive Bayes palavra+bigram, sem vazamento de nome da dona, dedupe copias identicas/ambiguas fora, augmentacao dos conceitos so no treino. Embeddings/modelo forte: manifesto online Qwen4/MiniLM, sem baixar para ele (nao executado nesta metrica).",
+ "nota_escala_10": 9.28,
+ "pesos_podado_kb": 655,
+ "heldout_podado": 0.9253
+}

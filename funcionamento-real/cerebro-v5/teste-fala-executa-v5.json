@@ -1,0 +1,95 @@
+{
+ "acerto": "10/10",
+ "evidencia": [
+  {
+   "fala": "treina a memoria do alfa agora",
+   "dona": "k-tp",
+   "esperada": "k-tp",
+   "confianca": 0.000152,
+   "executou": "EXECUTADO por k-tp: treina a memoria do alfa agora",
+   "hash": "3b818b9fb7cddcd8",
+   "escrituario_postou": "ESCRITUARIO posta no repo da dona k-tp"
+  },
+  {
+   "fala": "cria um prompt para essa ideia",
+   "dona": "genesis",
+   "esperada": "genesis",
+   "confianca": 0.000203,
+   "executou": "EXECUTADO por genesis: cria um prompt para essa ideia",
+   "hash": "5fbed1b6a90ad412",
+   "escrituario_postou": "ESCRITUARIO posta no repo da dona genesis"
+  },
+  {
+   "fala": "faz o codigo dessa funcao",
+   "dona": "k-od",
+   "esperada": "k-od",
+   "confianca": 0.000153,
+   "executou": "EXECUTADO por k-od: faz o codigo dessa funcao",
+   "hash": "9cb081632bd4e4cf",
+   "escrituario_postou": "ESCRITUARIO posta no repo da dona k-od"
+  },
+  {
+   "fala": "abre a camera e escaneia",
+   "dona": "k-or",
+   "esperada": "k-or",
+   "confianca": 0.00016,
+   "executou": "EXECUTADO por k-or: abre a camera e escaneia",
+   "hash": "e78c708c7b678806",
+   "escrituario_postou": "ESCRITUARIO posta no repo da dona k-or"
+  },
+  {
+   "fala": "fala isso em voz alta para mim",
+   "dona": "k-onversa",
+   "esperada": "k-onversa",
+   "confianca": 0.000215,
+   "executou": "EXECUTADO por k-onversa: fala isso em voz alta para mim",
+   "hash": "cefebb953ece60ca",
+   "escrituario_postou": "ESCRITUARIO posta no repo da dona k-onversa"
+  },
+  {
+   "fala": "posta isso nos repositorios no lugar certo",
+   "dona": "escrituario",
+   "esperada": "escrituario",
+   "confianca": 0.000246,
+   "executou": "EXECUTADO por escrituario: posta isso nos repositorios no lugar certo",
+   "hash": "7cc454fed0cc4985",
+   "escrituario_postou": "ESCRITUARIO posta no repo da dona escrituario"
+  },
+  {
+   "fala": "navega na internet e abre o site",
+   "dona": "cosmos",
+   "esperada": "cosmos",
+   "confianca": 0.000242,
+   "executou": "EXECUTADO por cosmos: navega na internet e abre o site",
+   "hash": "c2fe14a612aec250",
+   "escrituario_postou": "ESCRITUARIO posta no repo da dona cosmos"
+  },
+  {
+   "fala": "clona essa pagina inteira",
+   "dona": "k-lone",
+   "esperada": "k-lone",
+   "confianca": 0.000134,
+   "executou": "EXECUTADO por k-lone: clona essa pagina inteira",
+   "hash": "63438b97f6d97fb8",
+   "escrituario_postou": "ESCRITUARIO posta no repo da dona k-lone"
+  },
+  {
+   "fala": "guarda no cofre com senha",
+   "dona": "armagedom",
+   "esperada": "armagedom",
+   "confianca": 0.000169,
+   "executou": "EXECUTADO por armagedom: guarda no cofre com senha",
+   "hash": "7d4ba115dce29c43",
+   "escrituario_postou": "ESCRITUARIO posta no repo da dona armagedom"
+  },
+  {
+   "fala": "o que voce lembra de tudo isso",
+   "dona": "alfa",
+   "esperada": "alfa",
+   "confianca": 0.000211,
+   "executou": "EXECUTADO por alfa: o que voce lembra de tudo isso",
+   "hash": "90a8ef99a1bcc557",
+   "escrituario_postou": "ESCRITUARIO posta no repo da dona alfa"
+  }
+ ]
+}

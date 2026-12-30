@@ -1,0 +1,12 @@
+{
+ "versao": "cerebro-v5",
+ "heldout": 0.928,
+ "nota_10": 9.28,
+ "fala_executa": "10/10",
+ "camera": "k-or corrigida",
+ "comando": "K-ONECTOR:cerebro-v5:sincronizar",
+ "dona_pesos": "alfa",
+ "modelo_forte_online": "Qwen4-35B-A3B Apache-2.0 via API/nuvem, sem baixar para ele; endpoint/chave do cofre ainda nao ligados",
+ "widget_tela_inicial": "nao confirmado no aparelho: depende do app instalado atualizar por cima e do widget nativo ser colocado/atualizado no celular dele",
+ "app_instalado": "atualizacao por cima sem desinstalar depende dele abrir/atualizar no aparelho; nao confirmado aqui"
+}
