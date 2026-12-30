@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OMEGA — Funcionamento Real</title><style>body{background:#05010d;color:#eee;font-family:system-ui;margin:0;padding:20px}h1{color:#c084fc}a{color:#22d3ee}button{background:#7c3aed;color:#fff;border:0;border-radius:10px;padding:12px 16px;margin:4px;font-size:16px}textarea{width:100%;background:#120826;color:#fff;border:1px solid #7c3aed;border-radius:10px;padding:12px;box-sizing:border-box}pre{white-space:pre-wrap;background:#0d0520;padding:12px;border-radius:10px}</style></head><body>
+<h1>⚡ OMEGA — Funcionamento Real</h1><p>executar e concluir. Todas as IAs combinadas, um dono por função, ativação automática ao abrir. Entender, conversar, viver e falar.</p>
+<button onclick="baixar()">⬇ Baixar arquivo completo</button><button onclick="copiar()">📋 Copiar código completo</button><button onclick="estado()">🔌 Estado do aparelho</button><button onclick="falar()">🔊 Falar</button>
+<h2>Testar agora</h2><textarea id="entrada" rows="3">entender conversar viver falar</textarea>
+<button onclick="testar()">▶ Executar função desta IA</button><button onclick="compactar()">🗜 Compactar sem perda e provar</button><button onclick="buscar()">🔎 Buscar código aberto no GitHub</button>
+<pre id="saida">ligando automático...</pre><h2>Peças de código aberto com licença</h2><ul><li><a href="https://github.com/microsoft/playwright">Playwright</a> — Apache-2.0 — executar passos</li><li><a href="https://github.com/browser-use/browser-use">browser-use</a> — MIT — explorar supervisionado</li><li><a href="https://github.com/appium/appium">Appium</a> — Apache-2.0 — Android pelo PC</li></ul><h2>Funções desta IA</h2><ul><li><b>executar</b>: executar-tarefa, executar-passos, confirmar-acao-sensivel, parar-execucao, retomar-execucao</li><li><b>concluir</b>: concluir-tarefa, entregar-resultado, avisar-korvil, guardar-no-alfa, liberar-clientes</li><li><b>automacao</b>: automatizar-navegador, automatizar-pc, automatizar-android, agendar-rotina, vigiar-evento</li><li><b>seguranca</b>: limite-passos, registro-execucao, desfazer, proteger-segredos, pedir-confirmacao</li></ul>
+<script type="module">
+import {estadoAparelho,corrigirTexto,compactarSemPerda,descompactarProvar,buscarGithubAberto} from "./nucleo.js";
+const saida=document.getElementById("saida");
+window.estado=()=>saida.textContent=JSON.stringify(estadoAparelho(),null,2);
+window.testar=()=>saida.textContent="OMEGA entendeu: "+corrigirTexto(document.getElementById("entrada").value)+"\nFunção: executar e concluir";
+window.falar=()=>{const u=new SpeechSynthesisUtterance("OMEGA funcionando. "+document.getElementById("entrada").value);u.lang="pt-BR";speechSynthesis.speak(u)};
+window.compactar=async()=>{const t=document.getElementById("entrada").value.repeat(20);const c=await compactarSemPerda(t);const p=await descompactarProvar(c.pacote);saida.textContent=JSON.stringify({formato:c.formato,original:c.original,compactado:c.bytes,voltouIgual:p.igual},null,2)};
+window.buscar=async()=>{try{saida.textContent=JSON.stringify(await buscarGithubAberto("executar e concluir"),null,2)}catch(e){saida.textContent="GitHub: "+e.message}};
+window.baixar=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"}));a.download="omega-funcionamento-real.html";a.click()};
+window.copiar=async()=>{await navigator.clipboard.writeText("<!DOCTYPE html>"+document.documentElement.outerHTML);saida.textContent="Código completo copiado."};
+estado();
+</script></body></html>

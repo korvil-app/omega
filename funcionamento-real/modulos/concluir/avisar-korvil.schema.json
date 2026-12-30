@@ -1,0 +1,12 @@
+{
+  "funcao": "avisar-korvil",
+  "categoria": "concluir",
+  "dona": "OMEGA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

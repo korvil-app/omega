@@ -1,0 +1,12 @@
+{
+  "funcao": "agendar-rotina",
+  "categoria": "automacao",
+  "dona": "OMEGA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

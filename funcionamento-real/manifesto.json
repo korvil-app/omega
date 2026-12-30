@@ -1,0 +1,65 @@
+{
+  "ia": "OMEGA",
+  "repo": "korvil-app/omega",
+  "funcao": "executar e concluir",
+  "versao": "2026-12-30.1",
+  "ativacao": "automatica ao abrir",
+  "pecas": [
+    {
+      "nome": "Playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "licenca": "Apache-2.0",
+      "uso": "executar passos"
+    },
+    {
+      "nome": "browser-use",
+      "url": "https://github.com/browser-use/browser-use",
+      "licenca": "MIT",
+      "uso": "explorar supervisionado"
+    },
+    {
+      "nome": "Appium",
+      "url": "https://github.com/appium/appium",
+      "licenca": "Apache-2.0",
+      "uso": "Android pelo PC"
+    }
+  ],
+  "categorias": {
+    "executar": [
+      "executar-tarefa",
+      "executar-passos",
+      "confirmar-acao-sensivel",
+      "parar-execucao",
+      "retomar-execucao"
+    ],
+    "concluir": [
+      "concluir-tarefa",
+      "entregar-resultado",
+      "avisar-korvil",
+      "guardar-no-alfa",
+      "liberar-clientes"
+    ],
+    "automacao": [
+      "automatizar-navegador",
+      "automatizar-pc",
+      "automatizar-android",
+      "agendar-rotina",
+      "vigiar-evento"
+    ],
+    "seguranca": [
+      "limite-passos",
+      "registro-execucao",
+      "desfazer",
+      "proteger-segredos",
+      "pedir-confirmacao"
+    ]
+  },
+  "regras": [
+    "um dono por funcao",
+    "sem apagar antigo",
+    "sem segredos",
+    "licenca respeitada",
+    "compactacao sem perda com hash",
+    "buscador confere licenca antes"
+  ]
+}

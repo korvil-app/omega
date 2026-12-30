@@ -1,0 +1,12 @@
+{
+  "funcao": "desfazer",
+  "categoria": "seguranca",
+  "dona": "OMEGA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

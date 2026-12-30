@@ -1,0 +1,12 @@
+{
+  "funcao": "confirmar-acao-sensivel",
+  "categoria": "executar",
+  "dona": "OMEGA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}
