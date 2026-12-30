@@ -1,0 +1,52 @@
+{
+  "repo": "korvil-app/omega",
+  "ia": "OMEGA",
+  "funcao": "executa e conclui",
+  "treinador": "K-TP (korvil-app/ktp) treinador de tudo, ligado a todas as IAs",
+  "oQueTreinar": [
+    "reconhecer ideias de KORVIL da funcao desta IA",
+    "combinar com as outras IAs sem duplicar funcao",
+    "aprender com correcoes dele",
+    "consultar memoria do Alfa antes de responder ou criar"
+  ],
+  "exemplosDeTreino": [
+    {
+      "ideia": "quero executar",
+      "dona": "omega"
+    },
+    {
+      "ideia": "quero finalizar",
+      "dona": "omega"
+    },
+    {
+      "ideia": "quero concluir",
+      "dona": "omega"
+    },
+    {
+      "ideia": "quero entregar",
+      "dona": "omega"
+    },
+    {
+      "ideia": "quero fazer funcionar",
+      "dona": "omega"
+    }
+  ],
+  "criacoesConhecidas": [
+    "funcionamento-real/"
+  ],
+  "regras": [
+    "um dono por funcao, sem duplicar funcao",
+    "nunca apagar nem substituir versoes antigas, versao nova entra como arquivo novo",
+    "baixar arquivo completo e copiar codigo completo sempre visiveis, nunca travado",
+    "auto-save de tudo, sem botao de salvar",
+    "chaves e tokens so no cofre do aparelho, nunca em codigo, repo publico, download ou copia",
+    "visual escuro neon cyberpunk holografico, preto e roxo com raios e ciano, organizado, cada IA com suas cores e logo",
+    "nomes falados nunca dizem ponto nem traco: K-A.I e Kai, K-B.D e KBD, K-O.R e KOR, S.O.K e Sok, K.L e KL/Korvil Loja, K-O.D e Kod",
+    "nao mudar nada que KORVIL nao mandou mudar",
+    "so chamar de real e funcionando o que foi testado, teste no aparelho dele e a prova",
+    "tudo junto de uma vez, nao so a ultima coisa nem em partes"
+  ],
+  "semDadosDeAlunosClientesNemSegredos": true,
+  "destinoDosExemplos": "fila de treino do K-TP -> pesos do cerebro do Alfa, fora do celular com GPU",
+  "honesto": "dados e estrutura de treino prontos; treino real de pesos depende de GPU fora do aparelho e do teste de KORVIL"
+}

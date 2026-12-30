@@ -1,0 +1,75 @@
+{
+  "repo": "korvil-app/omega",
+  "ia": "OMEGA",
+  "pecasAbertas": [
+    {
+      "nome": "Transformers.js",
+      "url": "https://github.com/huggingface/transformers.js",
+      "licenca": "Apache-2.0",
+      "uso": "entendimento/embeddings/visao/audio no navegador WebGPU/WASM",
+      "dona": "alfa"
+    },
+    {
+      "nome": "multilingual-e5-small",
+      "url": "https://huggingface.co/Xenova/multilingual-e5-small",
+      "licenca": "MIT",
+      "uso": "embeddings de ideias e criacoes para busca por sentido",
+      "dona": "alfa"
+    },
+    {
+      "nome": "Orama",
+      "url": "https://github.com/oramasearch/orama",
+      "licenca": "Apache-2.0",
+      "uso": "busca hibrida local da memoria e do indice de criacoes",
+      "dona": "alfa"
+    },
+    {
+      "nome": "MiniSearch",
+      "url": "https://github.com/lucaong/minisearch",
+      "licenca": "MIT",
+      "uso": "busca leve no navegador, tolerante a erro de digitacao",
+      "dona": "sok"
+    },
+    {
+      "nome": "Fuse.js",
+      "url": "https://github.com/krisk/Fuse",
+      "licenca": "Apache-2.0",
+      "uso": "reconhecimento aproximado de nomes e ideias faladas com erro",
+      "dona": "kai"
+    },
+    {
+      "nome": "spaCy",
+      "url": "https://github.com/explosion/spaCy",
+      "licenca": "MIT",
+      "uso": "entendimento de texto e intencao em Python",
+      "dona": "kai"
+    },
+    {
+      "nome": "lingua-rs",
+      "url": "https://github.com/pemistahl/lingua-rs",
+      "licenca": "Apache-2.0",
+      "uso": "identificar idioma do texto/fala",
+      "dona": "konversa"
+    },
+    {
+      "nome": "sqlite-vec",
+      "url": "https://github.com/asg017/sqlite-vec",
+      "licenca": "MIT/Apache-2.0",
+      "uso": "memoria vetorial local SQLite/WASM",
+      "dona": "alfa"
+    },
+    {
+      "nome": "Automerge",
+      "url": "https://github.com/automerge/automerge",
+      "licenca": "MIT",
+      "uso": "sincronizar memoria entre aparelho e PC sem perder nada",
+      "dona": "sok"
+    }
+  ],
+  "ligacoes": {
+    "promptMaster": "https://korvil-app.github.io/alfa/prompt-master/",
+    "corretorIdentificador": "../corretor-identificador.js",
+    "konector": "../konector.js"
+  },
+  "honesto": "Reconhecimento por mapa, regras e palavras-chave, ligado ao corretor-identificador. Entendimento total de verdade depende dos pesos do cerebro local baixados no aparelho, da memoria indexada completa e do teste de KORVIL no aparelho."
+}

@@ -1,0 +1,147 @@
+{
+  "alfa": {
+    "nome": "ALFA",
+    "repo": "korvil-app/alfa",
+    "pagina": "https://korvil-app.github.io/alfa/funcionamento-real/",
+    "criacoes": [
+      "laboratorio/renderizador.html",
+      "prompt-master/",
+      "cerebro/",
+      "funcionamento-real/"
+    ]
+  },
+  "kai": {
+    "nome": "K-A.I",
+    "repo": "korvil-app/kai",
+    "pagina": "https://korvil-app.github.io/kai/funcionamento-real/",
+    "criacoes": [
+      "prompt-master/index.html",
+      "funcionamento-real/"
+    ]
+  },
+  "kbd": {
+    "nome": "K-B.D",
+    "repo": "korvil-app/kbd",
+    "pagina": "https://korvil-app.github.io/kbd/funcionamento-real/",
+    "criacoes": [
+      "versoes/interna/logica/",
+      "funcionamento-real/"
+    ]
+  },
+  "kor": {
+    "nome": "K-O.R",
+    "repo": "korvil-app/kor",
+    "pagina": "https://korvil-app.github.io/kor/funcionamento-real/",
+    "criacoes": [
+      "funcionamento-real/"
+    ]
+  },
+  "konversa": {
+    "nome": "K-ONVERSA",
+    "repo": "korvil-app/konversa",
+    "pagina": "https://korvil-app.github.io/konversa/funcionamento-real/",
+    "criacoes": [
+      "index.html (dicionario de pronuncia)",
+      "funcionamento-real/"
+    ]
+  },
+  "keditor": {
+    "nome": "K-EDITOR",
+    "repo": "korvil-app/keditor",
+    "pagina": "https://korvil-app.github.io/keditor/funcionamento-real/",
+    "criacoes": [
+      "funcionamento-real/"
+    ]
+  },
+  "sok": {
+    "nome": "S.O.K",
+    "repo": "korvil-app/sok",
+    "pagina": "https://korvil-app.github.io/sok/funcionamento-real/",
+    "criacoes": [
+      "funcionamento-real/"
+    ]
+  },
+  "forja": {
+    "nome": "FORJA",
+    "repo": "korvil-app/forja",
+    "pagina": "https://korvil-app.github.io/forja/funcionamento-real/",
+    "criacoes": [
+      "k-onvertor/",
+      "funcionamento-real/"
+    ]
+  },
+  "omega": {
+    "nome": "OMEGA",
+    "repo": "korvil-app/omega",
+    "pagina": "https://korvil-app.github.io/omega/funcionamento-real/",
+    "criacoes": [
+      "funcionamento-real/"
+    ]
+  },
+  "sistemak": {
+    "nome": "SISTEMA K",
+    "repo": "korvil-app/sistemak",
+    "pagina": "https://korvil-app.github.io/sistemak/funcionamento-real/",
+    "criacoes": [
+      "funcionamento-real/"
+    ]
+  },
+  "ktp": {
+    "nome": "K-TP",
+    "repo": "korvil-app/ktp",
+    "pagina": "https://korvil-app.github.io/ktp/funcionamento-real/",
+    "criacoes": [
+      "versoes/interna/treinamento/",
+      "funcionamento-real/"
+    ]
+  },
+  "kafortunado": {
+    "nome": "K-AFORTUNADO",
+    "repo": "korvil-app/kafortunado",
+    "pagina": "https://korvil-app.github.io/kafortunado/funcionamento-real/",
+    "criacoes": [
+      "funcionamento-real/"
+    ]
+  },
+  "kalma": {
+    "nome": "K-ALMA",
+    "repo": "korvil-app/kalma",
+    "pagina": "https://korvil-app.github.io/kalma/funcionamento-real/",
+    "criacoes": [
+      "funcionamento-real/"
+    ]
+  },
+  "kloja": {
+    "nome": "K.L",
+    "repo": "korvil-app/kloja",
+    "pagina": "https://korvil-app.github.io/kloja/funcionamento-real/",
+    "criacoes": [
+      "funcionamento-real/"
+    ]
+  },
+  "komfome": {
+    "nome": "K-OMFOME",
+    "repo": "korvil-app/komfome",
+    "pagina": "https://korvil-app.github.io/komfome/funcionamento-real/",
+    "criacoes": [
+      "funcionamento-real/"
+    ]
+  },
+  "klone": {
+    "nome": "K-LONE",
+    "repo": "korvil-app/klone",
+    "pagina": "https://korvil-app.github.io/klone/funcionamento-real/",
+    "criacoes": [
+      "funcionamento-real/"
+    ]
+  },
+  "kod": {
+    "nome": "K-O.D",
+    "repo": "korvil-app/kod",
+    "pagina": "https://korvil-app.github.io/kod/funcionamento-real/",
+    "criacoes": [
+      "linguagem/",
+      "funcionamento-real/"
+    ]
+  }
+}

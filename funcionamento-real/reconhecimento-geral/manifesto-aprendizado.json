@@ -1,0 +1,193 @@
+{
+  "repo": "korvil-app/omega",
+  "foco": "cerebro do Alfa entendendo e aprendendo com todas as ideias de KORVIL",
+  "registroAutomaticoDeIdeias": true,
+  "memoriaConsultadaAntesDeResponderOuCriar": true,
+  "aprendizadoComCorrecoes": true,
+  "ligacao": "cerebro <-> K-O.D <-> konector <-> todas as IAs",
+  "pecasAbertas": [
+    {
+      "nome": "llama.cpp",
+      "linguagem": "C/C++",
+      "licenca": "MIT",
+      "uso": "motor do cerebro local GGUF Android/PC",
+      "dona": "alfa"
+    },
+    {
+      "nome": "WebLLM",
+      "linguagem": "TypeScript/WebGPU",
+      "licenca": "Apache-2.0",
+      "uso": "cerebro local no navegador",
+      "dona": "alfa"
+    },
+    {
+      "nome": "ExecuTorch",
+      "linguagem": "C++/Python",
+      "licenca": "BSD-3-Clause",
+      "uso": "modelo local no celular",
+      "dona": "alfa"
+    },
+    {
+      "nome": "ONNX Runtime",
+      "linguagem": "C++/Python/JS",
+      "licenca": "MIT",
+      "uso": "rodar modelos de entendimento/visao/voz no aparelho",
+      "dona": "alfa"
+    },
+    {
+      "nome": "Candle",
+      "linguagem": "Rust",
+      "licenca": "MIT/Apache-2.0",
+      "uso": "inferencia local em Rust",
+      "dona": "kbd"
+    },
+    {
+      "nome": "mistral.rs",
+      "linguagem": "Rust",
+      "licenca": "MIT",
+      "uso": "servir modelo local rapido",
+      "dona": "alfa"
+    },
+    {
+      "nome": "Ollama",
+      "linguagem": "Go",
+      "licenca": "MIT",
+      "uso": "modelo local no PC",
+      "dona": "alfa"
+    },
+    {
+      "nome": "tantivy",
+      "linguagem": "Rust",
+      "licenca": "MIT",
+      "uso": "busca de texto da memoria",
+      "dona": "sok"
+    },
+    {
+      "nome": "Bleve",
+      "linguagem": "Go",
+      "licenca": "Apache-2.0",
+      "uso": "busca/indexacao em Go",
+      "dona": "sok"
+    },
+    {
+      "nome": "Apache Lucene",
+      "linguagem": "Java",
+      "licenca": "Apache-2.0",
+      "uso": "busca e indice de criacoes",
+      "dona": "sistemak"
+    },
+    {
+      "nome": "hnswlib",
+      "linguagem": "C++",
+      "licenca": "Apache-2.0",
+      "uso": "busca vetorial rapida da memoria",
+      "dona": "alfa"
+    },
+    {
+      "nome": "FAISS",
+      "linguagem": "C++/Python",
+      "licenca": "MIT",
+      "uso": "similaridade de ideias/embeddings",
+      "dona": "alfa"
+    },
+    {
+      "nome": "Qdrant",
+      "linguagem": "Rust",
+      "licenca": "Apache-2.0",
+      "uso": "memoria vetorial",
+      "dona": "alfa"
+    },
+    {
+      "nome": "Chroma",
+      "linguagem": "Python/Rust",
+      "licenca": "Apache-2.0",
+      "uso": "memoria para agentes",
+      "dona": "kai"
+    },
+    {
+      "nome": "LlamaIndex",
+      "linguagem": "Python/TypeScript",
+      "licenca": "MIT",
+      "uso": "memoria e consulta antes de responder",
+      "dona": "kai"
+    },
+    {
+      "nome": "LangGraph",
+      "linguagem": "Python/TypeScript",
+      "licenca": "MIT",
+      "uso": "fluxo das IAs combinadas com estado",
+      "dona": "kai"
+    },
+    {
+      "nome": "Haystack",
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "uso": "entendimento e busca em documentos",
+      "dona": "sistemak"
+    },
+    {
+      "nome": "txtai",
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "uso": "embeddings, intencao e busca semantica",
+      "dona": "kai"
+    },
+    {
+      "nome": "sentence-transformers",
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "uso": "treinar embeddings das ideias dele",
+      "dona": "ktp"
+    },
+    {
+      "nome": "PEFT",
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "uso": "ajuste fino leve LoRA do cerebro",
+      "dona": "ktp"
+    },
+    {
+      "nome": "TRL",
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "uso": "treino com correcoes e preferencias dele",
+      "dona": "ktp"
+    },
+    {
+      "nome": "Unsloth",
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "uso": "treino rapido do cerebro fora do celular",
+      "dona": "ktp"
+    },
+    {
+      "nome": "whisper.cpp",
+      "linguagem": "C/C++",
+      "licenca": "MIT",
+      "uso": "ouvir a ideia falada offline",
+      "dona": "konversa"
+    },
+    {
+      "nome": "sherpa-onnx",
+      "linguagem": "C++/Kotlin",
+      "licenca": "Apache-2.0",
+      "uso": "voz local Android",
+      "dona": "konversa"
+    },
+    {
+      "nome": "Kokoro",
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "uso": "voz falando local",
+      "dona": "konversa"
+    },
+    {
+      "nome": "MediaPipe",
+      "linguagem": "C++/Kotlin/JS",
+      "licenca": "Apache-2.0",
+      "uso": "visao e gestos no aparelho",
+      "dona": "kor"
+    }
+  ],
+  "honesto": "estrutura de aprendizado pronta; entendimento total depende dos pesos do cerebro baixados no aparelho, da memoria indexada completa e do teste de KORVIL"
+}
