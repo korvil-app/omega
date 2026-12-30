@@ -1,0 +1,97 @@
+{
+ "teste": "fala -> intencao -> dona -> execucao -> ESCRITUARIO posta",
+ "acerto": "9/10",
+ "evidencia": [
+  {
+   "fala": "treina a memoria do alfa agora",
+   "dona": "k-tp",
+   "esperada": "k-tp",
+   "confianca": 3.3217,
+   "executou": "EXECUTADO por k-tp: treina a memoria do alfa agora",
+   "hash": "0d8b27c9745a2d7c",
+   "escrituario_postou": "registro local de postagem para repo da dona k-tp (postagem GitHub depende do card dele)"
+  },
+  {
+   "fala": "cria um prompt para essa ideia",
+   "dona": "genesis",
+   "esperada": "genesis",
+   "confianca": 1.2808,
+   "executou": "EXECUTADO por genesis: cria um prompt para essa ideia",
+   "hash": "63f23d3d368c250b",
+   "escrituario_postou": "registro local de postagem para repo da dona genesis (postagem GitHub depende do card dele)"
+  },
+  {
+   "fala": "faz o codigo dessa funcao",
+   "dona": "k-od",
+   "esperada": "k-od",
+   "confianca": 1.7125,
+   "executou": "EXECUTADO por k-od: faz o codigo dessa funcao",
+   "hash": "846e3bdef8e0ecca",
+   "escrituario_postou": "registro local de postagem para repo da dona k-od (postagem GitHub depende do card dele)"
+  },
+  {
+   "fala": "abre a camera e escaneia",
+   "dona": "escrituario",
+   "esperada": "k-or",
+   "confianca": 1.1769,
+   "executou": "EXECUTADO por escrituario: abre a camera e escaneia",
+   "hash": "14cceaab7d85cc41",
+   "escrituario_postou": "registro local de postagem para repo da dona escrituario (postagem GitHub depende do card dele)"
+  },
+  {
+   "fala": "fala isso em voz alta para mim",
+   "dona": "k-onversa",
+   "esperada": "k-onversa",
+   "confianca": 1.3402,
+   "executou": "EXECUTADO por k-onversa: fala isso em voz alta para mim",
+   "hash": "23d038853a822cd7",
+   "escrituario_postou": "registro local de postagem para repo da dona k-onversa (postagem GitHub depende do card dele)"
+  },
+  {
+   "fala": "posta isso nos repositorios no lugar certo",
+   "dona": "escrituario",
+   "esperada": "escrituario",
+   "confianca": 1.5476,
+   "executou": "EXECUTADO por escrituario: posta isso nos repositorios no lugar certo",
+   "hash": "6112acc02fc36f48",
+   "escrituario_postou": "registro local de postagem para repo da dona escrituario (postagem GitHub depende do card dele)"
+  },
+  {
+   "fala": "navega na internet e abre o site",
+   "dona": "cosmos",
+   "esperada": "cosmos",
+   "confianca": 1.5789,
+   "executou": "EXECUTADO por cosmos: navega na internet e abre o site",
+   "hash": "d62aa97cc7aad3dd",
+   "escrituario_postou": "registro local de postagem para repo da dona cosmos (postagem GitHub depende do card dele)"
+  },
+  {
+   "fala": "clona essa pagina inteira",
+   "dona": "k-lone",
+   "esperada": "k-lone",
+   "confianca": 0.5585,
+   "executou": "EXECUTADO por k-lone: clona essa pagina inteira",
+   "hash": "33b2177951606fe8",
+   "escrituario_postou": "registro local de postagem para repo da dona k-lone (postagem GitHub depende do card dele)"
+  },
+  {
+   "fala": "guarda no cofre com senha",
+   "dona": "armagedom",
+   "esperada": "armagedom",
+   "confianca": 1.7004,
+   "executou": "EXECUTADO por armagedom: guarda no cofre com senha",
+   "hash": "65c6d7d82997c41e",
+   "escrituario_postou": "registro local de postagem para repo da dona armagedom (postagem GitHub depende do card dele)"
+  },
+  {
+   "fala": "acelera tudo para nao travar",
+   "dona": "apocalipse",
+   "esperada": "apocalipse",
+   "confianca": 1.6089,
+   "executou": "EXECUTADO por apocalipse: acelera tudo para nao travar",
+   "hash": "c3df9c191734dc35",
+   "escrituario_postou": "registro local de postagem para repo da dona apocalipse (postagem GitHub depende do card dele)"
+  }
+ ],
+ "honesto": "reconhecimento por peso de memoria + conceitos; execucao aqui e da funcao registrada com hash; no aparelho dele depende microfone/permissoes/card"
+}

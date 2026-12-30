@@ -1,0 +1,11 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>KORVIL Loop Mestre v4</title>
+<body style='background:#07030f;color:#e9e4ff;font-family:system-ui;padding:16px'><h1>⚡ KORVIL — Loop Mestre v4</h1>
+<p>ESCRITUARIO posta · ALFA lê e entende tudo · K-TP treina todas · motores abertos só na dona</p>
+<button onclick="baixar()">⬇ Baixar completo</button> <button onclick="copiar()">⧉ Copiar completo</button>
+<pre id=s>carregando manifesto…</pre>
+<script>
+let dados='';
+fetch('camada-0-manifesto.json').then(r=>r.text()).then(t=>{dados=t;document.getElementById('s').textContent=t.slice(0,4000)});
+function baixar(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dados],{type:'application/json'}));a.download='loop-mestre-v4-manifesto.json';a.click()}
+async function copiar(){await navigator.clipboard.writeText(dados);alert('copiado completo')}
+</script></body></html>

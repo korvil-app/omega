@@ -1,0 +1,11 @@
+import fs from 'fs';import zlib from 'zlib';
+const m=JSON.parse(fs.readFileSync(new URL('./camada-0-manifesto.json',import.meta.url)));
+const mapa=JSON.parse(fs.readFileSync(new URL('./camada-1-mapa-motores.json',import.meta.url)));
+const pesos=JSON.parse(zlib.gunzipSync(Buffer.from(fs.readFileSync(new URL('./camada-2-pesos.json.gz.b64',import.meta.url),'utf8'),'base64')));
+let ok=0,tot=0;const t=(n,c)=>{tot++;if(c)ok++;console.log(c?'OK':'FALHOU',n)};
+t('27 conceitos',mapa.conceitos.length===27);t('K-OSMOS ultimo',mapa.conceitos[26].key==='cosmos');
+t('motores 27',mapa.motores.length===27);t('navegador so K-OSMOS',mapa.motores.filter(x=>/servidor hibrido com navegador/.test(x.uso)).length===1);
+t('quem posta ESCRITUARIO',m.quem_posta==='ESCRITUARIO');t('heldout real',m.acuracia_heldout>0.7);
+t('pesos classes 27',Object.keys(pesos.centroides).length===27);t('conhecimento 14/14',m.treinos.conhecimento_acerto==='14/14');
+t('combinacoes 3276',m.treinos.todas_todas.combinacoes_pares_trios===3276);
+console.log(`${ok}/${tot}`);process.exit(ok===tot?0:1);

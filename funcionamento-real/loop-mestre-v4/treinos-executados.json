@@ -1,0 +1,47 @@
+{
+ "cerebro_5_ciclos": [
+  0.764,
+  0.736,
+  0.742,
+  0.782,
+  0.774
+ ],
+ "heldout_limpo": 0.7571,
+ "heldout_por_fonte": {
+  "conceitos-260": "39/44",
+  "conteudo-repo": "1460/1970",
+  "v2-anterior": "134/143"
+ },
+ "memoria_recall_at_5": 1.0,
+ "exercicio_memoria_27": "26/27",
+ "calculo": "4/4 conferidas com numeros reais",
+ "conhecimento": {
+  "quem cuida de voz e conversa": "k-onversa",
+  "camera scanner olhos visao": "k-or",
+  "prompt cria prompts genesis": "genesis",
+  "cofre senha seguranca alerta": "armagedom",
+  "clonar copia clones ouvir": "k-lone",
+  "treinamento de tudo treina": "k-tp",
+  "cerebro memoria cabeca offline": "alfa",
+  "loja vendas armadura": "kl",
+  "comida delivery nutricao": "k-omfome",
+  "acelerar pernas movimentar": "apocalipse",
+  "navegador servidor hibrido motor": "cosmos",
+  "biblioteca livro historico postar repositorios": "escrituario",
+  "linguagem programacao codigo celula": "k-od",
+  "conexao comando todas com todas": "k-onector"
+ },
+ "conhecimento_acerto": "14/14",
+ "pensamento_fora_da_logica": {
+  "dona": "korvil",
+  "confianca": 0.0,
+  "fora_da_logica": true
+ },
+ "todas_todas": {
+  "ias": 27,
+  "funcoes": 16,
+  "execucoes": 432,
+  "combinacoes_pares_trios": 3276
+ },
+ "tempo_s": 4.49
+}
