@@ -1,0 +1,22 @@
+[
+ {
+  "caminho": "workspace/your_files/jarvis/jarvis.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 147677,
+  "sha1_frente1": "94a2987763b3a49b0bb31e9bd39ad1f21fdebe80",
+  "dona_provavel": "Ômega",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/importacoes-korvil/2026-12-14/goals-originais/separate-jarvis-app/GOAL.md",
+  "conjunto": "texto",
+  "tipo": ".md",
+  "tamanho_bytes": 370,
+  "sha1_frente1": "d719515eceac31bff004e50e8c88b12cd2a176a0",
+  "dona_provavel": "Ômega",
+  "confianca": "provavel",
+  "classe": "seguro"
+ }
+]
